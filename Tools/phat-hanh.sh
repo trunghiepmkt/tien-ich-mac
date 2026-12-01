@@ -29,7 +29,7 @@ APP="build/stage/$APP_NAME.app"
 codesign -dr - "$APP" 2>&1 | grep -q 'identifier "vn.tienichmac.app"' \
     || { echo "✗ Bản build không mang bundle vn.tienichmac.app" >&2; exit 1; }
 
-DMG_APP_NAME="$APP_NAME" DMG_FILE_PREFIX="Tien-Ich-Mac" ./Tools/make-dmg.sh
+DMG_APP_NAME="$APP_NAME" DMG_FILE_PREFIX="Tien-Ich-Mac" DMG_HINT="Kéo app vào thư mục Applications · lần đầu: chuột phải → Mở" ./Tools/make-dmg.sh
 DMG="dist/Tien-Ich-Mac-$VERSION.dmg"
 
 git remote get-url "$REMOTE" >/dev/null 2>&1 \
