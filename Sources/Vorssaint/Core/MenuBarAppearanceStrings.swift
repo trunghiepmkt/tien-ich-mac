@@ -30,6 +30,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -180,6 +181,19 @@ extension MenuBarAppearanceStrings {
         highColor: "높음 색상",
         mediumFrom: "중간 시작",
         highFrom: "높음 시작"
+    )
+
+    static let vi = MenuBarAppearanceStrings(
+        label: "Hiển thị mức sử dụng",
+        values: "Giá trị",
+        bars: "Thanh",
+        caption: "Thanh áp dụng cho mức sử dụng CPU, GPU, bộ nhớ và ổ đĩa. Các chỉ số khác vẫn hiển thị dạng số.",
+        customize: "Màu và ngưỡng của thanh",
+        normalColor: "Màu bình thường",
+        mediumColor: "Màu trung bình",
+        highColor: "Màu cao",
+        mediumFrom: "Trung bình từ",
+        highFrom: "Cao từ"
     )
 
     static let zhHans = MenuBarAppearanceStrings(

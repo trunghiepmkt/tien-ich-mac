@@ -72,6 +72,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -673,6 +674,60 @@ extension AppUpdateStrings {
         noVisibleUpdates: "규칙 외의 업데이트가 없습니다",
         uncomparableVersions: "비교할 수 없는 버전",
         uncomparableVersionsNote: "앱이 표시하는 버전을 카탈로그와 비교할 수 없으면 업데이트가 표시되지 않습니다. 앱에서 직접 업데이트를 확인하세요."
+    )
+
+    static let vi = AppUpdateStrings(
+        pageTitle: "Cập nhật ứng dụng",
+        hubDescription: "Tìm và cài đặt bản cập nhật cho các ứng dụng đang có",
+        caption: "Kiểm tra xem các ứng dụng trên Mac này có phiên bản mới hơn không và cập nhật những ứng dụng đã chọn, không cần mở từng cửa hàng riêng.",
+        panelCaption: "Xem ứng dụng nào có phiên bản mới hơn",
+        checkNow: "Kiểm tra ngay",
+        checking: "Đang kiểm tra",
+        lastCheckFormat: "Lần kiểm tra gần nhất %@",
+        neverChecked: "Chưa kiểm tra",
+        upToDate: "Mọi ứng dụng đều đã cập nhật",
+        partialUpToDate: "Không tìm thấy bản cập nhật nào trong lần kiểm tra một phần này",
+        coverageNote: "Bao gồm các ứng dụng cài bằng Homebrew và ứng dụng từ App Store. Ứng dụng có trình cập nhật riêng vẫn tự cập nhật như bình thường.",
+        selectAll: "Chọn tất cả",
+        clearSelection: "Bỏ chọn",
+        updateSelectedFormat: "Cập nhật %d",
+        updateOne: "Cập nhật",
+        openAppStore: "Mở App Store",
+        appStoreBadge: "App Store",
+        storeHint: "Mở App Store, nơi bản cập nhật này được cài đặt",
+        frequencyLabel: "Kiểm tra ở chế độ nền",
+        frequencyOff: "Tắt",
+        frequencyDaily: "Mỗi ngày",
+        frequencyWeekly: "Mỗi tuần",
+        nextCheckFormat: "Lần kiểm tra tiếp theo %@",
+        notifyToggle: "Báo khi có ứng dụng cần cập nhật",
+        includeStoreToggle: "Bao gồm ứng dụng từ App Store",
+        includeStoreCaption: "Hỏi Apple phiên bản hiện tại của các ứng dụng lấy từ cửa hàng. Tắt để mọi lượt kiểm tra chỉ diễn ra trên Mac này.",
+        packageMissing: "Chưa cài Homebrew nên chưa thể cập nhật ứng dụng từ đây.",
+        notificationBodyFormat: "%@ ứng dụng có phiên bản mới hơn.",
+        notificationBodyOne: "Một ứng dụng có phiên bản mới hơn.",
+        showInPanel: "Hiển thị trong bảng",
+        homebrewBadge: "Homebrew",
+        sourcesTitle: "Nguồn",
+        includeHomebrewToggle: "Bao gồm ứng dụng Homebrew",
+        onlineBadge: "Trực tuyến",
+        openApp: "Mở",
+        openAppHint: "Mở ứng dụng để trình cập nhật riêng hoàn tất",
+        includeOnlineToggle: "Bao gồm ứng dụng khác đã cài đặt",
+        includeOnlineCaption: "Tải danh mục ứng dụng công khai mà không gửi tên hay mã định danh của ứng dụng trên Mac này.",
+        incompleteCheck: "Một số ứng dụng không thể kiểm tra",
+        onlineUnavailable: "Không thể hoàn tất kiểm tra trực tuyến. Các kết quả khác vẫn được hiển thị.",
+        skipVersionFormat: "Bỏ qua phiên bản %@",
+        excludeApp: "Không kiểm tra app này",
+        rulesTitle: "Ngoại lệ cập nhật",
+        addException: "Thêm app không cần kiểm tra",
+        skippedVersionFormat: "Đã bỏ qua phiên bản %@",
+        excludedApp: "Không kiểm tra cho đến khi gỡ quy tắc này",
+        removeRule: "Gỡ",
+        rulesHint: "Bỏ qua một phiên bản vẫn cho phép các bản mới hơn. Sau khi gỡ ngoại lệ của một app, bấm Kiểm tra ngay để làm mới.",
+        noVisibleUpdates: "Không có bản cập nhật nào ngoài quy tắc của bạn",
+        uncomparableVersions: "Không so được phiên bản",
+        uncomparableVersionsNote: "Không hiện bản cập nhật khi không so được phiên bản của app với danh mục. Hãy kiểm tra cập nhật ngay trong app đó."
     )
 
     static let zhHans = AppUpdateStrings(

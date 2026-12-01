@@ -52,6 +52,12 @@ struct MixerScreenSharingStrings {
             allowVolumeControl: "음량 조절 허용",
             protectedCaption: "오디오 공유 시 에코를 방지하기 위해 음량 조절이 꺼져 있습니다.",
             sharingWarning: "에코를 방지하려면 오디오를 공유하기 전에 음량 조절을 끄세요.")
+        case .vi:
+            return .init(
+                allowVolumeControl: "Cho phép chỉnh âm lượng",
+                protectedCaption: "Chỉnh âm lượng đang tắt để tránh tiếng vọng khi chia sẻ âm thanh.",
+                sharingWarning: "Tắt chỉnh âm lượng trước khi chia sẻ âm thanh để tránh tiếng vọng."
+            )
         case .uk: return .init(
             allowVolumeControl: "Дозволити регулювання гучності",
             protectedCaption: "Регулювання гучності вимкнено, щоб уникнути відлуння під час передавання звуку.",

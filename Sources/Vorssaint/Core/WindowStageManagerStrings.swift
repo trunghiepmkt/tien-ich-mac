@@ -18,6 +18,11 @@ struct WindowStageManagerStrings {
         case .it: return .init(title: "Riserva spazio per Stage Manager", caption: "Mantiene visibili le app recenti quando ingrandisci o disponi le finestre, se Stage Manager e Mostra app recenti sono attivi.")
         case .ja: return .init(title: "ステージマネージャの領域を確保", caption: "ステージマネージャと最近使ったアプリケーションの表示が有効な場合、ウインドウを最大化・配置しても最近使ったアプリを表示したままにします。")
         case .ko: return .init(title: "스테이지 매니저 공간 확보", caption: "스테이지 매니저와 최근 사용한 앱 표시가 켜져 있으면 윈도우를 최대화하거나 배치할 때 최근 앱을 계속 표시합니다.")
+        case .vi:
+            return .init(
+                title: "Chừa chỗ cho Stage Manager",
+                caption: "Giữ app gần đây hiện khi phóng to hoặc xếp cửa sổ, lúc Stage Manager và Hiện app gần đây đang bật."
+            )
         case .zhHans: return .init(title: "为台前调度预留空间", caption: "开启台前调度和显示最近使用的 App 时，最大化或排列窗口仍保留最近使用的 App 列表。")
         case .zhTW: return .init(title: "為幕前調度保留空間", caption: "開啟幕前調度和顯示最近使用的 App 時，最大化或排列視窗仍保留最近使用的 App 列表。")
         case .zhHK: return .init(title: "為幕前調度預留空間", caption: "開啟幕前調度和顯示最近使用的 App 時，最大化或排列視窗仍保留最近使用的 App 列表。")

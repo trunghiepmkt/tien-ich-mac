@@ -67,6 +67,16 @@ struct NotchLowBatteryStrings {
                          threshold: "빨간색 수준", early: "먼저 주황색으로 표시",
                          earlyCaption: "조기 경고로, 더 높은 수준 이하가 되면 충전량을 주황색으로 표시합니다.",
                          earlyThreshold: "주황색 수준", menuBar: "메뉴 막대에도 표시")
+        case .vi:
+            return .init(
+                title: "Chuyển đỏ khi pin yếu",
+                caption: "Hiện mức pin màu đỏ khi bằng hoặc dưới mức này lúc dùng pin.",
+                threshold: "Mức đỏ",
+                early: "Chuyển vàng trước",
+                earlyCaption: "Hiện mức pin màu vàng khi bằng hoặc dưới một mức cao hơn, để cảnh báo sớm.",
+                earlyThreshold: "Mức vàng",
+                menuBar: "Cũng hiện trên thanh menu"
+            )
         case .uk:
             return .init(title: "Червоний при низькому заряді", caption: "Показує заряд червоним на цьому рівні або нижче під час роботи від батареї.",
                          threshold: "Червоний рівень", early: "Спершу бурштиновий",

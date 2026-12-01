@@ -85,6 +85,7 @@ struct MouseSettings: View {
                 if AppFeature.smoothScroll.isAvailable {
                     smoothScrollCard
                         .settingsSectionAnchor(.smoothScroll, cornerRadius: 16)
+                    middleAutoscrollCard
                 }
                 if AppFeature.linearScroll.isAvailable {
                     linearScrollCard
@@ -360,6 +361,40 @@ struct MouseSettings: View {
                     MouseExceptionsList(scope: .focusFollowsMouse)
                 }
                 .padding(.leading, settingsRowTextInset)
+            }
+        }
+    }
+
+    // MARK: - Tự lướt nút giữa (bản tiếng Việt tự build)
+
+    @AppStorage(MiddleAutoscrollService.enabledKey) private var middleAutoscrollEnabled = false
+    @AppStorage(MiddleAutoscrollService.speedKey) private var middleAutoscrollSpeed = MiddleAutoscrollService.defaultSpeed
+
+    private var isVietnamese: Bool { l10n.language == .vi }
+
+    private var middleAutoscrollCard: some View {
+        SettingsCard {
+            SettingsRow(symbol: "arrow.up.and.down.circle",
+                        title: isVietnamese ? "Tự lướt bằng nút giữa" : "Middle-click autoscroll",
+                        caption: isVietnamese
+                            ? "Bấm nút giữa một lần rồi rê chuột lên hoặc xuống để trang tự lướt, rê càng xa càng nhanh. Bấm phím chuột bất kỳ hoặc Esc để dừng. Bấm vào link, nút hay tab thì nút giữa vẫn hoạt động như cũ."
+                            : "Click the middle button once, then move the pointer up or down to scroll; the farther, the faster. Click any button or press Esc to stop. Clicking a link, button or tab keeps the usual middle click.") {
+                Toggle("", isOn: $middleAutoscrollEnabled)
+                    .labelsHidden()
+                    .onChange(of: middleAutoscrollEnabled) { _, enabled in
+                        MiddleAutoscrollService.shared.syncWithPreferences()
+                        if enabled { permissions.requestAccessibility() }
+                    }
+            }
+            if middleAutoscrollEnabled {
+                sliderRow(isVietnamese ? "Tốc độ" : "Speed",
+                          value: Binding(get: { Double(middleAutoscrollSpeed) },
+                                         set: { middleAutoscrollSpeed = Int($0.rounded()) }),
+                          range: Double(MiddleAutoscrollService.speedRange.lowerBound)
+                              ... Double(MiddleAutoscrollService.speedRange.upperBound),
+                          step: 1,
+                          readout: "\(middleAutoscrollSpeed)")
+                    .padding(.leading, settingsRowTextInset)
             }
         }
     }

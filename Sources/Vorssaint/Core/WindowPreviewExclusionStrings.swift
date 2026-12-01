@@ -25,6 +25,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -120,6 +121,14 @@ extension WindowPreviewExclusionStrings {
         addButton: "앱 추가…",
         removeButton: "제거",
         caption: "이 앱 중 하나가 앞에 있는 동안에는 창 미리보기가 멈춥니다."
+    )
+
+    static let vi = WindowPreviewExclusionStrings(
+        sectionTitle: "Hình thu nhỏ cửa sổ",
+        listTitle: "Tạm dừng ở các ứng dụng này",
+        addButton: "Thêm ứng dụng…",
+        removeButton: "Xóa",
+        caption: "Hình thu nhỏ cửa sổ ngừng cập nhật khi một trong các ứng dụng này đang ở phía trước."
     )
 
     static let zhHans = WindowPreviewExclusionStrings(

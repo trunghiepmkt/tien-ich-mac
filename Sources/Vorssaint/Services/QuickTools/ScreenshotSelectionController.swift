@@ -1064,7 +1064,15 @@ private final class ScreenshotOverlayView: NSView {
     private var hoverPoint: CGPoint = .zero
     private var pointerIsInside = false
     private var hoveredWindow: ScreenshotSupport.PickableWindow?
-    private let highlightWindows = UserDefaults.standard.bool(forKey: DefaultsKey.screenshotHighlightWindows)
+    /// Tiện Ích Mac: mặc định tắt (chỉ kéo vùng); nút "Cửa sổ" ở dưới bật lại cho lượt chụp này.
+    private var highlightWindows = UserDefaults.standard.bool(forKey: DefaultsKey.screenshotHighlightWindows)
+
+    /// Nút "Cửa sổ": bật/tắt chế độ rê vào cửa sổ nào sáng cửa sổ đó, bấm là chụp cửa sổ.
+    private func toggleWindowPick() {
+        highlightWindows.toggle()
+        refreshPointerState()
+        needsDisplay = true
+    }
     /// The value just copied with C, shown briefly in the loupe's info bar
     /// because the regular HUD sits under these shielding-level panels.
     private var copiedValue: String?
@@ -1133,15 +1141,18 @@ private final class ScreenshotOverlayView: NSView {
         host.passesThrough = screenCaptureOptions == nil
         guideHost = host
         let hoverRelay = FullScreenControlHoverRelay()
+        let windowRelay = WindowPickRelay()
         let fullScreen = PassThroughHostingView(interactiveRootView: FullScreenCaptureButton(
             action: { [weak controller, weak panel] in
                 guard let controller, let panel else { return }
                 controller.captureFullScreenFromControl(on: panel)
             },
+            windowAction: { windowRelay.fire?() },
             hoverChanged: { hoverRelay.update($0) }))
         fullScreenHost = fullScreen
         super.init(frame: frame)
         hoverRelay.changed = { [weak self] in self?.fullScreenControlHoverChanged($0) }
+        windowRelay.fire = { [weak self] in self?.toggleWindowPick() }
         let tracking = NSTrackingArea(rect: .zero,
                                       options: [.activeAlways, .mouseMoved, .mouseEnteredAndExited,
                                                 .inVisibleRect],
@@ -1184,11 +1195,9 @@ private final class ScreenshotOverlayView: NSView {
         let fitting = fullScreenHost.fittingSize
         let fullScreenWidth = min(max(fitting.width, 1), availableWidth)
         let fullScreenHeight = max(fitting.height, 32)
-        let topInset = ScreenshotSupport.fullScreenCaptureControlTopInset(
-            screenChromeHeight: panel?.topChromeHeight ?? 0,
-            notchControlsHeight: notchCaptureControlsHeight)
+        // Tiện Ích Mac: cặp nút [Cửa sổ] [Toàn màn hình] nằm DƯỚI, ngay trên khung hướng dẫn.
         fullScreenHost.frame = CGRect(x: bounds.midX - fullScreenWidth / 2,
-                                      y: topInset,
+                                      y: guideHost.frame.minY - fullScreenHeight - 10,
                                       width: fullScreenWidth,
                                       height: fullScreenHeight)
     }
@@ -1811,6 +1820,11 @@ private final class FullScreenControlHoverRelay {
     func update(_ hovered: Bool) { changed?(hovered) }
 }
 
+/// Chuyển cú bấm nút "Cửa sổ" (dựng trước khi view tồn tại) về view chụp.
+private final class WindowPickRelay {
+    var fire: (() -> Void)?
+}
+
 private final class PassThroughHostingView<Content: View>: NSHostingView<Content> {
     var passesThrough = true
     var acceptsFirstClick = false
@@ -1840,11 +1854,52 @@ private final class PassThroughHostingView<Content: View>: NSHostingView<Content
 
 private struct FullScreenCaptureButton: View {
     let action: () -> Void
+    /// Tiện Ích Mac: nút "Cửa sổ" bật chế độ chọn cửa sổ (mặc định chỉ kéo vùng).
+    let windowAction: () -> Void
     let hoverChanged: (Bool) -> Void
     @ObservedObject private var l10n = L10n.shared
     @State private var isHovered = false
+    @State private var windowPickOn = false
 
     var body: some View {
+        HStack(spacing: 8) {
+            captureChip(title: l10n.language == .vi ? "Cửa sổ" : "Window",
+                        icon: "macwindow", highlighted: windowPickOn) {
+                windowPickOn.toggle()
+                windowAction()
+            }
+            fullScreenChip
+        }
+        .onHover {
+            isHovered = $0
+            hoverChanged($0)
+        }
+    }
+
+    private func captureChip(title: String, icon: String, highlighted: Bool,
+                             tap: @escaping () -> Void) -> some View {
+        Button(action: tap) {
+            Label(title, systemImage: icon)
+                .font(.callout.weight(.semibold))
+                .lineLimit(1)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 32)
+                .contentShape(Capsule(style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(highlighted ? Color.white : Color.primary)
+        .background(
+            ZStack {
+                CaptureChromeBackdrop(material: .regularMaterial, shape: Capsule(style: .continuous))
+                if highlighted { Capsule(style: .continuous).fill(Color.accentColor) }
+            })
+        .overlay {
+            Capsule(style: .continuous).strokeBorder(Color.primary.opacity(0.12), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(0.20), radius: 12, y: 5)
+    }
+
+    private var fullScreenChip: some View {
         Button(action: action) {
             Label(FeatureStrings.screenshot(l10n.language).fullScreenCaptureButton,
                   systemImage: "rectangle.inset.filled")
@@ -1864,12 +1919,6 @@ private struct FullScreenCaptureButton: View {
             Capsule(style: .continuous)
                 .strokeBorder(Color.primary.opacity(isHovered ? 0.34 : 0.12),
                               lineWidth: isHovered ? 1.5 : 1)
-        }
-        .scaleEffect(isHovered ? 1.02 : 1)
-        .animation(.easeOut(duration: 0.12), value: isHovered)
-        .onHover {
-            isHovered = $0
-            hoverChanged($0)
         }
         .shadow(color: .black.opacity(0.20), radius: 12, y: 5)
         .help(FeatureStrings.screenshot(l10n.language).fullScreenShortcutTitle)

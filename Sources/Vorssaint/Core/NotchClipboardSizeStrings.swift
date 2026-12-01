@@ -145,6 +145,13 @@ extension FeatureStrings {
             compact: "컴팩트",
             comfortable: "여유",
             hint: "컴팩트 항목은 한두 줄을 보여 주며 포인터를 잠시 올려 두면 확장됩니다.")
+        case .vi:
+            return NotchClipboardSizeStrings(
+                entrySize: "Cỡ mục",
+                compact: "Gọn",
+                comfortable: "Thoải mái",
+                hint: "Mục gọn hiện một hoặc hai dòng và mở rộng khi con trỏ dừng trên đó."
+            )
         case .uk: return NotchClipboardSizeStrings(
             entrySize: "Розмір записів",
             compact: "Компактний",

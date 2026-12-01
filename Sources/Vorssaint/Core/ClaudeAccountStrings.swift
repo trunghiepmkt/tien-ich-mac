@@ -85,6 +85,17 @@ extension FeatureStrings {
             invalidFolder: "본인 소유이며 자체 .claude.json 파일이 있는 기존 Claude Code 프로필 폴더를 선택하세요. 다른 사용자가 폴더에 쓸 수 없어야 하며 파일은 링크가 아니어야 합니다.",
             unknownAccount: "이 프로필에서 계정을 확인할 수 없습니다.", noLimits: "Claude Code가 아직 이 계정의 한도를 반환하지 않았습니다.",
             signInHelp: "다른 Claude 계정에 로그인하는 방법")
+        case .vi:
+            return ClaudeAccountStrings(
+                title: "Tài khoản Claude",
+                defaultAccount: "Tài khoản mặc định",
+                chooseFolder: "Chọn thư mục tài khoản…",
+                explanation: "Chọn một hồ sơ đã đăng nhập Claude Code. Mức dùng lấy từ các phiên của hồ sơ đó, và Claude Code kiểm tra hạn mức của tài khoản. Đổi lựa chọn này không đổi tài khoản trong các app khác.",
+                invalidFolder: "Chọn một thư mục hồ sơ Claude Code có sẵn, thuộc về bạn và có tệp .claude.json riêng. Người khác không được ghi vào thư mục, và tệp không được là liên kết.",
+                unknownAccount: "Không nhận ra tài khoản nào trong hồ sơ này.",
+                noLimits: "Claude Code chưa trả về hạn mức cho tài khoản này.",
+                signInHelp: "Cách đăng nhập một tài khoản Claude khác"
+            )
         case .uk: return ClaudeAccountStrings(
             title: "Обліковий запис Claude", defaultAccount: "Типовий обліковий запис", chooseFolder: "Вибрати папку облікового запису…",
             explanation: "Виберіть профіль, у якому вже виконано вхід до Claude Code. Використання береться із сеансів цього профілю, а Claude Code перевіряє ліміти облікового запису. Вибір не змінює обліковий запис в інших програмах.",

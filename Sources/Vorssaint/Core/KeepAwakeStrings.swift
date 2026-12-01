@@ -58,6 +58,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -78,6 +79,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -140,6 +142,11 @@ extension KeepAwakeDisplaySleepStrings {
     static let ko = KeepAwakeDisplaySleepStrings(
         allowDisplaySleep: "디스플레이 잠자기 허용",
         allowDisplaySleepCaption: "Mac은 깨어 있는 상태를 유지하고 디스플레이는 평소 시간에 꺼집니다."
+    )
+
+    static let vi = KeepAwakeDisplaySleepStrings(
+        allowDisplaySleep: "Cho phép màn hình ngủ",
+        allowDisplaySleepCaption: "Giữ Mac ở trạng thái thức trong khi màn hình vẫn tắt theo bộ đếm giờ ngủ bình thường."
     )
 
     static let zhHans = KeepAwakeDisplaySleepStrings(
@@ -403,6 +410,28 @@ extension KeepAwakeAutomationStrings {
         matchAny: "하나",
         matchAll: "모두",
         automationCaptionAll: "선택한 모든 조건이 충족될 때만 시작합니다."
+    )
+
+    static let vi = KeepAwakeAutomationStrings(
+        automationSection: "Tự động hóa",
+        automationCaption: "Bắt đầu khi bất kỳ điều kiện đã chọn nào được đáp ứng.",
+        automationOff: "Tắt",
+        externalDisplayToggle: "Màn hình ngoài",
+        externalDisplayActive: "Hoạt động khi có màn hình ngoài được kết nối",
+        powerToggle: "Nguồn điện",
+        powerActive: "Hoạt động khi đang cắm nguồn điện",
+        runningAppsToggle: "Ứng dụng",
+        runningAppsActive: "Hoạt động khi một ứng dụng đã chọn đang chạy",
+        runningAppsListTitle: "Ứng dụng đã chọn",
+        runningAppsAddButton: "Thêm ứng dụng…",
+        runningAppsRemoveButton: "Xóa",
+        runningAppsListCaption: "“Giữ máy thức” bắt đầu khi bất kỳ ứng dụng nào trong danh sách này đang mở, kể cả khi chạy nền.",
+        automationActive: "Hoạt động vì một điều kiện tự động đã được đáp ứng",
+        pauseWhenLockedToggle: "Tạm dừng khi Mac bị khóa",
+        pauseWhenLockedCaption: "Theo quy tắc ngủ bình thường khi bị khóa, rồi tiếp tục phần phiên còn lại sau khi mở khóa.",
+        matchAny: "Bất kỳ",
+        matchAll: "Tất cả",
+        automationCaptionAll: "Chỉ bắt đầu khi mọi điều kiện đã chọn đều đang bật."
     )
 
     static let zhHans = KeepAwakeAutomationStrings(

@@ -89,6 +89,14 @@ extension FeatureStrings {
                 gifSize: "GIF 크기",
                 customSize: "사용자 지정 크기",
                 frameRate: "프레임 속도")
+        case .vi:
+            return RecorderExportFormatStrings(
+                format: "Định dạng xuất",
+                video: "Video",
+                gifSize: "Cỡ GIF",
+                customSize: "Cỡ tuỳ chỉnh",
+                frameRate: "Tốc độ khung hình"
+            )
         case .uk:
             return RecorderExportFormatStrings(
                 format: "Формат експорту",

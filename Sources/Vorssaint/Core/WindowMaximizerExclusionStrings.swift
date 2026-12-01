@@ -24,6 +24,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .uk: return .uk
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
@@ -107,6 +108,13 @@ extension WindowMaximizerExclusionStrings {
         addButton: "앱 추가…",
         removeButton: "제거",
         caption: "이 앱에서는 초록색 버튼이 macOS 기본 동작을 유지하므로 게임, 에뮬레이터, 동영상 플레이어에서도 전체 화면으로 전환할 수 있습니다."
+    )
+
+    static let vi = WindowMaximizerExclusionStrings(
+        listTitle: "Giữ toàn màn hình trong các app này",
+        addButton: "Thêm app…",
+        removeButton: "Gỡ",
+        caption: "Nút xanh giữ hành vi của macOS trong các app này, để game, trình giả lập và trình phát video vẫn vào được toàn màn hình."
     )
     static let uk = WindowMaximizerExclusionStrings(
         listTitle: "Повноекранний режим у цих програмах",

@@ -23,6 +23,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -96,6 +97,12 @@ extension ShortcutSettingsStrings {
         active: "활성",
         inactive: "비활성",
         superKeyAlternativeFormat: "또는 %@"
+    )
+
+    static let vi = ShortcutSettingsStrings(
+        active: "Đang hoạt động",
+        inactive: "Không hoạt động",
+        superKeyAlternativeFormat: "hoặc %@"
     )
 
     static let zhHans = ShortcutSettingsStrings(

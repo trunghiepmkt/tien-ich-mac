@@ -25,6 +25,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -119,6 +120,14 @@ extension AppearanceStrings {
         system: "시스템",
         light: "밝게",
         dark: "어둡게",
+        liquidGlass: "Liquid Glass"
+    )
+
+    static let vi = AppearanceStrings(
+        label: "Giao diện",
+        system: "Hệ thống",
+        light: "Sáng",
+        dark: "Tối",
         liquidGlass: "Liquid Glass"
     )
 

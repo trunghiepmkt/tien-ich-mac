@@ -389,6 +389,38 @@ extension FeatureStrings {
             closedNotice: "윈도우가 닫혔습니다",
             sinceFormat: "%@부터 지켜보는 중",
             sound: "사운드 재생")
+        case .vi:
+            return NotchWatchStrings(
+                title: "Theo dõi",
+                description: "Biến bất kỳ phần nào của cửa sổ thành hoạt động trực tiếp trong Dynamic Island, kèm cảnh báo khi nó thay đổi, xong, hoặc hiện thứ bạn đang chờ.",
+                setupHint: "Chọn bất kỳ phần nào của cửa sổ, như thanh tiến trình, trạng thái build hay tỉ số. Đảo sẽ đọc giúp bạn và báo khi nó thay đổi.",
+                choose: "Chọn vùng",
+                chooseAgain: "Chọn vùng khác",
+                purpose: "Chọn thứ cần theo dõi",
+                stop: "Dừng theo dõi",
+                watchAgain: "Theo dõi lại",
+                permissionHint: "Theo dõi đọc vùng bạn chọn trên Mac, nên cần quyền Ghi màn hình. Không có gì rời khỏi Mac.",
+                allowAccess: "Cho phép Ghi màn hình",
+                tellMe: "Báo cho tôi",
+                changes: "Khi nó thay đổi",
+                settles: "Khi nó ngừng thay đổi",
+                contains: "Khi nó hiện",
+                reaches: "Khi số đạt tới",
+                settlesHint: "Sau khi thay đổi, nó phải đứng yên 30 giây.",
+                textPlaceholder: "Chữ, như Done",
+                numberPlaceholder: "Số, như 100",
+                noText: "Không có chữ",
+                inIsland: "Hiện trong đảo",
+                automatic: "Tự động",
+                hidden: "Cửa sổ đang ẩn. Tiếp tục theo dõi khi nó quay lại.",
+                changedNotice: "Nó đã thay đổi",
+                settledNotice: "Nó đã ngừng thay đổi",
+                showsFormat: "Nó hiện %@",
+                reachedFormat: "Nó đã đạt %@",
+                closedNotice: "Cửa sổ đã đóng",
+                sinceFormat: "Đang theo dõi từ %@",
+                sound: "Phát âm thanh"
+            )
         case .uk: return NotchWatchStrings(
             title: "Спостереження",
             description: "Перетворіть будь-яку частину будь-якого вікна на живу активність у Dynamic Island зі сповіщенням, коли вона зміниться, завершиться або покаже те, на що ви чекаєте.",

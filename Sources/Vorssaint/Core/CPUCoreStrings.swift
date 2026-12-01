@@ -29,6 +29,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .uk: return .uk
         case .zhHans: return .zhHans
         case .zhTW, .zhHK: return .zhTW
@@ -155,6 +156,17 @@ extension CPUCoreFeatureStrings {
         efficiencyCores: "효율",
         apps: "CPU를 사용하는 앱",
         perCore: "코어별"
+    )
+
+    static let vi = CPUCoreFeatureStrings(
+        title: "Nhân CPU logic",
+        coreFormat: "Nhân %d",
+        hint: "Mỗi cột là một nhân logic. Chiều cao cho biết mức sử dụng, không phải hiệu năng còn lại.",
+        superCores: "Siêu",
+        performanceCores: "Hiệu năng",
+        efficiencyCores: "Tiết kiệm",
+        apps: "App đang dùng CPU",
+        perCore: "Theo nhân"
     )
 
     static let uk = CPUCoreFeatureStrings(

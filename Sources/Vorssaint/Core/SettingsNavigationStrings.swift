@@ -44,6 +44,14 @@ struct SettingsNavigationStrings {
         case .ko:
             return Self(go: "이동", back: "뒤로", forward: "앞으로",
                         showSidebar: "사이드바 보기", hideSidebar: "사이드바 가리기")
+        case .vi:
+            return Self(
+                go: "Đi",
+                back: "Lùi",
+                forward: "Tới",
+                showSidebar: "Hiện thanh bên",
+                hideSidebar: "Ẩn thanh bên"
+            )
         case .uk:
             return Self(go: "Перейти", back: "Назад", forward: "Уперед",
                         showSidebar: "Показати бічну панель", hideSidebar: "Сховати бічну панель")

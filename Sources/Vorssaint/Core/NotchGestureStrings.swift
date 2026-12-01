@@ -56,6 +56,12 @@ extension FeatureStrings {
             title: "Dynamic Island 제스처",
             description: "스크롤로 Dynamic Island를 열고 닫고, 옆으로 쓸어 곡을 바꾸세요.",
             hint: "아래로 스크롤하면 열립니다. 상단 줄에서 위로 스크롤하면 닫힙니다. 음악 위에서 좌우로 쓸면 곡이 바뀝니다. 목록은 기존처럼 스크롤됩니다.")
+        case .vi:
+            return NotchGestureStrings(
+                title: "Cử chỉ Dynamic Island",
+                description: "Mở và đóng Dynamic Island bằng cách cuộn, vuốt để đổi bài hát.",
+                hint: "Cuộn xuống để mở. Cuộn lên trên hàng trên cùng để đóng. Vuốt trái hoặc phải trên phần nhạc để đổi bài. Danh sách vẫn cuộn như bình thường."
+            )
         case .zhHans: return NotchGestureStrings(
             title: "Dynamic Island手势",
             description: "滚动以打开或关闭Dynamic Island，左右轻扫以切换歌曲。",

@@ -101,17 +101,60 @@ struct SwitcherView: View {
                 cardGrid
             }
         }
-        .padding(SwitcherGrid.padding)
+        .padding(usesAltTabRows ? AltTabLayout.panelPadding : SwitcherGrid.padding)
         .padding(.top, switcher.searchTopInset)
-        .background(HUDBackdrop(cornerRadius: 24))
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(HUDBackdrop(cornerRadius: panelCornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: panelCornerRadius, style: .continuous))
         .overlay(alignment: .topTrailing) {
             searchChip
         }
         .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: panelCornerRadius, style: .continuous)
                 .strokeBorder(minimalPreviews ? Color.clear : SwitcherIconStyle.stroke, lineWidth: 1)
         )
+    }
+
+    /// Bố cục kiểu AltTab đang dùng (lưới đã xếp theo hàng).
+    private var usesAltTabRows: Bool { !switcher.grid.rowItems.isEmpty }
+
+    private var panelCornerRadius: CGFloat { usesAltTabRows ? AltTabLayout.panelCornerRadius : 24 }
+
+    /// Các hàng ô kiểu AltTab: ô rộng theo tỉ lệ cửa sổ, canh giữa từng hàng.
+    private var altTabRows: some View {
+        VStack(spacing: AltTabLayout.rowSpacing) {
+            ForEach(Array(switcher.grid.rowItems.enumerated()), id: \.offset) { _, row in
+                HStack(spacing: AltTabLayout.tileSpacing) {
+                    ForEach(row, id: \.self) { index in
+                        if switcher.windows.indices.contains(index) {
+                            let window = switcher.windows[index]
+                            AltTabTile(window: window,
+                                       preview: window.previewWindowID.flatMap { switcher.previews[$0] },
+                                       thumbSize: CGSize(
+                                           width: switcher.grid.thumbWidths.indices.contains(index)
+                                               ? switcher.grid.thumbWidths[index] : switcher.grid.thumbHeight,
+                                           height: switcher.grid.thumbHeight),
+                                       isSelected: index == switcher.selectedIndex,
+                                       onCommit: {
+                                           switcher.select(index: index)
+                                           switcher.commitSession()
+                                       },
+                                       onClose: {
+                                           switcher.closeWindow(window)
+                                       })
+                                .id(window.id)
+                                .onHover { hovering in
+                                    if hovering {
+                                        switcher.hoverSelect(index: index)
+                                    } else {
+                                        switcher.hoverSelectEnded(index: index)
+                                    }
+                                }
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
     }
 
     @ViewBuilder
@@ -182,6 +225,9 @@ struct SwitcherView: View {
     private var cardGrid: some View {
         ScrollViewReader { proxy in
             ScrollView(.vertical, showsIndicators: false) {
+                if usesAltTabRows {
+                    altTabRows
+                } else {
                 LazyVGrid(
                     columns: Array(repeating: GridItem(.fixed(SwitcherGrid.cardWidth),
                                                        spacing: SwitcherGrid.spacing),
@@ -209,6 +255,7 @@ struct SwitcherView: View {
                                 }
                             }
                     }
+                }
                 }
             }
             .scrollDisabled(switcher.grid.rows <= switcher.grid.visibleRows)
@@ -1230,5 +1277,96 @@ private struct WindowCard: View {
         .onHover { isCloseHovering = $0 }
         .help(l10n.s.dockPreviewCloseWindow)
         .accessibilityLabel(l10n.s.dockPreviewCloseWindow)
+    }
+}
+
+/// Một ô ⌘Tab kiểu AltTab: dòng biểu tượng + tên ở trên, ảnh cửa sổ bên dưới,
+/// ô đang chọn tô màu nhấn nhạt kèm viền.
+private struct AltTabTile: View {
+    let window: SwitcherItem
+    let preview: CGImage?
+    let thumbSize: CGSize
+    let isSelected: Bool
+    let onCommit: () -> Void
+    let onClose: () -> Void
+
+    @State private var isHovering = false
+    @State private var isCloseHovering = false
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: AltTabLayout.tileCornerRadius, style: .continuous)
+    }
+
+    /// Nút × đóng cửa sổ (hiện khi rê chuột vào ô, như AltTab). Ô "app không có cửa sổ"
+    /// thì không có gì để đóng nên không hiện.
+    @ViewBuilder
+    private var closeButton: some View {
+        if isHovering && window.windowID != nil {
+            Button(action: onClose) {
+                ZStack {
+                    Circle().fill(isCloseHovering ? Color.red : Color.red.opacity(0.85))
+                    Image(systemName: "xmark")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+                .frame(width: 18, height: 18)
+                .shadow(color: .black.opacity(0.3), radius: 1.5, y: 0.5)
+                .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .help("Đóng cửa sổ")
+            .accessibilityLabel("Đóng cửa sổ")
+            .onHover { isCloseHovering = $0 }
+            .padding(4)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AltTabLayout.headerGap) {
+            if AltTabLayout.showsHeader {
+                HStack(spacing: 5) {
+                    if let icon = window.appIcon {
+                        Image(nsImage: icon)
+                            .resizable()
+                            .frame(width: AltTabLayout.headerIconSize, height: AltTabLayout.headerIconSize)
+                    }
+                    Text(window.displayTitle)
+                        .font(.system(size: AltTabLayout.headerFontSize,
+                                      weight: isSelected ? .semibold : .regular))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .foregroundStyle(isSelected ? .primary : .secondary)
+                }
+                .frame(width: thumbSize.width, height: AltTabLayout.headerHeight, alignment: .leading)
+            }
+            ZStack {
+                if let preview {
+                    Image(decorative: preview, scale: 2)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                        .shadow(color: .black.opacity(0.18), radius: 2, y: 1)
+                } else if let icon = window.appIcon {
+                    Image(nsImage: icon)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: min(thumbSize.height * 0.7, 96))
+                }
+            }
+            .frame(width: thumbSize.width, height: thumbSize.height)
+        }
+        .padding(AltTabLayout.tilePadding)
+        .background(
+            shape.fill(isSelected ? Color.accentColor.opacity(0.2)
+                       : (isHovering ? Color.accentColor.opacity(0.1) : Color.clear))
+        )
+        .overlay(
+            shape.strokeBorder(isSelected ? Color.accentColor : Color.clear,
+                               lineWidth: AltTabLayout.highlightBorderWidth)
+        )
+        .contentShape(shape)
+        .onTapGesture { onCommit() }
+        .overlay(alignment: .topTrailing) { closeButton }
+        .onHover { isHovering = $0 }
     }
 }

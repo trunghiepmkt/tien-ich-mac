@@ -6,7 +6,7 @@ import Foundation
 /// Static identity of the app, shared by UI, notifications and tooling.
 enum AppInfo {
     static let name = "Vorssaint"
-    static let copyright = "© 2026 Vorssaint"
+    static let copyright = "Dựa trên Vorssaint (GPL-3.0) · bản tiếng Việt"
     static let websiteURL = URL(string: "https://vorssaint.com")!
     static let repositoryURL = URL(string: "https://github.com/vorssaint/vorssaint-utils")!
     static let coffeeURL = URL(string: "https://buymeacoffee.com/vorssaint")!

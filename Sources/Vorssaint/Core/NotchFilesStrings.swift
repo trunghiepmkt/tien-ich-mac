@@ -212,6 +212,25 @@ extension FeatureStrings {
             optimizeMedia: "미디어 최적화",
             optimizeDropHint: "이미지 또는 동영상 하나를 아일랜드로 드래그한 뒤 미디어 최적화에 놓으면 사본 저장 방식을 선택할 수 있습니다.",
             resumeMedia: "미디어로 돌아가기")
+        case .vi:
+            return NotchFilesStrings(
+                archive: "Tạo ZIP",
+                archiveHint: "Mỗi mục đã chọn được lưu thành một ZIP riêng. Bản gốc giữ nguyên.",
+                saved: "Đã lưu",
+                downloadsTitle: "Tải về",
+                downloadsDescription: "Xem tệp mới vào thư mục bạn chọn, ngay trong Dynamic Island.",
+                downloadsHint: "Chọn thư mục trình duyệt lưu tệp tải về. Chỉ thư mục đó được theo dõi.",
+                chooseFolder: "Chọn thư mục…",
+                folderUnavailable: "Thư mục này không khả dụng. Chọn lại để khôi phục quyền truy cập.",
+                waiting: "Không có tệp trong thư mục này",
+                inProgress: "Đang tải",
+                totalUnknown: "Không rõ tổng dung lượng",
+                completed: "Đã tải xong",
+                clearFolder: "Bỏ thư mục",
+                optimizeMedia: "Tối ưu media",
+                optimizeDropHint: "Kéo ảnh hoặc một video vào đảo, rồi thả lên Tối ưu media để chọn cách lưu bản sao.",
+                resumeMedia: "Quay lại media"
+            )
         case .zhHans: return NotchFilesStrings(
             archive: "创建 ZIP",
             archiveHint: "每个所选项目单独保存为 ZIP。原始文件保持不变。",

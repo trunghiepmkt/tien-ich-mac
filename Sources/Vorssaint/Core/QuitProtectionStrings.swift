@@ -68,6 +68,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -457,6 +458,41 @@ extension QuitProtectionStrings {
         extraCloseHUDFormat: "닫으려면 %@ 사용",
         cancelHint: "Esc 취소",
         releaseHint: "손을 떼어 확인",
+        shiftKey: "Shift",
+        optionKey: "Option",
+        controlKey: "Control"
+    )
+
+    static let vi = QuitProtectionStrings(
+        name: "Bảo vệ khi thoát & đóng",
+        description: "Bảo vệ ⌘Q và ⌘W khỏi bị nhấn nhầm",
+        intro: "Thiết lập riêng cho từng phím tắt. Thao tác gốc chỉ được thực hiện sau khi hoàn tất xác nhận đã chọn.",
+        enabled: "Bảo vệ phím tắt này",
+        enabledCaption: "Các phím tắt Command khác vẫn hoạt động bình thường.",
+        mode: "Chế độ xác nhận",
+        hold: "Giữ để xác nhận",
+        doublePress: "Nhấn đúp",
+        extraModifier: "Yêu cầu phím bổ trợ thêm",
+        holdDuration: "Thời gian giữ",
+        doublePressInterval: "Khoảng cách giữa hai lần nhấn",
+        modifier: "Phím bổ trợ thêm",
+        appScope: "Ứng dụng",
+        allApps: "Tất cả ứng dụng",
+        selectedOnly: "Chỉ ứng dụng đã chọn",
+        allExceptSelected: "Tất cả trừ ứng dụng đã chọn",
+        exceptions: "Ngoại lệ",
+        noExceptions: "Chưa chọn ứng dụng nào",
+        addApp: "Thêm ứng dụng…",
+        feedback: "Hiện phản hồi trực quan",
+        accessibilityCaption: "Tính năng bảo vệ dùng Trợ năng để theo dõi toàn cục chỉ riêng ⌘Q và ⌘W.",
+        holdQuitHUDFormat: "Giữ %@ để thoát",
+        holdCloseHUDFormat: "Giữ %@ để đóng",
+        doubleQuitHUDFormat: "Bấm %@ lần nữa để thoát",
+        doubleCloseHUDFormat: "Bấm %@ lần nữa để đóng",
+        extraQuitHUDFormat: "Dùng %@ để thoát",
+        extraCloseHUDFormat: "Dùng %@ để đóng",
+        cancelHint: "Esc để hủy",
+        releaseHint: "Thả ra để xác nhận",
         shiftKey: "Shift",
         optionKey: "Option",
         controlKey: "Control"

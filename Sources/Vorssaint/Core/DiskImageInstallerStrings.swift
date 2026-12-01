@@ -40,6 +40,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -300,6 +301,29 @@ extension DiskImageInstallerStrings {
         revealAppOption: "설치한 앱을 Finder에서 표시",
         installedKeptDownloadBodyFormat: "%@이(가) %@에 준비되었습니다. 디스크 이미지를 추출했고 다운로드는 그대로 두었습니다.",
         installingFormat: "%@ 설치 중…"
+    )
+
+    static let vi = DiskImageInstallerStrings(
+        title: "Trình cài đặt từ ảnh đĩa",
+        hubDescription: "Cài đặt ứng dụng duy nhất trong ảnh đĩa và dọn dẹp tệp tải về",
+        useUserApplications: "Cài vào thư mục Applications trong thư mục người dùng",
+        applicationsFolder: "thư mục Applications",
+        userApplicationsFolder: "thư mục Applications trong thư mục người dùng",
+        promptTitle: "Cài đặt ứng dụng này?",
+        promptBodyFormat: "%@ sẽ được chép vào %@ và ảnh đĩa sẽ được tháo ra.",
+        installButton: "Cài đặt",
+        installedTitle: "Đã cài đặt ứng dụng",
+        installedBodyFormat: "%@ đã sẵn sàng trong %@. Ảnh đĩa đã được tháo ra và tệp tải về đã chuyển vào Thùng rác.",
+        installedKeepingMountBodyFormat: "%@ đã được cài vào %@, nhưng không tháo được ảnh đĩa. Tệp tải về được giữ lại.",
+        installedKeepingDownloadBodyFormat: "%@ đã được cài vào %@ và ảnh đĩa đã được tháo ra, nhưng không chuyển được tệp tải về vào Thùng rác.",
+        failedTitle: "Không thể cài đặt",
+        failedBody: "Không có gì thay đổi. Vẫn có thể kéo ứng dụng vào Ứng dụng.",
+        verificationFailedBody: "Mac này không thể xác minh ứng dụng nên chưa cài đặt gì.",
+        alreadyInstalledBodyFormat: "%@ đã có sẵn trong Ứng dụng.",
+        trashDownloadOption: "Chuyển tệp tải về vào Thùng rác",
+        revealAppOption: "Hiện ứng dụng trong Ứng dụng",
+        installedKeptDownloadBodyFormat: "%@ đã sẵn sàng trong %@. Ảnh đĩa đã được tháo ra và tệp tải về được giữ lại.",
+        installingFormat: "Đang cài đặt %@…"
     )
 
     static let zhHans = DiskImageInstallerStrings(

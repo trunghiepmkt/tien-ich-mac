@@ -181,6 +181,21 @@ extension FeatureStrings {
                 skipPreviewCheckbox: "업데이트 전에 새로운 기능 보지 않기",
                 showPreviewToggle: "업데이트 전에 새로운 기능 보기",
                 showPreviewCaption: "업데이트할 때마다 설치된 기능의 변경 사항은 계속 표시됩니다.")
+        case .vi:
+            return WhatsNewStrings(
+                updatedFromFormat: "Cập nhật từ %@",
+                newFeatures: "Tính năng mới",
+                yourFeatures: "Tính năng của bạn",
+                notInstalled: "Chưa cài",
+                kindNew: "Mới",
+                kindChanged: "Đã đổi",
+                kindFixed: "Đã sửa",
+                updated: "Đã cập nhật",
+                chooseFeatureHint: "Chọn một tính năng để xem nó có gì thay đổi.",
+                skipPreviewCheckbox: "Không hiện điểm mới trước khi cập nhật",
+                showPreviewToggle: "Hiện điểm mới trước khi cập nhật",
+                showPreviewCaption: "Những thay đổi trong tính năng của bạn vẫn hiện sau mỗi lần cập nhật."
+            )
         case .uk:
             return WhatsNewStrings(
                 updatedFromFormat: "Оновлено з версії %@",

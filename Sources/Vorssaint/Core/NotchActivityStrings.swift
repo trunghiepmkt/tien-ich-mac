@@ -378,6 +378,38 @@ extension FeatureStrings {
             lowBattery: "배터리 부족",
             keepAwakeActivity: "닫힌 섬에 절전 방지 표시",
             keepAwakeActivityHint: "진행 중인 세션이 남은 시간과 함께 카메라 옆에 표시되며, 끝이 없으면 ∞로 표시됩니다.")
+        case .vi:
+            return NotchActivityStrings(
+                timer: "Hẹn giờ",
+                timerDescription: "Hẹn giờ và các phiên tập trung trong Dynamic Island.",
+                pomodoro: "Pomodoro",
+                stopwatch: "Bấm giờ",
+                focus: "Tập trung",
+                shortBreak: "Nghỉ ngắn",
+                longBreak: "Nghỉ dài",
+                pomodoroHint: "Bắt đầu từng giai đoạn khi đã sẵn sàng. Chu kỳ kết thúc sau phiên tập trung cuối cùng.",
+                totalSessions: "Tổng số phiên",
+                longBreakInterval: "Số phiên giữa các lần nghỉ dài",
+                sessionProgress: "Phiên %d trên %d",
+                pomodoroFinished: "Đã hoàn thành Pomodoro",
+                minutes: "Phút",
+                start: "Bắt đầu",
+                resume: "Tiếp tục",
+                finished: "Hết giờ",
+                soundEnabled: "Phát âm thanh khi hết giờ",
+                hideTimerCountdown: "Ẩn đếm ngược hẹn giờ",
+                camera: "Gương camera",
+                cameraUnavailable: "Không thể khởi động camera. Hãy thử mở lại.",
+                cameraHint: "Mở gương trực tiếp tại đây. Camera dừng khi rời khỏi màn hình này.",
+                startCamera: "Mở camera",
+                stopCamera: "Dừng camera",
+                accessories: "Thông báo phụ kiện",
+                accessoryDescription: "Hiển thị các phụ kiện đã kết nối và cảnh báo một lần khi pin giảm còn 20%.",
+                connected: "Đã kết nối",
+                lowBattery: "Pin yếu",
+                keepAwakeActivity: "Hiện “Giữ máy thức” khi đảo đóng",
+                keepAwakeActivityHint: "Phiên đang chạy hiện cạnh camera với thời gian còn lại, hoặc ∞ khi không có giờ kết thúc."
+            )
         case .zhHans: return NotchActivityStrings(
             timer: "计时器",
             timerDescription: "在Dynamic Island中使用计时器、秒表和专注时段。",

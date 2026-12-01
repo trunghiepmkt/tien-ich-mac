@@ -57,6 +57,13 @@ extension FeatureStrings {
             return RecorderExportStrings(
                 speed: "내보내기 속도", custom: "사용자 지정 속도", duration: "내보내기 재생 시간",
                 previewNote: "동영상, GIF 및 공유 링크에 적용됩니다. 편집 미리보기는 1×로 유지되며 원본 녹화는 변경되지 않습니다.")
+        case .vi:
+            return RecorderExportStrings(
+                speed: "Tốc độ xuất",
+                custom: "Tốc độ tuỳ chỉnh",
+                duration: "Thời lượng xuất",
+                previewNote: "Áp dụng cho video, GIF và liên kết chia sẻ. Bản xem trước khi sửa vẫn ở 1×; bản quay gốc không đổi."
+            )
         case .uk:
             return RecorderExportStrings(
                 speed: "Швидкість експорту", custom: "Власна швидкість", duration: "Тривалість експорту",

@@ -25,6 +25,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -120,6 +121,14 @@ extension MouseClickDebounceStrings {
         moreOptions: "추가 옵션",
         windowLabel: "필터 시간",
         windowCaption: "이 시간 안에 반복된 클릭은 실수로 중복된 클릭으로 처리됩니다."
+    )
+
+    static let vi = MouseClickDebounceStrings(
+        title: "Lọc nhấp chuột thừa",
+        caption: "Bỏ qua các cú nhấp chuột thừa xảy ra nhanh do nút chuột bị mòn, không làm chậm các cú nhấp bình thường.",
+        moreOptions: "Thêm tùy chọn",
+        windowLabel: "Khoảng thời gian lọc",
+        windowCaption: "Một cú nhấp lặp lại trong khoảng thời gian này sẽ bị coi là nhấp trùng ngoài ý muốn."
     )
 
     static let zhHans = MouseClickDebounceStrings(

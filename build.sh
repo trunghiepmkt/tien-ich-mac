@@ -43,12 +43,12 @@ for arg in "$@"; do
 done
 
 if (( DEV )); then
-    APP_NAME="Vorssaint (Developer)"
-    EXECUTABLE="VorssaintDeveloper"
-    APP_BUNDLE_ID="com.vorssaint.utils.dev"
+    APP_NAME="Tiện Ích Mac"
+    EXECUTABLE="TienIchMac"
+    APP_BUNDLE_ID="vn.tienichmac.app.dev"
     BUILD_VARIANT_FLAGS=(-D VORSSAINT_DEVELOPMENT)
-    APP_OPTIMIZATION_FLAGS=(-Onone)
-    BUILD_CONFIGURATION="debug"
+    APP_OPTIMIZATION_FLAGS=(-O)
+    BUILD_CONFIGURATION="release"
 else
     APP_NAME="Vorssaint"
     EXECUTABLE="Vorssaint"
@@ -208,9 +208,12 @@ SDK_COMPAT_FLAGS=()
 VM_STATISTICS_COMPAT_FLAGS=(-I Sources/VMStatisticsCompat)
 HID_EVENT_SYSTEM_FLAGS=(-I Sources/HIDEventSystem)
 CORE_AUDIO_TAP_FLAGS=(-I Sources/CoreAudioTapCompat)
-GIF_CODEC_FLAGS=(-I Sources/RecorderGIFCodec)
+GIF_CODEC_FLAGS=(-I Sources/RecorderGIFCodec -I Sources/WebPCodec)
+# Tiện Ích Mac: WebP (libwebp tĩnh trong Sources/WebPCodec/vendor) đi cùng mã GIF.
 GIF_CODEC_OBJECTS=(build/objects/recorder-gif-codec/RecorderGIFCodec.o
-                   build/objects/recorder-gif-codec/cgif_raw.o)
+                   build/objects/recorder-gif-codec/cgif_raw.o
+                   build/objects/recorder-gif-codec/WebPCodec.o
+                   Sources/WebPCodec/vendor/lib/libwebp_tienich.a)
 if [[ "$SDK" == "$PINNED_SDK" ]]; then
     # Swift 6.4 can read the SDK 26 interfaces when given their compiler version.
     SDK_COMPAT_FLAGS=(-Xfrontend -interface-compiler-version -Xfrontend 6.3.2)
@@ -254,6 +257,8 @@ xcrun clang -O3 -std=c99 -target "$TARGET" -isysroot "$SDK" \
     -c Sources/RecorderGIFCodec/RecorderGIFCodec.c -o "$GIF_CODEC_OBJECTS[1]"
 xcrun clang -O3 -std=c99 -target "$TARGET" -isysroot "$SDK" \
     -c Sources/RecorderGIFCodec/vendor/cgif/cgif_raw.c -o "$GIF_CODEC_OBJECTS[2]"
+xcrun clang -O3 -std=c99 -target "$TARGET" -isysroot "$SDK" \
+    -c Sources/WebPCodec/WebPCodec.c -o "$GIF_CODEC_OBJECTS[3]"
 
 if (( TEST )); then
     python3 Tests/generate_sources.py
@@ -671,6 +676,8 @@ echo "▸ Generating app icon…"
 swift Tools/MakeIcon.swift build/AppIcon.iconset
 xattr -c -r build/AppIcon.iconset build/AppIcon.icns build/MenuBarIcon.png build/MenuBarIcon@2x.png build/BrandMark.png 2>/dev/null || true
 ACTOOL_BIN="$(xcrun --find actool 2>/dev/null || true)"
+# Bản "Tiện Ích Mac": không dùng bộ biểu tượng thích ứng của Vorssaint (thương hiệu của họ).
+if (( DEV )); then ACTOOL_BIN=""; rm -f build/Assets.car; fi
 ICON_TMP="$(mktemp -d)"
 ADAPTIVE_SKIP=""
 if [[ -z "$ACTOOL_BIN" ]]; then
@@ -723,6 +730,7 @@ if (( DEV )); then
     /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $APP_BUNDLE_ID" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleName $APP_NAME" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" "$STAGE/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$STAGE/Contents/Info.plist" 2>/dev/null || true
     /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable $EXECUTABLE" "$STAGE/Contents/Info.plist"
     FAN_PLIST="$STAGE/Contents/Library/LaunchDaemons/$FAN_HELPER_ID.plist"
     /usr/libexec/PlistBuddy -c "Set :Label $FAN_HELPER_ID" "$FAN_PLIST"

@@ -24,6 +24,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -108,6 +109,13 @@ extension ClipboardIgnoredAppsStrings {
         addButton: "앱 추가…",
         removeButton: "제거",
         caption: "이 앱들에서 복사한 내용은 기록에 저장되지 않습니다."
+    )
+
+    static let vi = ClipboardIgnoredAppsStrings(
+        listTitle: "App bỏ qua",
+        addButton: "Thêm App…",
+        removeButton: "Xóa",
+        caption: "Nội dung sao chép trong các App này sẽ không được lưu vào lịch sử."
     )
 
     static let zhHans = ClipboardIgnoredAppsStrings(

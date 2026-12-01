@@ -656,8 +656,23 @@ final class MediaService: ObservableObject {
                                                               resizeMode: options.resizeMode) else {
             throw MediaFailureBox(.imageTooLarge)
         }
-        guard let sourceImage = MediaImageProcessing.decode(source, maximumDimension: maxPixel) else {
+        // Tách nền sẽ cắt sát vật -> giải mã lớn hơn để vật cắt ra vẫn đủ nét.
+        let decodeMax = options.removeBackground
+            ? max(maxPixel, min(4096, Int(max(sourceSize.width, sourceSize.height))))
+            : maxPixel
+        guard let decodedImage = MediaImageProcessing.decode(source, maximumDimension: decodeMax) else {
             throw MediaFailureBox(.unsupported)
+        }
+        // Tiện Ích Mac: tách nền trước, nên đổi cỡ / nền trắng tính theo vật đã cắt sát.
+        var sourceImage = decodedImage
+        if options.removeBackground {
+            try checkCancellation(token)
+            guard let subject = MediaImageExtras.removeBackground(decodedImage) else {
+                throw MediaFailureBox(.failed(L10n.shared.language == .vi
+                    ? "Không tìm thấy vật chính trong ảnh để tách nền."
+                    : "No subject found to remove the background from."))
+            }
+            sourceImage = subject
         }
         let targetSize = options.resizeMode.targetSize(
             for: CGSize(width: sourceImage.width, height: sourceImage.height)
@@ -686,6 +701,13 @@ final class MediaService: ObservableObject {
         if options.format == .pdf {
             try writePDF(image: image, outputURL: outputURL,
                          quality: MediaSupport.sanitizedQuality(options.quality))
+        } else if options.format == .webp {
+            // ImageIO của macOS không ghi được WebP -> dùng libwebp (không giữ EXIF).
+            guard let data = MediaImageExtras.webpData(image,
+                                                       quality: MediaSupport.sanitizedQuality(options.quality)) else {
+                throw MediaFailureBox(.unsupported)
+            }
+            try data.write(to: outputURL, options: .atomic)
         } else {
             let type = options.format.contentType.identifier
             guard let destination = CGImageDestinationCreateWithURL(outputURL as CFURL, type as CFString, 1, nil) else {

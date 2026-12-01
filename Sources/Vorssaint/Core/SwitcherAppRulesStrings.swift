@@ -28,6 +28,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -156,6 +157,17 @@ extension SwitcherAppRulesStrings {
         windowsOnly: "창이 있을 때만",
         hidden: "항상 숨기기",
         caption: "각 앱의 표시 방식을 선택합니다. 규칙이 없는 앱은 위의 설정을 사용합니다."
+    )
+
+    static let vi = SwitcherAppRulesStrings(
+        listTitle: "Quy tắc theo ứng dụng",
+        addButton: "Thêm ứng dụng…",
+        removeButton: "Xóa",
+        behaviorLabel: "Cách hiển thị trong bộ chuyển đổi",
+        showWithoutWindows: "Hiển thị dù không có cửa sổ",
+        windowsOnly: "Chỉ khi có cửa sổ",
+        hidden: "Không bao giờ hiển thị",
+        caption: "Chọn cách mỗi ứng dụng xuất hiện. Ứng dụng không có quy tắc riêng sẽ dùng lựa chọn ở trên."
     )
 
     static let zhHans = SwitcherAppRulesStrings(

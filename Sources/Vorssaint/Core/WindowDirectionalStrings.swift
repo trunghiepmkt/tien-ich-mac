@@ -18,6 +18,11 @@ struct WindowDirectionalStrings {
         case .it: return .init(title: "Scorciatoia + puntatore", caption: "Tieni premuta la scorciatoia, sposta il puntatore verso un bordo o angolo e rilascia per posizionare la finestra attiva.")
         case .ja: return .init(title: "ショートカット＋ポインタ配置", caption: "ショートカットを押したままポインタを端または角へ動かし、放すとアクティブウインドウを配置します。")
         case .ko: return .init(title: "단축키 + 포인터 배치", caption: "단축키를 누른 채 포인터를 가장자리나 모서리로 이동한 다음 놓아 활성 윈도우를 배치합니다.")
+        case .vi:
+            return .init(
+                title: "Phím tắt + vị trí con trỏ",
+                caption: "Giữ phím tắt, di con trỏ về phía một cạnh hoặc góc màn hình, rồi thả ra để đặt cửa sổ đang chọn vào đó."
+            )
         case .zhHans: return .init(title: "快捷键 + 鼠标布局", caption: "按住快捷键，将鼠标移向屏幕边缘或角落，松开后摆放当前窗口。")
         case .zhTW: return .init(title: "快速鍵 + 滑鼠配置", caption: "按住快速鍵，將滑鼠移向螢幕邊緣或角落，放開後配置目前視窗。")
         case .zhHK: return .init(title: "快捷鍵 + 滑鼠配置", caption: "按住快捷鍵，將滑鼠移向螢幕邊緣或角落，放開後配置目前視窗。")

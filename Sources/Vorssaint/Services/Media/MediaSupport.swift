@@ -47,7 +47,7 @@ struct MediaDurationLoading {
 }
 
 enum MediaImageFormat: String, CaseIterable, Codable, Identifiable {
-    case jpeg, heic, png, pdf
+    case jpeg, heic, png, pdf, webp
 
     var id: String { rawValue }
 
@@ -57,6 +57,7 @@ enum MediaImageFormat: String, CaseIterable, Codable, Identifiable {
         case .heic: return .heic
         case .png: return .png
         case .pdf: return .pdf
+        case .webp: return .webP
         }
     }
 
@@ -66,6 +67,7 @@ enum MediaImageFormat: String, CaseIterable, Codable, Identifiable {
         case .heic: return "heic"
         case .png: return "png"
         case .pdf: return "pdf"
+        case .webp: return "webp"
         }
     }
 
@@ -331,6 +333,8 @@ struct MediaImageOptions: Codable, Equatable {
     var renamePattern: MediaImageRenamePattern
     var background: MediaImageBackground
     var preserveModificationDate: Bool
+    /// Tiện Ích Mac: tách nền (Vision) trước khi đổi cỡ — ảnh sản phẩm nền trắng/trong suốt.
+    var removeBackground: Bool = false
 
     init(quality: Double,
          maxDimension: Int,
@@ -340,7 +344,8 @@ struct MediaImageOptions: Codable, Equatable {
          watermark: MediaImageWatermark = .off,
          renamePattern: MediaImageRenamePattern = .automatic,
          background: MediaImageBackground = .transparent,
-         preserveModificationDate: Bool = false) {
+         preserveModificationDate: Bool = false,
+         removeBackground: Bool = false) {
         self.quality = MediaSupport.sanitizedQuality(quality)
         // Image profiles and their resize mode share one range. Keeping this
         // legacy field on the video-oriented even/7680 sanitizer let the two
@@ -353,6 +358,27 @@ struct MediaImageOptions: Codable, Equatable {
         self.renamePattern = renamePattern
         self.background = background
         self.preserveModificationDate = preserveModificationDate
+        self.removeBackground = removeBackground
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case quality, maxDimension, format, stripMetadata, resizeMode, watermark
+        case renamePattern, background, preserveModificationDate, removeBackground
+    }
+
+    // Hồ sơ lưu từ bản cũ không có removeBackground -> đọc là false thay vì hỏng cả hồ sơ.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(quality: try c.decode(Double.self, forKey: .quality),
+                  maxDimension: try c.decode(Int.self, forKey: .maxDimension),
+                  format: try c.decode(MediaImageFormat.self, forKey: .format),
+                  stripMetadata: try c.decode(Bool.self, forKey: .stripMetadata),
+                  resizeMode: try c.decode(MediaImageResizeMode.self, forKey: .resizeMode),
+                  watermark: try c.decode(MediaImageWatermark.self, forKey: .watermark),
+                  renamePattern: try c.decode(MediaImageRenamePattern.self, forKey: .renamePattern),
+                  background: try c.decode(MediaImageBackground.self, forKey: .background),
+                  preserveModificationDate: try c.decode(Bool.self, forKey: .preserveModificationDate),
+                  removeBackground: try c.decodeIfPresent(Bool.self, forKey: .removeBackground) ?? false)
     }
 }
 

@@ -25,6 +25,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -87,6 +88,11 @@ extension MonitorLayoutFeatureStrings {
     static let ko = MonitorLayoutFeatureStrings(
         shared: "측정값 및 알림",
         networkSpeedUnit: "네트워크 속도 단위"
+    )
+
+    static let vi = MonitorLayoutFeatureStrings(
+        shared: "Chỉ số và cảnh báo",
+        networkSpeedUnit: "Đơn vị tốc độ mạng"
     )
 
     static let zhHans = MonitorLayoutFeatureStrings(

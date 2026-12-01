@@ -26,6 +26,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -132,6 +133,15 @@ extension FinderRenameFeatureStrings {
         enableLabel: "단축키로 이름 변경",
         caption: "단축키는 Finder에서만 작동하며 텍스트 필드에는 영향을 주지 않습니다. F2는 일반 키로 작동합니다. 밝기를 조절한다면 Fn-F2를 누르거나 다른 단축키를 선택하세요.",
         shortcutLabel: "이름 변경"
+    )
+
+    static let vi = FinderRenameFeatureStrings(
+        pageTitle: "Phím tắt Finder",
+        hubTitle: "Phím tắt đổi tên",
+        hubDescription: "Đổi tên tệp hoặc thư mục đã chọn bằng phím tắt tự chọn.",
+        enableLabel: "Dùng phím tắt để đổi tên",
+        caption: "Phím tắt chỉ hoạt động trong Finder và không ảnh hưởng đến ô văn bản. F2 hoạt động như phím thường; trên bàn phím mà phím này điều khiển độ sáng, hãy dùng Fn-F2 hoặc chọn phím tắt khác.",
+        shortcutLabel: "Đổi tên"
     )
 
     static let zhHans = FinderRenameFeatureStrings(

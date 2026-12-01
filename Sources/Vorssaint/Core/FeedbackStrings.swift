@@ -49,6 +49,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -60,7 +61,7 @@ extension FeatureStrings {
 extension FeedbackStrings {
     static let enUS = FeedbackStrings(
         sectionTitle: "Feedback",
-        sectionCaption: "Send a bug report or feature idea directly to the person who maintains Vorssaint.",
+        sectionCaption: "Send a bug report or feature idea directly to the person who maintains Tiện Ích Mac.",
         openButton: "Send feedback",
         windowTitle: "Send feedback",
         bugTitle: "Bug",
@@ -92,7 +93,7 @@ extension FeedbackStrings {
 
     static let ptBR = FeedbackStrings(
         sectionTitle: "Feedback",
-        sectionCaption: "Envie um relato de bug ou uma ideia de recurso diretamente para quem mantém o Vorssaint.",
+        sectionCaption: "Envie um relato de bug ou uma ideia de recurso diretamente para quem mantém o Tiện Ích Mac.",
         openButton: "Enviar feedback",
         windowTitle: "Enviar feedback",
         bugTitle: "Bug",
@@ -124,7 +125,7 @@ extension FeedbackStrings {
 
     static let tr = FeedbackStrings(
         sectionTitle: "Geri bildirim",
-        sectionCaption: "Bir hata bildirimini veya özellik fikrini doğrudan Vorssaint bakımcısına gönderin.",
+        sectionCaption: "Bir hata bildirimini veya özellik fikrini doğrudan Tiện Ích Mac bakımcısına gönderin.",
         openButton: "Geri bildirim gönder",
         windowTitle: "Geri bildirim gönder",
         bugTitle: "Hata",
@@ -156,7 +157,7 @@ extension FeedbackStrings {
 
     static let ru = FeedbackStrings(
         sectionTitle: "Обратная связь",
-        sectionCaption: "Отправьте сообщение об ошибке или идею функции напрямую разработчику Vorssaint.",
+        sectionCaption: "Отправьте сообщение об ошибке или идею функции напрямую разработчику Tiện Ích Mac.",
         openButton: "Отправить отзыв",
         windowTitle: "Отправить отзыв",
         bugTitle: "Ошибка",
@@ -188,7 +189,7 @@ extension FeedbackStrings {
 
     static let es = FeedbackStrings(
         sectionTitle: "Comentarios",
-        sectionCaption: "Envía un informe de error o una idea directamente a quien mantiene Vorssaint.",
+        sectionCaption: "Envía un informe de error o una idea directamente a quien mantiene Tiện Ích Mac.",
         openButton: "Enviar comentarios",
         windowTitle: "Enviar comentarios",
         bugTitle: "Error",
@@ -220,7 +221,7 @@ extension FeedbackStrings {
 
     static let sk = FeedbackStrings(
         sectionTitle: "Spätná väzba",
-        sectionCaption: "Pošlite hlásenie o chybe alebo nápad na funkciu priamo osobe, ktorá udržiava Vorssaint.",
+        sectionCaption: "Pošlite hlásenie o chybe alebo nápad na funkciu priamo osobe, ktorá udržiava Tiện Ích Mac.",
         openButton: "Poslať spätnú väzbu",
         windowTitle: "Poslať spätnú väzbu",
         bugTitle: "Chyba",
@@ -252,7 +253,7 @@ extension FeedbackStrings {
 
     static let de = FeedbackStrings(
         sectionTitle: "Feedback",
-        sectionCaption: "Sende einen Fehlerbericht oder eine Funktionsidee direkt an den Vorssaint-Entwickler.",
+        sectionCaption: "Sende einen Fehlerbericht oder eine Funktionsidee direkt an den Tiện Ích Mac-Entwickler.",
         openButton: "Feedback senden",
         windowTitle: "Feedback senden",
         bugTitle: "Fehler",
@@ -284,7 +285,7 @@ extension FeedbackStrings {
 
     static let fr = FeedbackStrings(
         sectionTitle: "Avis",
-        sectionCaption: "Envoyez un rapport de bug ou une idée directement à la personne qui maintient Vorssaint.",
+        sectionCaption: "Envoyez un rapport de bug ou une idée directement à la personne qui maintient Tiện Ích Mac.",
         openButton: "Envoyer un avis",
         windowTitle: "Envoyer un avis",
         bugTitle: "Bug",
@@ -316,7 +317,7 @@ extension FeedbackStrings {
 
     static let it = FeedbackStrings(
         sectionTitle: "Feedback",
-        sectionCaption: "Invia una segnalazione o un’idea direttamente a chi mantiene Vorssaint.",
+        sectionCaption: "Invia una segnalazione o un’idea direttamente a chi mantiene Tiện Ích Mac.",
         openButton: "Invia feedback",
         windowTitle: "Invia feedback",
         bugTitle: "Bug",
@@ -348,7 +349,7 @@ extension FeedbackStrings {
 
     static let ja = FeedbackStrings(
         sectionTitle: "フィードバック",
-        sectionCaption: "不具合の報告や機能のアイデアを Vorssaint の開発者へ直接送信します。",
+        sectionCaption: "不具合の報告や機能のアイデアを Tiện Ích Mac の開発者へ直接送信します。",
         openButton: "フィードバックを送信",
         windowTitle: "フィードバックを送信",
         bugTitle: "不具合",
@@ -380,7 +381,7 @@ extension FeedbackStrings {
 
     static let ko = FeedbackStrings(
         sectionTitle: "피드백",
-        sectionCaption: "버그 신고나 기능 아이디어를 Vorssaint 관리자에게 직접 보냅니다.",
+        sectionCaption: "버그 신고나 기능 아이디어를 Tiện Ích Mac 관리자에게 직접 보냅니다.",
         openButton: "피드백 보내기",
         windowTitle: "피드백 보내기",
         bugTitle: "버그",
@@ -410,9 +411,41 @@ extension FeedbackStrings {
         diagnosticsChannelLabel: "업데이트 채널"
     )
 
+    static let vi = FeedbackStrings(
+        sectionTitle: "Phản hồi",
+        sectionCaption: "Gửi báo cáo lỗi hoặc ý tưởng tính năng trực tiếp cho người duy trì Tiện Ích Mac.",
+        openButton: "Gửi phản hồi",
+        windowTitle: "Gửi phản hồi",
+        bugTitle: "Lỗi",
+        featureTitle: "Ý tưởng tính năng",
+        messageLabel: "Muốn chia sẻ điều gì?",
+        bugPlaceholder: "Mô tả điều đã xảy ra và điều đã mong đợi.",
+        featurePlaceholder: "Mô tả ý tưởng và cách nó sẽ hữu ích.",
+        charactersFormat: "%d trên 2000 ký tự",
+        includeDiagnostics: "Bao gồm thông tin kỹ thuật",
+        includeDiagnosticsCaption: "Chỉ thêm phiên bản và bản dựng ứng dụng, phiên bản macOS, dòng máy Mac và ngôn ngữ ứng dụng hiển thị bên dưới. Không bao gồm nhật ký.",
+        whatSentTitle: "Nội dung sẽ được gửi",
+        whatSentBasic: "Danh mục đã chọn và nội dung văn bản ở trên.",
+        whatSentDiagnostics: "Thông tin kỹ thuật được liệt kê bên dưới.",
+        privacyNote: "Không bao gồm tên, tài khoản, email, mã định danh thiết bị, nhật ký, ảnh chụp màn hình, tệp hoặc nội dung khay nhớ tạm. Địa chỉ IP công khai được xử lý tạm thời để chống lạm dụng và không được đính kèm vào phản hồi.",
+        retentionNote: "Sau khi gửi, nội dung văn bản vẫn lưu trong các kênh hỗ trợ riêng tư cho đến khi chủ dịch vụ xóa. Bản sao chưa gửi được sẽ bị xóa vĩnh viễn sau 7 ngày.",
+        sendButton: "Gửi phản hồi",
+        sending: "Đang gửi…",
+        sentTitle: "Đã gửi phản hồi",
+        sentCaption: "Cảm ơn. Không có thông tin liên hệ nào được gửi, nên sẽ không nhận được phản hồi trực tiếp.",
+        unavailableError: "Không thể kết nối. Kiểm tra kết nối internet rồi thử lại.",
+        rateLimitError: "Quá nhiều lượt gửi từ mạng này. Vui lòng thử lại sau.",
+        genericError: "Hiện không thể gửi phản hồi.",
+        done: "Xong",
+        commandBug: "Báo lỗi",
+        commandFeature: "Đề xuất tính năng",
+        commandSubtitle: "Gửi phản hồi",
+        diagnosticsChannelLabel: "Kênh cập nhật"
+    )
+
     static let zhHans = FeedbackStrings(
         sectionTitle: "反馈",
-        sectionCaption: "将错误报告或功能建议直接发送给 Vorssaint 的维护者。",
+        sectionCaption: "将错误报告或功能建议直接发送给 Tiện Ích Mac 的维护者。",
         openButton: "发送反馈",
         windowTitle: "发送反馈",
         bugTitle: "错误",
@@ -444,7 +477,7 @@ extension FeedbackStrings {
 
     static let zhTW = FeedbackStrings(
         sectionTitle: "意見回饋",
-        sectionCaption: "將錯誤回報或功能建議直接傳送給 Vorssaint 的維護者。",
+        sectionCaption: "將錯誤回報或功能建議直接傳送給 Tiện Ích Mac 的維護者。",
         openButton: "傳送意見",
         windowTitle: "傳送意見",
         bugTitle: "錯誤",
@@ -476,7 +509,7 @@ extension FeedbackStrings {
 
     static let zhHK = FeedbackStrings(
         sectionTitle: "意見回饋",
-        sectionCaption: "將錯誤報告或功能建議直接傳送給 Vorssaint 的維護者。",
+        sectionCaption: "將錯誤報告或功能建議直接傳送給 Tiện Ích Mac 的維護者。",
         openButton: "傳送意見",
         windowTitle: "傳送意見",
         bugTitle: "錯誤",
@@ -507,7 +540,7 @@ extension FeedbackStrings {
     )
     static let uk = FeedbackStrings(
         sectionTitle: "Відгук",
-        sectionCaption: "Надішліть звіт про помилку або ідею функції безпосередньо розробнику Vorssaint.",
+        sectionCaption: "Надішліть звіт про помилку або ідею функції безпосередньо розробнику Tiện Ích Mac.",
         openButton: "Надіслати відгук",
         windowTitle: "Надіслати відгук",
         bugTitle: "Помилка",

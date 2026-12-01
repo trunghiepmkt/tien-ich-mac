@@ -239,6 +239,27 @@ extension FeatureStrings {
             signIn: "이 Codex 폴더에서 ChatGPT로 로그인하세요.",
             update: "한도를 확인하려면 Codex를 업데이트하세요.",
             failed: "한도를 확인하지 못했습니다. 다시 시도하세요.")
+        case .vi:
+            return CodexAccountStrings(
+                title: "Tài khoản Codex",
+                explanation: "Mỗi thư mục CODEX_HOME bạn thêm có một thẻ hạn mức riêng. Khi trang AI Agents đang mở, Codex kiểm tra từng cái khoảng mỗi năm phút bằng đăng nhập riêng của thư mục đó. Không gửi prompt nào.",
+                accountName: "Tên tài khoản",
+                remove: "Gỡ thẻ của tài khoản này",
+                find: "Tìm tài khoản trên máy",
+                add: "Thêm thư mục…",
+                check: "Kiểm tra hạn mức",
+                fallback: "Khi chưa thêm tài khoản, hạn mức Codex lấy từ các phiên trên máy.",
+                resetsNote: "Thẻ Làm mới hạn mức vẫn thuộc tài khoản Codex mặc định.",
+                chooseFolder: "Chọn thư mục Codex",
+                invalidFolder: "Chọn một thư mục CODEX_HOME riêng có config.toml hoặc auth.json. Thư mục phải là của bạn, người khác không ghi được, và auth.json phải riêng tư, không phải liên kết. Codex có thể làm mới đăng nhập và bộ nhớ đệm của nó ở đó.",
+                folderProblem: "Chọn lại thư mục của tài khoản này trong Cài đặt.",
+                defaultName: "Mặc định",
+                defaultAccount: "Tài khoản mặc định",
+                refreshHint: "Làm mới để kiểm tra hạn mức của tài khoản này.",
+                signIn: "Đăng nhập ChatGPT trong thư mục Codex này.",
+                update: "Cập nhật Codex để kiểm tra hạn mức.",
+                failed: "Không kiểm tra được hạn mức. Thử lại."
+            )
         case .uk: return CodexAccountStrings(
             title: "Облікові записи Codex",
             explanation: "Кожна додана папка CODEX_HOME має власну картку лімітів. Поки відкрита сторінка «ШІ-агенти», Codex перевіряє кожну приблизно раз на п’ять хвилин, використовуючи вхід цієї папки. Запити до моделі не надсилаються.",

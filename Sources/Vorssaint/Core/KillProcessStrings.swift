@@ -53,6 +53,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -92,7 +93,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Kill %@ and all its child processes?",
         killFailedTitle: "Couldn’t Kill Process",
         killFailedMessage: "The process may have already exited or require additional privileges.",
-        adminPromptFormat: "Vorssaint needs administrator access to end “%@”."
+        adminPromptFormat: "Tiện Ích Mac needs administrator access to end “%@”."
     )
 
     static let ptBR = KillProcessFeatureStrings(
@@ -125,7 +126,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Encerrar %@ e todos os seus processos filhos?",
         killFailedTitle: "Não foi possível encerrar o processo",
         killFailedMessage: "O processo pode já ter saído ou exigir privilégios adicionais.",
-        adminPromptFormat: "O Vorssaint precisa de acesso de administrador para encerrar “%@”."
+        adminPromptFormat: "O Tiện Ích Mac precisa de acesso de administrador para encerrar “%@”."
     )
 
     static let tr = KillProcessFeatureStrings(
@@ -158,7 +159,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "%@ ve tüm alt işlemleri sonlandırılsın mı?",
         killFailedTitle: "İşlem Sonlandırılamadı",
         killFailedMessage: "İşlem zaten sona ermiş veya ek yetki gerektiriyor olabilir.",
-        adminPromptFormat: "Vorssaint’in “%@” işlemini sonlandırması için yönetici erişimi gerekiyor."
+        adminPromptFormat: "Tiện Ích Mac’in “%@” işlemini sonlandırması için yönetici erişimi gerekiyor."
     )
 
     static let ru = KillProcessFeatureStrings(
@@ -191,7 +192,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Завершить %@ и все его дочерние процессы?",
         killFailedTitle: "Не удалось завершить процесс",
         killFailedMessage: "Процесс мог уже завершиться или требует дополнительных прав.",
-        adminPromptFormat: "Vorssaint нужны права администратора, чтобы завершить «%@»."
+        adminPromptFormat: "Tiện Ích Mac нужны права администратора, чтобы завершить «%@»."
     )
 
     static let es = KillProcessFeatureStrings(
@@ -224,7 +225,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "¿Finalizar %@ y todos sus procesos hijos?",
         killFailedTitle: "No se pudo finalizar el proceso",
         killFailedMessage: "El proceso puede haber terminado ya o requerir privilegios adicionales.",
-        adminPromptFormat: "Vorssaint necesita acceso de administrador para finalizar “%@”."
+        adminPromptFormat: "Tiện Ích Mac necesita acceso de administrador para finalizar “%@”."
     )
 
     static let sk = KillProcessFeatureStrings(
@@ -257,7 +258,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Ukončiť %@ a všetky jeho podradené procesy?",
         killFailedTitle: "Proces sa nepodarilo ukončiť",
         killFailedMessage: "Proces už možno skončil alebo vyžaduje ďalšie oprávnenia.",
-        adminPromptFormat: "Vorssaint potrebuje prístup správcu na ukončenie „%@“."
+        adminPromptFormat: "Tiện Ích Mac potrebuje prístup správcu na ukončenie „%@“."
     )
 
     static let de = KillProcessFeatureStrings(
@@ -290,7 +291,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "%@ und alle untergeordneten Prozesse beenden?",
         killFailedTitle: "Prozess konnte nicht beendet werden",
         killFailedMessage: "Der Prozess wurde möglicherweise bereits beendet oder benötigt zusätzliche Rechte.",
-        adminPromptFormat: "Vorssaint benötigt Administratorrechte, um „%@“ zu beenden."
+        adminPromptFormat: "Tiện Ích Mac benötigt Administratorrechte, um „%@“ zu beenden."
     )
 
     static let fr = KillProcessFeatureStrings(
@@ -323,7 +324,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Arrêter %@ et tous ses processus enfants\u{00A0}?",
         killFailedTitle: "Impossible d’arrêter le processus",
         killFailedMessage: "Le processus a peut-être déjà quitté ou nécessite des privilèges supplémentaires.",
-        adminPromptFormat: "Vorssaint a besoin d’un accès administrateur pour arrêter «\u{00A0}%@\u{00A0}»."
+        adminPromptFormat: "Tiện Ích Mac a besoin d’un accès administrateur pour arrêter «\u{00A0}%@\u{00A0}»."
     )
 
     static let it = KillProcessFeatureStrings(
@@ -356,7 +357,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Terminare %@ e tutti i suoi processi figli?",
         killFailedTitle: "Impossibile terminare il processo",
         killFailedMessage: "Il processo potrebbe essere già uscito o richiedere privilegi aggiuntivi.",
-        adminPromptFormat: "Vorssaint richiede l’accesso da amministratore per terminare “%@”."
+        adminPromptFormat: "Tiện Ích Mac richiede l’accesso da amministratore per terminare “%@”."
     )
 
     static let ja = KillProcessFeatureStrings(
@@ -425,6 +426,39 @@ extension KillProcessFeatureStrings {
         adminPromptFormat: "“%@”을(를) 종료하려면 관리자 권한이 필요합니다."
     )
 
+    static let vi = KillProcessFeatureStrings(
+        pageTitle: "Kết thúc tiến trình",
+        browseSubtitle: "Duyệt và kết thúc",
+        hubDescription: "Tìm kiếm các tiến trình đang chạy và buộc thoát, khởi động lại hoặc kết thúc cả cây tiến trình",
+        searchPlaceholder: "Lọc theo tên",
+        columnProcess: "Tiến trình",
+        columnCPU: "CPU",
+        columnMemory: "Bộ nhớ",
+        columnPID: "PID",
+        groupToggle: "Gộp nhóm các tiến trình liên quan",
+        groupCaption: "Gộp các tiến trình hỗ trợ vào dưới ứng dụng chịu trách nhiệm cho chúng.",
+        commandBarToggle: "Hiện trong Thanh lệnh",
+        commandBarCaption: "Thêm các tiến trình đang chạy vào Thanh lệnh, để tìm và kết thúc chúng mà không cần mở Cài đặt.",
+        refreshTooltip: "Làm mới",
+        pidLabelFormat: "PID %d",
+        processCountFormat: "%d tiến trình",
+        killButton: "Kết thúc",
+        forceKillButton: "Buộc kết thúc",
+        killAllFormat: "Kết thúc tất cả “%@”",
+        killTreeButton: "Kết thúc cây tiến trình",
+        restartButton: "Khởi động lại",
+        copyPID: "Sao chép PID",
+        copyPath: "Sao chép đường dẫn",
+        emptyStateTitle: "Không tìm thấy tiến trình",
+        confirmKillFormat: "Kết thúc %@?",
+        confirmForceKillFormat: "Buộc kết thúc %@?",
+        confirmKillAllFormat: "Kết thúc tất cả tiến trình “%@”?",
+        confirmKillTreeFormat: "Kết thúc %@ và tất cả tiến trình con của nó?",
+        killFailedTitle: "Không thể kết thúc tiến trình",
+        killFailedMessage: "Tiến trình có thể đã thoát hoặc cần thêm quyền.",
+        adminPromptFormat: "Tiện Ích Mac cần quyền quản trị để kết thúc “%@”."
+    )
+
     static let zhHans = KillProcessFeatureStrings(
         pageTitle: "结束进程",
         browseSubtitle: "浏览并结束",
@@ -455,7 +489,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "要结束“%@”及其所有子进程吗？",
         killFailedTitle: "无法结束进程",
         killFailedMessage: "该进程可能已经退出，或需要额外的权限。",
-        adminPromptFormat: "Vorssaint 需要您的管理员密码才能结束“%@”。"
+        adminPromptFormat: "Tiện Ích Mac 需要您的管理员密码才能结束“%@”。"
     )
 
     static let zhTW = KillProcessFeatureStrings(
@@ -488,7 +522,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "要結束「%@」及其所有子處理程序嗎？",
         killFailedTitle: "無法結束處理程序",
         killFailedMessage: "該處理程序可能已經結束，或需要額外的權限。",
-        adminPromptFormat: "Vorssaint 需要管理員權限才能結束「%@」。"
+        adminPromptFormat: "Tiện Ích Mac 需要管理員權限才能結束「%@」。"
     )
 
     static let zhHK = KillProcessFeatureStrings(
@@ -521,7 +555,7 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "要結束「%@」及其所有子處理程序嗎？",
         killFailedTitle: "無法結束處理程序",
         killFailedMessage: "該處理程序可能已經結束，或需要額外的權限。",
-        adminPromptFormat: "Vorssaint 需要管理員權限才能結束「%@」。"
+        adminPromptFormat: "Tiện Ích Mac 需要管理員權限才能結束「%@」。"
     )
     static let uk = KillProcessFeatureStrings(
         pageTitle: "Завершити процес",
@@ -553,6 +587,6 @@ extension KillProcessFeatureStrings {
         confirmKillTreeFormat: "Завершити %@ та всі його дочірні процеси?",
         killFailedTitle: "Не вдалося завершити процес",
         killFailedMessage: "Процес, можливо, вже завершився або потребує додаткових привілеїв.",
-        adminPromptFormat: "Vorssaint потрібен адміністративний доступ для завершення «%@»."
+        adminPromptFormat: "Tiện Ích Mac потрібен адміністративний доступ для завершення «%@»."
     )
 }

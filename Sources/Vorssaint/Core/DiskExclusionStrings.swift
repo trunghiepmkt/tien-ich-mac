@@ -26,6 +26,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -132,6 +133,15 @@ extension DiskExclusionStrings {
         removeButton: "제거",
         customPlaceholder: "드라이브 또는 볼륨 이름",
         caption: "이 목록에 있는 드라이브는 모든 디스크 추출 시 추출되지 않습니다."
+    )
+
+    static let vi = DiskExclusionStrings(
+        listTitle: "Ổ đĩa bị loại trừ",
+        addButton: "Thêm ổ đĩa…",
+        otherDrive: "Tên ổ đĩa khác…",
+        removeButton: "Xóa",
+        customPlaceholder: "Tên ổ đĩa hoặc phân vùng",
+        caption: "Ổ đĩa trong danh sách này không bao giờ bị đẩy ra khi dùng Đẩy ra tất cả ổ đĩa."
     )
 
     static let zhHans = DiskExclusionStrings(

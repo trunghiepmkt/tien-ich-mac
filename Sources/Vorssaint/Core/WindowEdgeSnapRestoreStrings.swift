@@ -18,6 +18,11 @@ struct WindowEdgeSnapRestoreStrings {
         case .it: return .init(title: "Ripristina la dimensione trascinando via una finestra allineata", caption: "Se trascini una finestra allineata fuori dal suo posto, torna alla dimensione che aveva prima dell’allineamento e il puntatore resta nello stesso punto della barra del titolo. Le app nell’elenco «Ignora app» vengono saltate.")
         case .ja: return .init(title: "スナップしたウインドウを引き離すと元のサイズに戻す", caption: "スナップしたウインドウをその位置からドラッグして離すと、スナップ前のサイズに戻り、ポインタはタイトルバー上の同じ位置に保たれます。「無視するApp」に入っているAppは対象外です。")
         case .ko: return .init(title: "맞춘 윈도우를 끌어내면 원래 크기로 복원", caption: "맞춰진 윈도우를 제자리에서 끌어내면 맞추기 전의 크기로 돌아가고, 포인터는 제목 막대의 같은 위치에 유지됩니다. 무시할 앱에 있는 앱은 건너뜁니다.")
+        case .vi:
+            return .init(
+                title: "Trả lại kích thước khi kéo cửa sổ đã xếp ra",
+                caption: "Kéo một cửa sổ đã xếp ra khỏi chỗ, nó trở lại kích thước trước khi xếp, con trỏ vẫn ở cùng chỗ trên thanh tiêu đề. App trong danh sách Bỏ qua app không bị áp dụng."
+            )
         case .zhHans: return .init(title: "拖离贴靠的窗口时恢复原来大小", caption: "将贴靠的窗口拖离原位时，窗口会恢复为贴靠前的大小，指针保持在标题栏的同一位置。“忽略的 App”中的 App 不受影响。")
         case .zhTW: return .init(title: "拖離貼齊的視窗時還原原本大小", caption: "將貼齊的視窗拖離原位時，視窗會還原為貼齊前的大小，指標保持在標題列的同一位置。「忽略的 App」中的 App 不受影響。")
         case .zhHK: return .init(title: "拖離貼齊的視窗時還原原本大小", caption: "將貼齊的視窗拖離原位時，視窗會還原為貼齊前的大小，指標保持在標題列的同一位置。「忽略的 App」中的 App 不受影響。")

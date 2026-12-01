@@ -48,7 +48,8 @@ struct OnboardingView: View {
         return [.accessibility, .screenRecording].filter { permissions.contains($0) }
     }
     private var steps: [OnboardingStep] {
-        [.welcome, .purpose, .permissions, .done]
+        // Tiện Ích Mac: tính năng đã cài sẵn (TienIchPreset), bỏ bước "Dùng để làm gì?".
+        [.welcome, .permissions, .done]
     }
     private var current: OnboardingStep { steps[min(max(0, index), steps.count - 1)] }
 
@@ -422,6 +423,21 @@ private struct SelectedPermissionsStep: View {
     let permissions: [AppPermission]
 
     private var hub: FeatureHubStrings { FeatureStrings.hub(l10n.language) }
+
+    /// Tiện Ích Mac: tới bước này là tự bật hộp hỏi quyền của macOS, không bắt người
+    /// dùng tự tìm nút. Trợ năng trước; Ghi màn hình sau 2 giây để hai hộp không chồng nhau.
+    private func askMissingPermissions() {
+        let perms = Permissions.shared
+        if permissions.contains(.accessibility) && !perms.accessibility {
+            perms.requestAccessibility()
+        }
+        if permissions.contains(.screenRecording) && !perms.screenRecording {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                if !perms.screenRecording { perms.requestScreenRecording() }
+            }
+        }
+    }
+
     private var otherPermissions: [AppPermission] {
         AppPermission.allCases.filter { !permissions.contains($0) }
     }
@@ -431,6 +447,7 @@ private struct SelectedPermissionsStep: View {
             StepHeader(icon: "key.horizontal.fill",
                        title: hub.tabPermissions,
                        subtitle: hub.permissionsIntro)
+                .onAppear { askMissingPermissions() }
 
             VStack(alignment: .leading, spacing: 12) {
                 Text(hub.onboardingSelectedPermissionsTitle)

@@ -47,6 +47,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -230,6 +231,22 @@ extension MouseExceptionStrings {
         captionFocusFollowsMouse: "이 앱들에서는 포인터를 올려 두어도 포커스나 윈도우 순서가 바뀌지 않습니다.",
         captionSuperKey: "이 앱 중 하나라도 열려 있으면 백그라운드에서도 Super Key가 일시 정지되고 선택한 키가 정상적으로 작동합니다.",
         pausedSuperKey: "선택한 앱이 열려 있는 동안 일시 정지됨"
+    )
+
+    static let vi = MouseExceptionStrings(
+        listTitle: "Ứng dụng không can thiệp",
+        addButton: "Thêm ứng dụng…",
+        removeButton: "Xóa",
+        captionSmoothScroll: "Trong các ứng dụng này, con lăn chuột vẫn giữ nguyên từng nấc gạt, dành cho các ứng dụng tự đọc con lăn theo cách riêng, như công cụ 3D và thiết kế.",
+        captionLinearScroll: "Con lăn giữ tốc độ mặc định của macOS trong các app này, dành cho game và công cụ 3D tự đếm nấc.",
+        captionScrollSpeed: "Con lăn giữ tốc độ thường trong các app này khi đang giữ phím tăng tốc.",
+        captionScrollDirection: "Trong các ứng dụng này, con lăn chuột vẫn giữ hướng cuộn mà macOS đưa ra.",
+        captionNavigation: "Trong các ứng dụng này, các nút bên vẫn thực hiện chức năng mà ứng dụng đã gán sẵn.",
+        captionButtonShortcuts: "Các phím tắt gán cho nút chuột sẽ không hoạt động trong các ứng dụng này, thao tác nhấn sẽ được chuyển thẳng đến ứng dụng.",
+        captionMiddleClick: "Thao tác nhấn ba ngón vẫn là một cú nhấp chuột bình thường trong các ứng dụng này.",
+        captionFocusFollowsMouse: "Di chuột qua không đổi tiêu điểm hay đưa cửa sổ lên trước trong các ứng dụng này.",
+        captionSuperKey: "Trong khi bất kỳ ứng dụng nào trong danh sách này đang mở, kể cả khi chạy nền, Phím Super sẽ tạm dừng và phím đã chọn hoạt động bình thường.",
+        pausedSuperKey: "Tạm dừng khi có ứng dụng đã chọn đang mở"
     )
 
     static let zhHans = MouseExceptionStrings(

@@ -33,6 +33,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -128,6 +129,14 @@ extension ClipboardRetentionStrings {
         oneDay: "1일",
         daysFormat: "%d일",
         caption: "제한에 도달하지 않아도 오래된 항목은 삭제됩니다. 고정된 항목은 항상 유지됩니다."
+    )
+
+    static let vi = ClipboardRetentionStrings(
+        title: "Giữ mục trong",
+        forever: "Mãi mãi",
+        oneDay: "1 ngày",
+        daysFormat: "%d ngày",
+        caption: "Mục cũ hơn bị xoá kể cả khi chưa tới giới hạn. Mục đã ghim luôn được giữ."
     )
 
     static let zhHans = ClipboardRetentionStrings(

@@ -82,6 +82,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         }
         beginStartupWatch()
         Self.boundAccessibilityWaits()
+        CPUWatchdogService.shared.syncWithPreferences()
+        ImageQuickActionsService.shared.register()
+        WorldClockService.shared.syncWithPreferences()
+        ClipboardImageCleanerService.shared.syncWithPreferences()
         // Pay the first AppKit process lookup before an input callback needs
         // it. Each click still resolves the current process independently.
         _ = AssistiveKeyboard.isRunning
@@ -251,6 +255,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             #endif
             if !defaults.bool(forKey: DefaultsKey.hasOnboarded) {
                 guard !skipStartupWindows else { return }
+                TienIchPreset.applyOnFirstRun()
                 self.showOnboarding(mode: .full)
             } else {
                 // Keep the last seen version marker current. An update is
@@ -346,6 +351,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         MiddleClickService.shared.suspend()
         ScrollInverter.shared.suspend()
         SmoothScrollService.shared.suspend()
+        MiddleAutoscrollService.shared.suspend()
         if AppFeature.mouseAcceleration.isAvailable
             || MouseAccelerationRecovery.hasPendingEntries() {
             MouseAccelerationService.shared.stop()
@@ -2853,6 +2859,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
+        CPUWatchdogService.shared.handle(response: response)
         if let transactionID = Notifier.whatsAppOrganizerTransactionID(from: response) {
             DispatchQueue.main.async {
                 WhatsAppDownloadOrganizer.shared.undoLastRun(transactionID: transactionID)

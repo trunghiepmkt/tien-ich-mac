@@ -9,6 +9,9 @@ struct MonitorAlertsControls: View {
     let compact: Bool
     @State private var notificationsDenied = false
     @AppStorage(DefaultsKey.monitorAlertCPU) private var alertCPU = false
+    // Tiện Ích Mac: canh app ngốn CPU (CPUWatchdogService)
+    @AppStorage(CPUWatchdogService.enabledKey) private var cpuWatchdog = true
+    private var cpuWatchdogTitle: String { L10n.shared.language == .vi ? "App ngốn CPU" : "CPU-hogging app" }
     @AppStorage(DefaultsKey.monitorAlertCPUTemperature) private var alertCPUTemperature = false
     @AppStorage(DefaultsKey.monitorAlertBatteryTemperature) private var alertBatteryTemperature = false
     @AppStorage(DefaultsKey.monitorAlertMemory) private var alertMemory = false
@@ -33,6 +36,8 @@ struct MonitorAlertsControls: View {
     private func formattedTemperature(_ celsius: Int) -> String {
         MetricFormat.temperature(Double(celsius), unit: selectedTemperatureUnit)
     }
+
+    private func syncCPUWatchdog() { CPUWatchdogService.shared.syncWithPreferences() }
 
     var body: some View {
         // The panel keeps its compact checkbox list; Settings draws one label
@@ -60,6 +65,7 @@ struct MonitorAlertsControls: View {
         .onChange(of: alertDiskFreePercent) { _, _ in sanitizeAlertValues() }
         .onChange(of: alertBatteryPercent) { _, _ in sanitizeAlertValues() }
         .onChange(of: alertCooldown) { _, _ in sanitizeAlertValues() }
+        .onChange(of: cpuWatchdog) { _, _ in syncCPUWatchdog() }
     }
 
     private var tiles: some View {
@@ -72,6 +78,7 @@ struct MonitorAlertsControls: View {
                     alertToken(text.cpuTemperature, symbol: "thermometer.medium", isOn: $alertCPUTemperature,
                                limit: .init(label: text.cpuTemperatureThreshold, value: $alertCPUTemperatureThreshold,
                                             range: 70...105, step: 5, formatValue: formattedTemperature))
+                    alertToken(cpuWatchdogTitle, symbol: "flame", isOn: $cpuWatchdog, limit: nil)
                 }
                 if AppFeature.monitorMemory.isAvailable {
                     alertToken(text.memory, symbol: "memorychip", isOn: $alertMemory, limit: nil)
@@ -150,6 +157,7 @@ struct MonitorAlertsControls: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if AppFeature.monitorCPU.isAvailable {
+                Toggle(cpuWatchdogTitle, isOn: $cpuWatchdog)
                 Toggle(text.cpu, isOn: $alertCPU)
                 if alertCPU {
                     Stepper("\(text.cpuThreshold) \(alertCPUThreshold)%",

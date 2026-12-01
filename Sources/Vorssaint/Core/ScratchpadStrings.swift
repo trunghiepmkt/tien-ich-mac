@@ -69,6 +69,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -615,6 +616,55 @@ extension ScratchpadFeatureStrings {
         markLink: "링크",
         formatMarks: "서식",
         textSize: "텍스트 크기"
+    )
+
+    static let vi = ScratchpadFeatureStrings(
+        pageTitle: "Sổ nháp",
+        hubDescription: "Sổ nháp nổi dùng cho ghi chú ngắn hạn",
+        panelCaption: "Ghi chú nhanh trong các thẻ riêng biệt",
+        openButton: "Mở sổ nháp",
+        placeholder: "Gõ bất cứ điều gì. Nội dung sẽ tự động được lưu.",
+        copyAll: "Sao chép tất cả",
+        copied: "Đã sao chép",
+        exportAction: "Lưu thành tệp",
+        exportFailed: "Không thể lưu tệp",
+        loadFailed: "Không thể mở ghi chú. Nội dung vẫn được giữ nguyên.",
+        saveFailed: "Không lưu được ghi chú. Hãy chép chúng sang chỗ khác trước khi thoát.",
+        clearAction: "Xóa",
+        retentionTitle: "Tự động xóa",
+        retentionNever: "Không bao giờ",
+        retentionDay: "Sau một ngày không dùng",
+        retentionWeek: "Sau một tuần không dùng",
+        retentionMonth: "Sau một tháng không dùng",
+        retentionCaption: "Sổ nháp sẽ tự xóa hết nội dung khi văn bản không được chỉnh sửa trong khoảng thời gian đó.",
+        closeOnClickOutside: "Đóng khi nhấp ra ngoài",
+        keepOpen: "Giữ mở",
+        backgroundOpacity: "Nền sổ nháp",
+        backgroundTranslucent: "Trong mờ",
+        backgroundOpaque: "Đục",
+        newPad: "Sổ nháp mới",
+        padActions: "Thao tác sổ nháp",
+        renamePad: "Đổi tên sổ nháp",
+        closePad: "Đóng sổ nháp",
+        saveName: "Lưu",
+        cancel: "Hủy",
+        deletePadMessageFormat: "Xóa “%@” và toàn bộ nội dung bên trong?",
+        padLimitFormat: "Có thể giữ tối đa %d sổ nháp",
+        previewFormatting: "Hiện định dạng",
+        editText: "Chỉnh sửa văn bản",
+        taskDone: "Xong",
+        taskNotDone: "Chưa xong",
+        markBold: "Đậm",
+        markItalic: "Nghiêng",
+        markStrikethrough: "Gạch ngang",
+        markHeading: "Tiêu đề",
+        markBullet: "Danh sách chấm",
+        markNumbered: "Danh sách số",
+        markQuote: "Trích dẫn",
+        markCode: "Mã",
+        markLink: "Liên kết",
+        formatMarks: "Định dạng",
+        textSize: "Cỡ chữ"
     )
 
     static let zhHans = ScratchpadFeatureStrings(

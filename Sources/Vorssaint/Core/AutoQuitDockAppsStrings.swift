@@ -25,6 +25,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .uk: return .uk
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
@@ -120,6 +121,14 @@ extension AutoQuitDockAppsStrings {
         addButton: "앱 추가…",
         removeButton: "제거",
         emptyNote: "추가할 수 있는 메뉴 막대 앱이 없습니다."
+    )
+
+    static let vi = AutoQuitDockAppsStrings(
+        listTitle: "App thanh menu sẽ thoát",
+        caption: "Mặc định app thanh menu vẫn mở. App bạn chọn ở đây có thể thoát sau khi cửa sổ cuối cùng đóng lúc chúng đang ở Dock. Ngoại lệ vẫn giữ chúng mở.",
+        addButton: "Thêm app…",
+        removeButton: "Gỡ",
+        emptyNote: "Không có app thanh menu nào để thêm."
     )
 
     static let uk = AutoQuitDockAppsStrings(

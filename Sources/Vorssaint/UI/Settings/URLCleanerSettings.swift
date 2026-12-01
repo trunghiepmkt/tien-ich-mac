@@ -8,6 +8,9 @@ struct URLCleanerSettings: View {
     @ObservedObject private var l10n = L10n.shared
     @ObservedObject private var cleaner = URLCleanerService.shared
     @AppStorage(DefaultsKey.urlCleanerEnabled) private var enabled = false
+    // Tiện Ích Mac: xoá thông tin ẩn trong ảnh khi chép.
+    @AppStorage(ClipboardImageCleanerService.enabledKey) private var imageCleanEnabled = true
+    @ObservedObject private var imageCleaner = ClipboardImageCleanerService.shared
     @AppStorage(DefaultsKey.urlCleanerCustomParameters) private var globalNames = ""
     @AppStorage(DefaultsKey.urlCleanerSiteParameters) private var siteNames = ""
     @AppStorage(DefaultsKey.urlCleanerDisabledParameters) private var disabledNames = ""
@@ -30,6 +33,26 @@ struct URLCleanerSettings: View {
 
     var body: some View {
         Form {
+            Section {
+                Toggle(l10n.language == .vi ? "Làm sạch ảnh khi chép" : "Clean images when copied",
+                       isOn: $imageCleanEnabled)
+                    .onChange(of: imageCleanEnabled) { _, _ in
+                        ClipboardImageCleanerService.shared.syncWithPreferences()
+                    }
+                Text(l10n.language == .vi
+                     ? "Chép ảnh (từ Ảnh, Xem trước, trình duyệt…) là tự xoá thông tin ẩn trong ảnh: vị trí GPS, máy chụp, ngày giờ, tác giả. Ảnh giữ nguyên chất lượng. File chép trong Finder không bị đụng tới."
+                     : "Copied images lose hidden metadata (GPS location, camera, date, author) automatically. Image quality is unchanged. Files copied in Finder are left alone.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if imageCleanEnabled, let at = imageCleaner.lastCleanedAt {
+                    Label((l10n.language == .vi ? "Lần làm sạch gần nhất: " : "Last cleaned: ")
+                          + at.formatted(date: .omitted, time: .shortened),
+                          systemImage: "checkmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.green)
+                }
+            }
+
             Section {
                 Toggle(l10n.s.urlCleanerEnable, isOn: $enabled)
                     .onChange(of: enabled) { _, _ in

@@ -94,6 +94,15 @@ extension FeatureStrings {
             sounds: "잠금 및 잠금 해제 사운드",
             soundsHint: "Mac이 잠기거나 잠금 해제될 때 macOS의 자물쇠 사운드를 재생합니다.",
             working: "작업 중")
+        case .vi:
+            return NotchLockScreenStrings(
+                title: "Màn hình khoá",
+                show: "Hiện trên Màn hình khoá",
+                showHint: "Nhạc và các hoạt động của Dynamic Island, như hẹn giờ, AI agent, tệp tải về và sự kiện tiếp theo, hiện phía trên ô mật khẩu. Ai nhìn thấy màn hình của bạn cũng đọc được.",
+                sounds: "Âm khoá và mở khoá",
+                soundsHint: "Phát âm ổ khoá của macOS khi Mac khoá và mở khoá.",
+                working: "Đang làm việc"
+            )
         case .zhHans: return NotchLockScreenStrings(
             title: "锁屏",
             show: "在锁屏上显示",

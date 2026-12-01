@@ -89,6 +89,14 @@ struct ShelfPromiseDeliveryStrings {
                 fullTitle: "선반이 가득 참",
                 fullBody: "첨부가 저장되었지만 선반에 남은 공간이 없습니다.",
                 okButton: "확인")
+        case .vi:
+            return .init(
+                failedTitle: "Không thể thêm tệp đính kèm",
+                failedBody: "Tệp chưa lưu xong vào kệ.",
+                fullTitle: "Kệ đã đầy",
+                fullBody: "Tệp đính kèm đã lưu xong nhưng kệ không còn chỗ trống.",
+                okButton: "OK"
+            )
         case .zhHans:
             return .init(
                 failedTitle: "无法添加附件",

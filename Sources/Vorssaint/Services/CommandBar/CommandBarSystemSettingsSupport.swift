@@ -107,6 +107,7 @@ enum CommandBarSystemSettingsSupport {
         case .it: return "it"
         case .ja: return "ja"
         case .ko: return "ko"
+        case .vi: return "vi"
         case .zhHans: return "zh_CN"
         case .zhTW: return "zh_TW"
         case .zhHK: return "zh_HK"

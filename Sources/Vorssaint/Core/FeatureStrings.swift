@@ -17,6 +17,7 @@ enum FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -37,6 +38,7 @@ enum FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -57,6 +59,7 @@ enum FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -77,6 +80,7 @@ enum FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -97,6 +101,7 @@ enum FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -133,6 +138,19 @@ struct MixerFeatureStrings {
     static let it = MixerFeatureStrings(hideInactiveApps: "Nascondi le app inattive", pin: "Fissa in alto", unpin: "Rimuovi fissaggio", moveUp: "Sposta su", moveDown: "Sposta giù", pinFirst: "Fissa all’inizio", moveLeft: "Sposta a sinistra", moveRight: "Sposta a destra", arrange: "Tieni premuto Command e trascina per riordinare", actions: "Azioni")
     static let ja = MixerFeatureStrings(hideInactiveApps: "非アクティブなアプリを隠す", pin: "一番上に固定", unpin: "固定を解除", moveUp: "上に移動", moveDown: "下に移動", pinFirst: "先頭に固定", moveLeft: "左に移動", moveRight: "右に移動", arrange: "Commandキーを押しながらドラッグして並べ替え", actions: "アクション")
     static let ko = MixerFeatureStrings(hideInactiveApps: "비활성 앱 숨기기", pin: "맨 위에 고정", unpin: "고정 해제", moveUp: "위로 이동", moveDown: "아래로 이동", pinFirst: "맨 앞에 고정", moveLeft: "왼쪽으로 이동", moveRight: "오른쪽으로 이동", arrange: "Command 키를 누른 채 드래그하여 순서 변경", actions: "동작")
+
+    static let vi = MixerFeatureStrings(
+        hideInactiveApps: "Ẩn ứng dụng không hoạt động",
+        pin: "Ghim lên đầu",
+        unpin: "Bỏ ghim",
+        moveUp: "Lên trên",
+        moveDown: "Xuống dưới",
+        pinFirst: "Ghim ra trước",
+        moveLeft: "Sang trái",
+        moveRight: "Sang phải",
+        arrange: "Giữ Command và kéo để sắp xếp lại",
+        actions: "Thao tác"
+    )
     static let zhHans = MixerFeatureStrings(hideInactiveApps: "隐藏不活跃的 App", pin: "置顶", unpin: "取消置顶", moveUp: "上移", moveDown: "下移", pinFirst: "置于最前", moveLeft: "左移", moveRight: "右移", arrange: "按住 Command 并拖移以重新排列", actions: "操作")
     static let zhTW = MixerFeatureStrings(hideInactiveApps: "隱藏非活躍的 App", pin: "置頂", unpin: "取消置頂", moveUp: "上移", moveDown: "下移", pinFirst: "置於最前", moveLeft: "左移", moveRight: "右移", arrange: "按住 Command 並拖移以重新排列", actions: "動作")
     static let zhHK = MixerFeatureStrings(hideInactiveApps: "隱藏非活躍的 App", pin: "置頂", unpin: "取消置頂", moveUp: "上移", moveDown: "下移", pinFirst: "置於最前", moveLeft: "左移", moveRight: "右移", arrange: "按住 Command 並拖移以重新排列", actions: "動作")
@@ -146,6 +164,15 @@ extension SettingsCategoryStrings {
         utilities: "유틸리티",
         app: "앱",
         appManagement: "앱 관리"
+    )
+
+    static let vi = SettingsCategoryStrings(
+        essentials: "Cơ bản",
+        windowsControls: "Cửa sổ và điều khiển",
+        files: "Tệp",
+        utilities: "Tiện ích",
+        app: "App",
+        appManagement: "Quản lý App"
     )
 }
 
@@ -214,6 +241,72 @@ extension ClipboardFeatureStrings {
         historyLayoutCards: "카드",
         historyLayoutList: "목록",
         showSourceAppIconsInList: "목록 보기에 원본 앱 아이콘 표시"
+    )
+
+    static let vi = ClipboardFeatureStrings(
+        title: "Bảng nhớ tạm",
+        enable: "Lưu lịch sử bảng nhớ tạm",
+        caption: "Lưu văn bản đã sao chép để dùng lại sau này. Mọi thứ đều được giữ trên máy và có thể xóa bất cứ lúc nào.",
+        localNote: "Mọi thứ đều được giữ trên chiếc Mac này. Các mục quá lớn sẽ bị bỏ qua.",
+        skipSensitive: "Bỏ qua văn bản có vẻ nhạy cảm",
+        skipSensitiveCaption: "Tránh lưu các chuỗi ngắn không có khoảng trắng trông giống mật khẩu, token hoặc khóa.",
+        limit: "Giới hạn",
+        limitUnlimited: "Không giới hạn",
+        showInPanel: "Hiện trong bảng điều khiển",
+        shortcut: "Phím tắt lịch sử",
+        shortcutCaption: "Mở một cửa sổ nhanh có tìm kiếm, các mục đã ghim và phím tắt ⌘1 đến ⌘9 để dán vào app trước đó.",
+        shortcutHint: "Nhấp vào một dòng để dán vào app trước đó. ⌘-nhấp để chọn nhiều mục; ⌘C sao chép mà không dán.",
+        clickRowShortcut: "Nhấp vào dòng",
+        commandClickShortcut: "⌘ Nhấp",
+        pinned: "Đã ghim",
+        recent: "Gần đây",
+        pin: "Ghim",
+        unpin: "Bỏ ghim",
+        clearRecent: "Xóa mục gần đây",
+        clearRecentKeywords: "Xoá gần đây",
+        empty: "Chưa có văn bản nào được lưu",
+        disabled: "Bật lịch sử để bắt đầu lưu văn bản đã sao chép.",
+        search: "Tìm văn bản đã sao chép",
+        copy: "Sao chép",
+        copied: "Đã sao chép",
+        delete: "Xóa mục",
+        selectMultiple: "Thêm vào chồng",
+        unselectMultiple: "Bỏ khỏi chồng",
+        selectShortcutAction: "Chọn",
+        pasteSelectedFormat: "Dán %d mục",
+        copySelectedFormat: "Sao chép %d mục",
+        clearSelection: "Bỏ chọn",
+        moveUp: "Di chuyển lên",
+        moveDown: "Di chuyển xuống",
+        noResults: "Không có kết quả",
+        active: "Đang lưu văn bản mới",
+        includeImagesFiles: "Lưu cả hình ảnh và tệp đã sao chép",
+        includeImagesFilesCaption: "Hình ảnh sẽ được thêm vào lịch sử, còn tệp được ghi nhớ dưới dạng liên kết đến vị trí của chúng. Có thể ghim và dán như bất kỳ mục văn bản nào.",
+        imageEntryLabel: "Hình ảnh",
+        fileCountFormat: "%d tệp",
+        pasteImageAsFile: "Dán hình ảnh đã sao chép dưới dạng tệp",
+        pasteImageAsFileCaption: "Khi Finder đang hoạt động, ⌘V sẽ lưu hình ảnh đã sao chép dưới dạng PNG vào thư mục hiện tại.",
+        previewLabel: "Xem trước",
+        edit: "Sửa",
+        cancel: "Hủy",
+        save: "Lưu",
+        autoClearEnable: "Tự động xóa bảng nhớ tạm sau",
+        autoClearSecondsSuffix: "giây",
+        autoClearOnSleep: "Xóa bảng nhớ tạm khi Mac vào chế độ ngủ",
+        autoClearOnDisplaySleep: "Xóa bảng nhớ tạm khi màn hình tắt",
+        autoClearOnScreenLock: "Xóa bảng nhớ tạm khi khóa màn hình",
+        autoClearCaption: "Chỉ xóa bảng nhớ tạm của hệ thống. Các mục đã lưu vẫn còn trong lịch sử.",
+        deleteSelectedFormat: "Xóa %d mục",
+        menuBarPreview: "Hiện mục sao chép mới nhất trên thanh menu",
+        menuBarPreviewCaption: "Hiện bản xem trước rút gọn của lần sao chép cuối cạnh biểu tượng. Bấm vào để mở lịch sử.",
+        menuBarPreviewLength: "Độ dài xem trước",
+        menuBarPreviewLengthSuffix: "ký tự",
+        clearRecentConfirmFormat: "Xoá mục chưa ghim (%d)?",
+        clearRecentConfirmMessage: "Mục đã ghim vẫn giữ, mọi thứ sao chép sau lúc này cũng vậy. Không thể hoàn tác.",
+        historyLayout: "Kiểu lịch sử",
+        historyLayoutCards: "Thẻ",
+        historyLayoutList: "Danh sách",
+        showSourceAppIconsInList: "Hiện biểu tượng app nguồn trong dạng danh sách"
     )
 }
 
@@ -289,9 +382,9 @@ extension WindowLayoutFeatureStrings {
         previousDisplay: "이전 디스플레이",
         edgeSnapEnable: "화면 가장자리에 윈도우 맞추기",
         edgeSnapCaption: "켠 다음 윈도우 제목 막대를 아래의 강조된 영역 중 한 곳으로 드래그해 놓으세요. 보조 키를 누른 채 옮긴 윈도우도 맞춰집니다. 영역을 클릭하면 윈도우가 놓일 위치를 고를 수 있습니다.",
-        edgeSnapSystemConflict: "macOS가 같은 가장자리를 사용 중입니다. 데스크탑 및 Dock에서 윈도우 타일링을 끄면 Vorssaint가 사용할 수 있습니다.",
+        edgeSnapSystemConflict: "macOS가 같은 가장자리를 사용 중입니다. 데스크탑 및 Dock에서 윈도우 타일링을 끄면 Tiện Ích Mac가 사용할 수 있습니다.",
         edgeSnapOpenSystemSettings: "데스크탑 및 Dock 열기",
-        edgeSnapWaitingForSystem: "Vorssaint에서 켜졌습니다. macOS 타일링을 끄면 바로 작동합니다.",
+        edgeSnapWaitingForSystem: "Tiện Ích Mac에서 켜졌습니다. macOS 타일링을 끄면 바로 작동합니다.",
         edgeSnapUseCorner: "이 모서리 사용",
         edgeSnapUseEdge: "이 가장자리 사용",
         edgeSnapAreasOnEdge: "이 가장자리의 영역",
@@ -310,13 +403,106 @@ extension WindowLayoutFeatureStrings {
         gapLarge: "크게",
         gapExtraLarge: "아주 크게"
     )
+
+    static let vi = WindowLayoutFeatureStrings(
+        title: "Bố cục cửa sổ",
+        caption: "Sắp xếp cửa sổ vào các vùng màn hình hoặc di chuyển và đổi kích thước bằng trackpad hoặc chuột.",
+        showInPanel: "Hiện trong bảng điều khiển",
+        gestureSection: "Kéo cửa sổ",
+        gestureEnable: "Di chuyển và đổi kích thước bằng cách kéo",
+        gestureCaption: "Trên trackpad hoặc chuột, giữ các phím bổ trợ được hiển thị rồi kéo tại bất kỳ vị trí nào trong cửa sổ.",
+        gestureModifiers: "Phím để di chuyển",
+        gestureMove: "Kéo để di chuyển",
+        gestureResize: "Thêm Shift và kéo để đổi kích thước",
+        gestureResizeHint: "Điểm bắt đầu sẽ chọn cạnh hoặc góc gần nhất. Với chuột, kéo bằng nút phải cũng đổi được kích thước.",
+        gestureRaiseWindow: "Đưa cửa sổ đang kéo lên trên cùng",
+        shortcuts: "Phím tắt",
+        shortcutsCaption: "Dùng phím tắt toàn cục để sắp xếp cửa sổ đang hoạt động mà không cần mở bảng điều khiển.",
+        permissionCaption: "Chỉ dùng quyền Trợ năng để di chuyển và đổi kích thước cửa sổ.",
+        noWindow: "Không tìm thấy cửa sổ đang hoạt động.",
+        missingPermission: "Cấp quyền Trợ năng để di chuyển cửa sổ.",
+        failed: "Không thể di chuyển cửa sổ này.",
+        done: "Đã sắp xếp cửa sổ.",
+        restored: "Đã khôi phục cửa sổ.",
+        noRestore: "Không có bố cục trước đó để khôi phục.",
+        target: "Cửa sổ đang hoạt động",
+        halves: "Nửa",
+        thirds: "Phần ba",
+        quarterRows: "Hàng một phần tư",
+        quarterColumns: "Cột một phần tư",
+        sixths: "Phần sáu",
+        corners: "Góc",
+        other: "Thao tác",
+        leftHalf: "Trái",
+        rightHalf: "Phải",
+        topHalf: "Trên",
+        bottomHalf: "Dưới",
+        centerHalf: "Giữa",
+        leftThird: "Trái 1/3",
+        centerThird: "Giữa 1/3",
+        rightThird: "Phải 1/3",
+        leftTwoThirds: "Trái 2/3",
+        rightTwoThirds: "Phải 2/3",
+        centerTwoThirds: "Giữa 2/3",
+        topThird: "Trên 1/3",
+        middleThird: "Giữa 1/3",
+        bottomThird: "Dưới 1/3",
+        topTwoThirds: "Trên 2/3",
+        bottomTwoThirds: "Dưới 2/3",
+        topQuarter: "Trên 1/4",
+        upperMiddleQuarter: "Giữa trên 1/4",
+        lowerMiddleQuarter: "Giữa dưới 1/4",
+        bottomQuarter: "Dưới 1/4",
+        leftQuarter: "Trái 1/4",
+        leftMiddleQuarter: "Giữa trái 1/4",
+        rightMiddleQuarter: "Giữa phải 1/4",
+        rightQuarter: "Phải 1/4",
+        topLeftSixth: "Trên trái 1/6",
+        topCenterSixth: "Trên giữa 1/6",
+        topRightSixth: "Trên phải 1/6",
+        bottomLeftSixth: "Dưới trái 1/6",
+        bottomCenterSixth: "Dưới giữa 1/6",
+        bottomRightSixth: "Dưới phải 1/6",
+        topLeft: "Trên trái",
+        topRight: "Trên phải",
+        bottomLeft: "Dưới trái",
+        bottomRight: "Dưới phải",
+        maximize: "Phóng to",
+        center: "Giữa",
+        nextDisplay: "Màn hình tiếp theo",
+        restore: "Khôi phục",
+        fullScreen: "Toàn màn hình",
+        previousDisplay: "Màn hình trước",
+        edgeSnapEnable: "Ghim cửa sổ vào cạnh màn hình",
+        edgeSnapCaption: "Bật tùy chọn này, sau đó kéo thanh tiêu đề cửa sổ đến bất kỳ cạnh hoặc góc màn hình nào rồi thả ra.",
+        edgeSnapSystemConflict: "macOS đang dùng cùng các cạnh đó. Hãy tắt tính năng xếp cửa sổ trong Màn hình nền và Dock để Tiện Ích Mac có thể đảm nhận.",
+        edgeSnapOpenSystemSettings: "Mở Màn hình nền và Dock",
+        edgeSnapWaitingForSystem: "Đã bật trong Tiện Ích Mac. Tính năng sẽ hoạt động ngay khi tắt tính năng xếp cửa sổ của macOS.",
+        edgeSnapUseCorner: "Dùng góc này",
+        edgeSnapUseEdge: "Dùng cạnh này",
+        edgeSnapAreasOnEdge: "Vùng trên cạnh này",
+        marginMaximize: "Phóng to có lề",
+        marginPerEdge: "Lề mỗi cạnh",
+        gapsSection: "Khoảng cách",
+        gapsCaption: "Khoảng cách giữa các cửa sổ đã ghim, và giữa cửa sổ với cạnh màn hình.",
+        windowGap: "Khoảng cách giữa cửa sổ",
+        screenGap: "Khoảng cách đến cạnh màn hình",
+        sideRepeatCycle: "Lặp Trái hoặc Phải để đổi kích thước",
+        sideRepeatCycleCaption: "Một nửa, rồi hai phần ba, rồi một phần ba trên cùng màn hình. Khi tắt và có nhiều màn hình, lặp lại sẽ chuyển cửa sổ sang màn hình kế bên phía đó.",
+        gapNone: "Không có",
+        gapTiny: "Rất nhỏ",
+        gapSmall: "Nhỏ",
+        gapMedium: "Vừa",
+        gapLarge: "Lớn",
+        gapExtraLarge: "Rất lớn"
+    )
 }
 
 extension MonitorAlertFeatureStrings {
     static let ko = MonitorAlertFeatureStrings(
         section: "알림",
         caption: "선택한 기준에 도달하면 알림이 표시됩니다. CPU 사용량과 온도 알림은 기준을 약 12초 동안 계속 넘어야 하므로 짧은 급증은 무시됩니다. 반복 설정은 같은 알림의 반복만 제한합니다.",
-        notificationsDenied: "시스템 설정에서 Vorssaint 알림이 꺼져 있어 경고를 표시할 수 없습니다.",
+        notificationsDenied: "시스템 설정에서 Tiện Ích Mac 알림이 꺼져 있어 경고를 표시할 수 없습니다.",
         cpu: "높은 CPU 사용량",
         cpuTemperature: "높은 CPU 온도",
         memory: "위험한 메모리 압력",
@@ -346,6 +532,41 @@ extension MonitorAlertFeatureStrings {
         batteryTemperatureThreshold: "온도",
         batteryTemperatureTitle: "배터리 과열",
         batteryTemperatureBodyFormat: "배터리 온도가 %@에 도달했습니다."
+    )
+
+    static let vi = MonitorAlertFeatureStrings(
+        section: "Cảnh báo",
+        caption: "Cảnh báo sẽ xuất hiện khi đạt đến giới hạn đã chọn. Mức sử dụng và nhiệt độ CPU sẽ bỏ qua các đợt tăng đột biến ngắn hơn khoảng 12 giây. Cài đặt lặp lại chỉ giới hạn việc lặp lại của cùng một cảnh báo.",
+        notificationsDenied: "Thông báo cho Tiện Ích Mac đang tắt trong Cài đặt Hệ thống nên cảnh báo không thể hiện ra.",
+        cpu: "CPU cao",
+        cpuTemperature: "Nhiệt độ CPU cao",
+        memory: "Áp lực bộ nhớ nghiêm trọng",
+        disk: "Dung lượng ổ đĩa thấp",
+        battery: "Pin yếu",
+        cpuThreshold: "CPU vượt quá",
+        cpuTemperatureThreshold: "Nhiệt độ vượt quá",
+        diskThreshold: "Dung lượng trống dưới",
+        batteryThreshold: "Pin dưới",
+        cooldown: "Lặp lại cùng một cảnh báo sau",
+        cooldown2: "2 phút",
+        cooldown5: "5 phút",
+        cooldown15: "15 phút",
+        cooldown30: "30 phút",
+        cooldown60: "1 giờ",
+        cpuTitle: "CPU cao",
+        cpuBodyFormat: "CPU đã vượt quá %d%% trong vài giây.",
+        cpuTemperatureTitle: "CPU nóng",
+        cpuTemperatureBodyFormat: "CPU đạt %@.",
+        memoryTitle: "Bộ nhớ nghiêm trọng",
+        memoryBody: "Áp lực bộ nhớ đã đạt mức nghiêm trọng.",
+        diskTitle: "Dung lượng ổ đĩa thấp",
+        diskBodyFormat: "%@ còn dưới %d%% dung lượng trống.",
+        batteryTitle: "Pin yếu",
+        batteryBodyFormat: "Pin đang ở mức %d%%.",
+        batteryTemperature: "Nhiệt độ pin cao",
+        batteryTemperatureThreshold: "Nhiệt độ vượt quá",
+        batteryTemperatureTitle: "Pin nóng",
+        batteryTemperatureBodyFormat: "Pin đạt %@."
     )
 }
 
@@ -1562,9 +1783,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Previous display",
         edgeSnapEnable: "Snap windows at screen edges",
         edgeSnapCaption: "Turn this on and drag a window title bar to a highlighted area below. A window moved by holding the modifier keys snaps too. Click an area to choose where the window goes.",
-        edgeSnapSystemConflict: "macOS is using the same edges. Turn off window tiling in Desktop & Dock so Vorssaint can take over.",
+        edgeSnapSystemConflict: "macOS is using the same edges. Turn off window tiling in Desktop & Dock so Tiện Ích Mac can take over.",
         edgeSnapOpenSystemSettings: "Open Desktop & Dock",
-        edgeSnapWaitingForSystem: "Enabled in Vorssaint. It starts working as soon as macOS tiling is off.",
+        edgeSnapWaitingForSystem: "Enabled in Tiện Ích Mac. It starts working as soon as macOS tiling is off.",
         edgeSnapUseCorner: "Use this corner",
         edgeSnapUseEdge: "Use this edge",
         edgeSnapAreasOnEdge: "Areas on this edge",
@@ -1655,9 +1876,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Display anterior",
         edgeSnapEnable: "Encaixar janelas nas bordas da tela",
         edgeSnapCaption: "Ative e arraste a barra de título de uma janela até uma das áreas destacadas abaixo. Uma janela movida segurando as teclas modificadoras também se encaixa. Clique em uma área para escolher onde a janela fica.",
-        edgeSnapSystemConflict: "O macOS está usando as mesmas bordas. Desligue o encaixe em Mesa e Dock para o Vorssaint assumir.",
+        edgeSnapSystemConflict: "O macOS está usando as mesmas bordas. Desligue o encaixe em Mesa e Dock para o Tiện Ích Mac assumir.",
         edgeSnapOpenSystemSettings: "Abrir Mesa e Dock",
-        edgeSnapWaitingForSystem: "Ativado no Vorssaint. Começa a funcionar assim que o encaixe do macOS for desligado.",
+        edgeSnapWaitingForSystem: "Ativado no Tiện Ích Mac. Começa a funcionar assim que o encaixe do macOS for desligado.",
         edgeSnapUseCorner: "Usar este canto",
         edgeSnapUseEdge: "Usar esta borda",
         edgeSnapAreasOnEdge: "Áreas nesta borda",
@@ -1748,9 +1969,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Önceki ekran",
         edgeSnapEnable: "Pencereleri ekran kenarlarına yerleştir",
         edgeSnapCaption: "Açın ve pencerenin başlık çubuğunu aşağıdaki vurgulu alanlardan birine sürükleyip bırakın. Değiştirici tuşları basılı tutarak taşınan pencereler de yerleşir. Pencerenin nereye yerleşeceğini seçmek için bir alana tıklayın.",
-        edgeSnapSystemConflict: "macOS aynı kenarları kullanıyor. Vorssaint’ın devralması için Masaüstü ve Dock’taki pencere döşemeyi kapatın.",
+        edgeSnapSystemConflict: "macOS aynı kenarları kullanıyor. Tiện Ích Mac’ın devralması için Masaüstü ve Dock’taki pencere döşemeyi kapatın.",
         edgeSnapOpenSystemSettings: "Masaüstü ve Dock’u Aç",
-        edgeSnapWaitingForSystem: "Vorssaint’ta açık. macOS döşemesi kapanınca çalışmaya başlar.",
+        edgeSnapWaitingForSystem: "Tiện Ích Mac’ta açık. macOS döşemesi kapanınca çalışmaya başlar.",
         edgeSnapUseCorner: "Bu köşeyi kullan",
         edgeSnapUseEdge: "Bu kenarı kullan",
         edgeSnapAreasOnEdge: "Bu kenardaki alanlar",
@@ -1841,9 +2062,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Предыдущий дисплей",
         edgeSnapEnable: "Привязывать окна к краям экрана",
         edgeSnapCaption: "Включите и перетащите заголовок окна к одной из подсвеченных областей ниже. Окна, перемещаемые с клавишами-модификаторами, тоже привязываются. Нажмите на область, чтобы выбрать, куда встанет окно.",
-        edgeSnapSystemConflict: "macOS использует те же края. Отключите размещение окон в разделе «Рабочий стол и Dock», чтобы их использовал Vorssaint.",
+        edgeSnapSystemConflict: "macOS использует те же края. Отключите размещение окон в разделе «Рабочий стол и Dock», чтобы их использовал Tiện Ích Mac.",
         edgeSnapOpenSystemSettings: "Открыть «Рабочий стол и Dock»",
-        edgeSnapWaitingForSystem: "Включено в Vorssaint. Заработает сразу после отключения размещения окон macOS.",
+        edgeSnapWaitingForSystem: "Включено в Tiện Ích Mac. Заработает сразу после отключения размещения окон macOS.",
         edgeSnapUseCorner: "Использовать этот угол",
         edgeSnapUseEdge: "Использовать этот край",
         edgeSnapAreasOnEdge: "Области на этом краю",
@@ -1934,9 +2155,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Pantalla anterior",
         edgeSnapEnable: "Ajustar ventanas a los bordes de la pantalla",
         edgeSnapCaption: "Actívalo y arrastra la barra de título de una ventana hasta una de las áreas resaltadas de abajo. Las ventanas que muevas con las teclas de modificación también se ajustan. Haz clic en un área para elegir dónde se coloca la ventana.",
-        edgeSnapSystemConflict: "macOS usa los mismos bordes. Desactiva el ajuste de ventanas en Escritorio y Dock para que Vorssaint tome el control.",
+        edgeSnapSystemConflict: "macOS usa los mismos bordes. Desactiva el ajuste de ventanas en Escritorio y Dock para que Tiện Ích Mac tome el control.",
         edgeSnapOpenSystemSettings: "Abrir Escritorio y Dock",
-        edgeSnapWaitingForSystem: "Activado en Vorssaint. Funcionará en cuanto se desactive el ajuste de ventanas de macOS.",
+        edgeSnapWaitingForSystem: "Activado en Tiện Ích Mac. Funcionará en cuanto se desactive el ajuste de ventanas de macOS.",
         edgeSnapUseCorner: "Usar esta esquina",
         edgeSnapUseEdge: "Usar este borde",
         edgeSnapAreasOnEdge: "Áreas en este borde",
@@ -2027,9 +2248,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Predchádzajúci displej",
         edgeSnapEnable: "Priťahovať okná k okrajom obrazovky",
         edgeSnapCaption: "Zapnite to a presuňte záhlavie okna na jednu zo zvýraznených oblastí nižšie. Okno presúvané s podržanými modifikačnými klávesmi sa tiež pritiahne. Kliknutím na oblasť vyberiete, kam sa okno umiestni.",
-        edgeSnapSystemConflict: "macOS používa rovnaké okraje. V Ploche a Docku vypnite dlaždicovanie okien, aby to mohol prevziať Vorssaint.",
+        edgeSnapSystemConflict: "macOS používa rovnaké okraje. V Ploche a Docku vypnite dlaždicovanie okien, aby to mohol prevziať Tiện Ích Mac.",
         edgeSnapOpenSystemSettings: "Otvoriť Plochu a Dock",
-        edgeSnapWaitingForSystem: "Zapnuté vo Vorssaint. Začne fungovať hneď po vypnutí dlaždicovania v macOS.",
+        edgeSnapWaitingForSystem: "Zapnuté vo Tiện Ích Mac. Začne fungovať hneď po vypnutí dlaždicovania v macOS.",
         edgeSnapUseCorner: "Používať tento roh",
         edgeSnapUseEdge: "Používať tento okraj",
         edgeSnapAreasOnEdge: "Oblasti na tomto okraji",
@@ -2120,9 +2341,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Vorheriges Display",
         edgeSnapEnable: "Fenster an Bildschirmrändern einrasten",
         edgeSnapCaption: "Einschalten und die Titelleiste eines Fensters zu einem der hervorgehobenen Bereiche unten ziehen. Fenster, die du mit gedrückten Sondertasten bewegst, rasten ebenfalls ein. Klicke auf einen Bereich, um festzulegen, wohin das Fenster kommt.",
-        edgeSnapSystemConflict: "macOS verwendet dieselben Ränder. Deaktiviere die Fensteranordnung unter Schreibtisch & Dock, damit Vorssaint übernimmt.",
+        edgeSnapSystemConflict: "macOS verwendet dieselben Ränder. Deaktiviere die Fensteranordnung unter Schreibtisch & Dock, damit Tiện Ích Mac übernimmt.",
         edgeSnapOpenSystemSettings: "Schreibtisch & Dock öffnen",
-        edgeSnapWaitingForSystem: "In Vorssaint aktiviert. Es funktioniert, sobald die Fensteranordnung von macOS aus ist.",
+        edgeSnapWaitingForSystem: "In Tiện Ích Mac aktiviert. Es funktioniert, sobald die Fensteranordnung von macOS aus ist.",
         edgeSnapUseCorner: "Diese Ecke verwenden",
         edgeSnapUseEdge: "Diesen Rand verwenden",
         edgeSnapAreasOnEdge: "Bereiche an diesem Rand",
@@ -2213,9 +2434,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Écran précédent",
         edgeSnapEnable: "Ancrer les fenêtres aux bords de l’écran",
         edgeSnapCaption: "Activez, puis faites glisser la barre de titre d’une fenêtre vers l’une des zones surlignées ci-dessous. Une fenêtre déplacée avec les touches de modification s’ancre aussi. Cliquez sur une zone pour choisir où va la fenêtre.",
-        edgeSnapSystemConflict: "macOS utilise les mêmes bords. Désactivez le placement des fenêtres dans Bureau et Dock pour laisser Vorssaint prendre le relais.",
+        edgeSnapSystemConflict: "macOS utilise les mêmes bords. Désactivez le placement des fenêtres dans Bureau et Dock pour laisser Tiện Ích Mac prendre le relais.",
         edgeSnapOpenSystemSettings: "Ouvrir Bureau et Dock",
-        edgeSnapWaitingForSystem: "Activé dans Vorssaint. Il fonctionnera dès que le placement des fenêtres de macOS sera désactivé.",
+        edgeSnapWaitingForSystem: "Activé dans Tiện Ích Mac. Il fonctionnera dès que le placement des fenêtres de macOS sera désactivé.",
         edgeSnapUseCorner: "Utiliser ce coin",
         edgeSnapUseEdge: "Utiliser ce bord",
         edgeSnapAreasOnEdge: "Zones sur ce bord",
@@ -2306,9 +2527,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "Display precedente",
         edgeSnapEnable: "Allinea le finestre ai bordi dello schermo",
         edgeSnapCaption: "Attiva e trascina la barra del titolo di una finestra verso una delle aree evidenziate qui sotto. Anche le finestre spostate tenendo premuti i tasti modificatori si allineano. Fai clic su un’area per scegliere dove va la finestra.",
-        edgeSnapSystemConflict: "macOS usa gli stessi bordi. Disattiva l’affiancamento in Scrivania e Dock per lasciare il controllo a Vorssaint.",
+        edgeSnapSystemConflict: "macOS usa gli stessi bordi. Disattiva l’affiancamento in Scrivania e Dock per lasciare il controllo a Tiện Ích Mac.",
         edgeSnapOpenSystemSettings: "Apri Scrivania e Dock",
-        edgeSnapWaitingForSystem: "Attivato in Vorssaint. Funzionerà appena l’affiancamento di macOS sarà disattivato.",
+        edgeSnapWaitingForSystem: "Attivato in Tiện Ích Mac. Funzionerà appena l’affiancamento di macOS sarà disattivato.",
         edgeSnapUseCorner: "Usa questo angolo",
         edgeSnapUseEdge: "Usa questo bordo",
         edgeSnapAreasOnEdge: "Aree su questo bordo",
@@ -2399,9 +2620,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "前のディスプレイ",
         edgeSnapEnable: "画面の端にウインドウをスナップ",
         edgeSnapCaption: "オンにして、ウインドウのタイトルバーを下のハイライトされた領域のいずれかへドラッグします。修飾キーを押しながら移動したウインドウもスナップします。領域をクリックすると、ウインドウの配置先を選べます。",
-        edgeSnapSystemConflict: "macOSが同じ画面端を使用しています。Vorssaintで使うには「デスクトップとDock」でウインドウのタイル表示をオフにしてください。",
+        edgeSnapSystemConflict: "macOSが同じ画面端を使用しています。Tiện Ích Macで使うには「デスクトップとDock」でウインドウのタイル表示をオフにしてください。",
         edgeSnapOpenSystemSettings: "デスクトップとDockを開く",
-        edgeSnapWaitingForSystem: "Vorssaintでオンになっています。macOSのタイル表示をオフにすると動作します。",
+        edgeSnapWaitingForSystem: "Tiện Ích Macでオンになっています。macOSのタイル表示をオフにすると動作します。",
         edgeSnapUseCorner: "この隅を使用",
         edgeSnapUseEdge: "この端を使用",
         edgeSnapAreasOnEdge: "この端の領域",
@@ -2492,9 +2713,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "上一台显示器",
         edgeSnapEnable: "将窗口贴靠到屏幕边缘",
         edgeSnapCaption: "开启后，将窗口标题栏拖到下方任一高亮区域即可。按住修饰键移动的窗口也会贴靠。点按区域可选择窗口的放置位置。",
-        edgeSnapSystemConflict: "macOS 正在使用相同的屏幕边缘。请在“桌面与程序坞”中关闭窗口平铺，让 Vorssaint 接管。",
+        edgeSnapSystemConflict: "macOS 正在使用相同的屏幕边缘。请在“桌面与程序坞”中关闭窗口平铺，让 Tiện Ích Mac 接管。",
         edgeSnapOpenSystemSettings: "打开桌面与程序坞",
-        edgeSnapWaitingForSystem: "已在 Vorssaint 中开启。关闭 macOS 窗口平铺后即可使用。",
+        edgeSnapWaitingForSystem: "已在 Tiện Ích Mac 中开启。关闭 macOS 窗口平铺后即可使用。",
         edgeSnapUseCorner: "使用此角落",
         edgeSnapUseEdge: "使用此边缘",
         edgeSnapAreasOnEdge: "此边缘的区域",
@@ -2585,9 +2806,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "上一台顯示器",
         edgeSnapEnable: "將視窗貼齊螢幕邊緣",
         edgeSnapCaption: "開啟後，將視窗標題列拖到下方任一醒目區域即可。按住輔助鍵移動的視窗也會貼齊。按一下區域可選擇視窗的擺放位置。",
-        edgeSnapSystemConflict: "macOS 正在使用相同的螢幕邊緣。請在「桌面與 Dock」關閉視窗並排，讓 Vorssaint 接管。",
+        edgeSnapSystemConflict: "macOS 正在使用相同的螢幕邊緣。請在「桌面與 Dock」關閉視窗並排，讓 Tiện Ích Mac 接管。",
         edgeSnapOpenSystemSettings: "開啟桌面與 Dock",
-        edgeSnapWaitingForSystem: "已在 Vorssaint 中開啟。關閉 macOS 視窗並排後即可使用。",
+        edgeSnapWaitingForSystem: "已在 Tiện Ích Mac 中開啟。關閉 macOS 視窗並排後即可使用。",
         edgeSnapUseCorner: "使用此角落",
         edgeSnapUseEdge: "使用此邊緣",
         edgeSnapAreasOnEdge: "此邊緣的區域",
@@ -2678,9 +2899,9 @@ struct WindowLayoutFeatureStrings {
         previousDisplay: "上一部顯示器",
         edgeSnapEnable: "將視窗貼齊螢幕邊緣",
         edgeSnapCaption: "開啟後，將視窗標題列拖到下方任一醒目區域即可。按住輔助鍵移動的視窗也會貼齊。按一下區域可選擇視窗的擺放位置。",
-        edgeSnapSystemConflict: "macOS 正在使用相同的螢幕邊緣。請在「桌面與 Dock」關閉視窗並排，讓 Vorssaint 接管。",
+        edgeSnapSystemConflict: "macOS 正在使用相同的螢幕邊緣。請在「桌面與 Dock」關閉視窗並排，讓 Tiện Ích Mac 接管。",
         edgeSnapOpenSystemSettings: "開啟桌面與 Dock",
-        edgeSnapWaitingForSystem: "已在 Vorssaint 中開啟。關閉 macOS 視窗並排後即可使用。",
+        edgeSnapWaitingForSystem: "已在 Tiện Ích Mac 中開啟。關閉 macOS 視窗並排後即可使用。",
         edgeSnapUseCorner: "使用此角落",
         edgeSnapUseEdge: "使用此邊緣",
         edgeSnapAreasOnEdge: "此邊緣的區域",
@@ -2738,7 +2959,7 @@ struct MonitorAlertFeatureStrings {
     static let enUS = MonitorAlertFeatureStrings(
         section: "Alerts",
         caption: "Alerts fire when their selected limits are reached. CPU use and temperature alerts ignore spikes shorter than about 12 seconds. The repeat setting only limits repeats of the same alert.",
-        notificationsDenied: "Notifications for Vorssaint are off in System Settings, so alerts cannot appear.",
+        notificationsDenied: "Notifications for Tiện Ích Mac are off in System Settings, so alerts cannot appear.",
         cpu: "High CPU",
         cpuTemperature: "High CPU temperature",
         memory: "Critical memory pressure",
@@ -2773,7 +2994,7 @@ struct MonitorAlertFeatureStrings {
     static let ptBR = MonitorAlertFeatureStrings(
         section: "Alertas",
         caption: "Os alertas disparam quando os limites escolhidos são atingidos. O uso da CPU e os alertas de temperatura ignoram picos com menos de 12 segundos. A opção de repetição só limita o mesmo alerta.",
-        notificationsDenied: "As notificações do Vorssaint estão desativadas nos Ajustes do Sistema, então os alertas não aparecem.",
+        notificationsDenied: "As notificações do Tiện Ích Mac estão desativadas nos Ajustes do Sistema, então os alertas não aparecem.",
         cpu: "CPU alta",
         cpuTemperature: "Temperatura alta da CPU",
         memory: "Pressão de memória crítica",
@@ -2808,7 +3029,7 @@ struct MonitorAlertFeatureStrings {
     static let tr = MonitorAlertFeatureStrings(
         section: "Uyarılar",
         caption: "Uyarılar seçilen eşiklere ulaşıldığında gönderilir. CPU kullanımı ve sıcaklık uyarıları yaklaşık 12 saniyeden kısa sıçramaları yok sayar. Tekrarlama ayarı yalnızca aynı uyarının tekrarlanmasını sınırlar.",
-        notificationsDenied: "Sistem Ayarları’nda Vorssaint bildirimleri kapalı, bu yüzden uyarılar görünemez.",
+        notificationsDenied: "Sistem Ayarları’nda Tiện Ích Mac bildirimleri kapalı, bu yüzden uyarılar görünemez.",
         cpu: "Yüksek CPU",
         cpuTemperature: "Yüksek CPU sıcaklığı",
         memory: "Kritik bellek basıncı",
@@ -2843,7 +3064,7 @@ struct MonitorAlertFeatureStrings {
     static let ru = MonitorAlertFeatureStrings(
         section: "Оповещения",
         caption: "Оповещения появляются при достижении выбранных порогов. Загрузка CPU и температурные оповещения игнорируют скачки короче примерно 12 секунд. Настройка повтора ограничивает только повтор одного и того же оповещения.",
-        notificationsDenied: "Уведомления Vorssaint выключены в Системных настройках, поэтому оповещения не появятся.",
+        notificationsDenied: "Уведомления Tiện Ích Mac выключены в Системных настройках, поэтому оповещения не появятся.",
         cpu: "Высокая нагрузка CPU",
         cpuTemperature: "Высокая температура CPU",
         memory: "Критическое давление памяти",
@@ -2878,7 +3099,7 @@ struct MonitorAlertFeatureStrings {
     static let es = MonitorAlertFeatureStrings(
         section: "Alertas",
         caption: "Las alertas aparecen cuando se alcanzan los límites elegidos. El uso de CPU y las alertas de temperatura ignoran los picos de menos de unos 12 segundos. El ajuste de repetición solo limita la repetición de la misma alerta.",
-        notificationsDenied: "Las notificaciones de Vorssaint están desactivadas en Ajustes del Sistema, así que las alertas no aparecen.",
+        notificationsDenied: "Las notificaciones de Tiện Ích Mac están desactivadas en Ajustes del Sistema, así que las alertas no aparecen.",
         cpu: "CPU alta",
         cpuTemperature: "Temperatura de CPU alta",
         memory: "Presión de memoria crítica",
@@ -2913,7 +3134,7 @@ struct MonitorAlertFeatureStrings {
     static let sk = MonitorAlertFeatureStrings(
         section: "Hlásenia",
         caption: "Hlásenia sa spustia po dosiahnutí vybraných limitov. Hlásenia o vyťažení a teplote CPU ignorujú výkyvy kratšie ako približne 12 sekúnd. Nastavenie opakovania obmedzuje iba opakovanie toho istého hlásenia.",
-        notificationsDenied: "Hlásenia pre Vorssaint sú vypnuté v Systémových nastaveniach, takže sa nemôžu zobraziť.",
+        notificationsDenied: "Hlásenia pre Tiện Ích Mac sú vypnuté v Systémových nastaveniach, takže sa nemôžu zobraziť.",
         cpu: "Vysoké vyťaženie CPU",
         cpuTemperature: "Vysoká teplota CPU",
         memory: "Kritický tlak na pamäť",
@@ -2948,7 +3169,7 @@ struct MonitorAlertFeatureStrings {
     static let de = MonitorAlertFeatureStrings(
         section: "Warnungen",
         caption: "Warnungen erscheinen, wenn die gewählten Grenzwerte erreicht werden. CPU-Auslastung und Temperaturwarnungen ignorieren Spitzen, die kürzer als etwa 12 Sekunden dauern. Die Wiederholungseinstellung begrenzt nur die Wiederholung derselben Warnung.",
-        notificationsDenied: "Mitteilungen für Vorssaint sind in den Systemeinstellungen aus, daher können keine Warnungen erscheinen.",
+        notificationsDenied: "Mitteilungen für Tiện Ích Mac sind in den Systemeinstellungen aus, daher können keine Warnungen erscheinen.",
         cpu: "Hohe CPU",
         cpuTemperature: "Hohe CPU-Temperatur",
         memory: "Kritischer Speicherdruck",
@@ -2983,7 +3204,7 @@ struct MonitorAlertFeatureStrings {
     static let fr = MonitorAlertFeatureStrings(
         section: "Alertes",
         caption: "Les alertes apparaissent lorsque les seuils choisis sont atteints. L’utilisation du processeur et les alertes de température ignorent les pics de moins de 12 secondes environ. Le réglage de répétition limite uniquement la répétition de la même alerte.",
-        notificationsDenied: "Les notifications de Vorssaint sont désactivées dans Réglages Système, les alertes ne peuvent donc pas apparaître.",
+        notificationsDenied: "Les notifications de Tiện Ích Mac sont désactivées dans Réglages Système, les alertes ne peuvent donc pas apparaître.",
         cpu: "CPU élevé",
         cpuTemperature: "Température CPU élevée",
         memory: "Pression mémoire critique",
@@ -3018,7 +3239,7 @@ struct MonitorAlertFeatureStrings {
     static let it = MonitorAlertFeatureStrings(
         section: "Avvisi",
         caption: "Gli avvisi compaiono quando vengono raggiunte le soglie scelte. L’uso della CPU e gli avvisi di temperatura ignorano i picchi più brevi di circa 12 secondi. L’impostazione di ripetizione limita solo la ripetizione dello stesso avviso.",
-        notificationsDenied: "Le notifiche di Vorssaint sono disattivate in Impostazioni di Sistema, quindi gli avvisi non compaiono.",
+        notificationsDenied: "Le notifiche di Tiện Ích Mac sono disattivate in Impostazioni di Sistema, quindi gli avvisi non compaiono.",
         cpu: "CPU alta",
         cpuTemperature: "Temperatura CPU alta",
         memory: "Pressione memoria critica",
@@ -3053,7 +3274,7 @@ struct MonitorAlertFeatureStrings {
     static let ja = MonitorAlertFeatureStrings(
         section: "アラート",
         caption: "選択したしきい値に達すると通知します。CPU 使用率と温度の通知は約 12 秒未満の短い急上昇を無視します。繰り返し設定は同じ通知の繰り返しだけを制限します。",
-        notificationsDenied: "システム設定でVorssaintの通知がオフのため、アラートは表示されません。",
+        notificationsDenied: "システム設定でTiện Ích Macの通知がオフのため、アラートは表示されません。",
         cpu: "CPU 高負荷",
         cpuTemperature: "CPU 温度が高い",
         memory: "メモリ圧迫が深刻",
@@ -3088,7 +3309,7 @@ struct MonitorAlertFeatureStrings {
     static let zhHans = MonitorAlertFeatureStrings(
         section: "提醒",
         caption: "达到所选阈值时会发出提醒。CPU 使用率和温度提醒会忽略短于约 12 秒的短暂峰值。重复设置仅限制同一提醒的重复频率。",
-        notificationsDenied: "Vorssaint 的通知已在系统设置中关闭，警报无法显示。",
+        notificationsDenied: "Tiện Ích Mac 的通知已在系统设置中关闭，警报无法显示。",
         cpu: "CPU 过高",
         cpuTemperature: "CPU 温度过高",
         memory: "内存压力严重",
@@ -3123,7 +3344,7 @@ struct MonitorAlertFeatureStrings {
     static let zhTW = MonitorAlertFeatureStrings(
         section: "提醒",
         caption: "達到所選門檻時會發出提醒。CPU 使用率和溫度提醒會忽略短於約 12 秒的短暫尖峰。重複設定只限制相同提醒的重複頻率。",
-        notificationsDenied: "Vorssaint 的通知已在系統設定中關閉，警示無法顯示。",
+        notificationsDenied: "Tiện Ích Mac 的通知已在系統設定中關閉，警示無法顯示。",
         cpu: "CPU 使用率過高",
         cpuTemperature: "CPU 溫度過高",
         memory: "記憶體壓力過高",
@@ -3158,7 +3379,7 @@ struct MonitorAlertFeatureStrings {
     static let zhHK = MonitorAlertFeatureStrings(
         section: "提示",
         caption: "達到所選門檻時會發出提示。CPU 使用率和溫度提示會忽略短於約 12 秒的短暫尖峰。重複設定只限制相同提示的重複頻率。",
-        notificationsDenied: "Vorssaint 的通知已在系統設定中關閉，警示無法顯示。",
+        notificationsDenied: "Tiện Ích Mac 的通知已在系統設定中關閉，警示無法顯示。",
         cpu: "CPU 使用率過高",
         cpuTemperature: "CPU 溫度過高",
         memory: "記憶體壓力過高",
@@ -3342,9 +3563,9 @@ extension WindowLayoutFeatureStrings {
         previousDisplay: "Попередній дисплей",
         edgeSnapEnable: "Прилипати вікнами до країв екрана",
         edgeSnapCaption: "Увімкніть цю функцію й перетягніть заголовок вікна до однієї з підсвічених областей нижче. Вікна, переміщені з утриманням клавіш-модифікаторів, теж прилипають. Натисніть область, щоб вибрати, куди стане вікно.",
-        edgeSnapSystemConflict: "macOS використовує ті самі краї. Вимкніть мозаїку вікон у розділі «Робочий стіл і Dock», щоб Vorssaint міг керувати ними.",
+        edgeSnapSystemConflict: "macOS використовує ті самі краї. Вимкніть мозаїку вікон у розділі «Робочий стіл і Dock», щоб Tiện Ích Mac міг керувати ними.",
         edgeSnapOpenSystemSettings: "Відкрити «Робочий стіл і Dock»",
-        edgeSnapWaitingForSystem: "Увімкнено в Vorssaint. Почне працювати, щойно мозаїку macOS буде вимкнено.",
+        edgeSnapWaitingForSystem: "Увімкнено в Tiện Ích Mac. Почне працювати, щойно мозаїку macOS буде вимкнено.",
         edgeSnapUseCorner: "Використовувати цей кут",
         edgeSnapUseEdge: "Використовувати цей край",
         edgeSnapAreasOnEdge: "Області на цьому краю",
@@ -3369,7 +3590,7 @@ extension MonitorAlertFeatureStrings {
     static let uk = MonitorAlertFeatureStrings(
         section: "Сповіщення",
         caption: "Сповіщення спрацьовують, коли досягаються вибрані межі. Сповіщення про використання й температуру CPU ігнорують сплески коротші за 12 секунд. Налаштування повтору обмежує лише повтори того самого сповіщення.",
-        notificationsDenied: "Сповіщення Vorssaint вимкнено в Системних параметрах, тому вони не можуть з’являтися.",
+        notificationsDenied: "Сповіщення Tiện Ích Mac вимкнено в Системних параметрах, тому вони не можуть з’являтися.",
         cpu: "Високий CPU",
         cpuTemperature: "Висока температура CPU",
         memory: "Критичний тиск пам’яті",

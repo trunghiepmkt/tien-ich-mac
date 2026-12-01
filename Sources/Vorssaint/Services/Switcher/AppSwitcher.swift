@@ -1831,10 +1831,12 @@ final class AppSwitcher: ObservableObject {
             return
         }
         guard delta != 0 else { return }
-        let target = SwitcherSupport.gridSelectionIndex(after: selectedIndex,
-                                                        itemCount: windows.count,
-                                                        columns: grid.columns,
-                                                        movingDown: delta > 0)
+        let target = grid.rowItems.isEmpty
+            ? SwitcherSupport.gridSelectionIndex(after: selectedIndex,
+                                                 itemCount: windows.count,
+                                                 columns: grid.columns,
+                                                 movingDown: delta > 0)
+            : grid.rowNeighbor(of: selectedIndex, movingDown: delta > 0)
         guard target != selectedIndex else { return }
         userNavigated = true
         selectedIndex = target
@@ -2134,9 +2136,9 @@ final class AppSwitcher: ObservableObject {
     private func recomputeLayouts(for items: [SwitcherItem]) {
         guard let screen = placementScreen ?? NSScreen.screens.first else { return }
         sessionPlacementVisibleFrame = screen.visibleFrame
-        grid = SwitcherGrid.compute(count: max(items.count, 1), on: screen,
-                                    maxColumns: SwitcherSupport.userMaxColumns,
-                                    searchTopInset: searchTopInset)
+        grid = SwitcherGrid.computeRows(items: items, on: screen,
+                                        maxColumns: SwitcherSupport.userMaxColumns,
+                                        searchTopInset: searchTopInset)
         let appGroups = SwitcherSupport.appGroups(items: items)
         iconRowLayout = SwitcherIconRowLayout.compute(
             appCount: usesWindowRow ? items.count : appGroups.count,
@@ -2327,6 +2329,11 @@ struct SwitcherGrid: Equatable {
     let rows: Int
     let visibleRows: Int
     let panelSize: CGSize
+    /// Bố cục kiểu AltTab: chỉ số cửa sổ theo từng hàng + bề rộng ảnh của từng ô.
+    /// Rỗng = dùng lưới ô cố định cũ.
+    var rowItems: [[Int]] = []
+    var thumbWidths: [CGFloat] = []
+    var thumbHeight: CGFloat = 0
 
     // Breathing room scales with the cards, so making previews smaller also
     // keeps the panel from spending that saved space on empty gaps.
@@ -2336,6 +2343,85 @@ struct SwitcherGrid: Equatable {
     static var padding: CGFloat { 20 * PreviewSizing.switcherScale }
 
     static let empty = SwitcherGrid(columns: 1, rows: 1, visibleRows: 1, panelSize: .zero)
+
+    /// Hàng chứa ô `index` trong bố cục kiểu AltTab.
+    func rowOf(_ index: Int) -> Int? {
+        rowItems.firstIndex { $0.contains(index) }
+    }
+
+    /// ↑/↓ kiểu AltTab: sang hàng kề, chọn ô có tâm gần tâm ô đang chọn nhất.
+    func rowNeighbor(of index: Int, movingDown: Bool) -> Int {
+        guard let row = rowOf(index) else { return index }
+        let targetRow = row + (movingDown ? 1 : -1)
+        guard rowItems.indices.contains(targetRow) else { return index }
+        let center = tileCenterX(index, in: rowItems[row])
+        return rowItems[targetRow].min {
+            abs(tileCenterX($0, in: rowItems[targetRow]) - center)
+                < abs(tileCenterX($1, in: rowItems[targetRow]) - center)
+        } ?? index
+    }
+
+    /// Tâm ngang của một ô, đo từ giữa hàng (các hàng được canh giữa).
+    private func tileCenterX(_ index: Int, in row: [Int]) -> CGFloat {
+        let widths = row.map { thumbWidths.indices.contains($0) ? AltTabLayout.tileWidth(thumbWidths[$0]) : 0 }
+        let total = widths.reduce(0, +) + CGFloat(max(row.count - 1, 0)) * AltTabLayout.tileSpacing
+        var x = -total / 2
+        for (k, i) in row.enumerated() {
+            if i == index { return x + widths[k] / 2 }
+            x += widths[k] + AltTabLayout.tileSpacing
+        }
+        return 0
+    }
+
+    /// Xếp ô theo kiểu AltTab: ô rộng theo tỉ lệ cửa sổ, xếp kín từng hàng rồi xuống dòng.
+    static func computeRows(items: [SwitcherItem], on screen: NSScreen,
+                            maxColumns userMax: Int? = nil,
+                            searchTopInset: CGFloat = 0) -> SwitcherGrid {
+        guard !items.isEmpty else {
+            return compute(count: 1, on: screen, maxColumns: userMax, searchTopInset: searchTopInset)
+        }
+        let visible = screen.visibleFrame
+        let thumbH = (visible.height * AltTabLayout.thumbHeightFraction).rounded()
+        let maxRowWidth = visible.width * 0.9 - AltTabLayout.panelPadding * 2
+        let widths: [CGFloat] = items.map { item in
+            let f = item.frame
+            let aspect = (f.width > 1 && f.height > 1) ? f.width / f.height : 1
+            return (thumbH * min(max(aspect, AltTabLayout.minAspect), AltTabLayout.maxAspect)).rounded()
+        }
+        let limit = (userMax ?? 0) > 0 ? userMax! : Int.max
+        var rows: [[Int]] = []
+        var current: [Int] = []
+        var currentWidth: CGFloat = 0
+        for (i, w) in widths.enumerated() {
+            let tile = AltTabLayout.tileWidth(w)
+            let added = current.isEmpty ? tile : currentWidth + AltTabLayout.tileSpacing + tile
+            if !current.isEmpty && (added > maxRowWidth || current.count >= limit) {
+                rows.append(current)
+                current = [i]
+                currentWidth = tile
+            } else {
+                current.append(i)
+                currentWidth = added
+            }
+        }
+        if !current.isEmpty { rows.append(current) }
+
+        let rowWidths = rows.map { row in
+            row.map { AltTabLayout.tileWidth(widths[$0]) }.reduce(0, +)
+                + CGFloat(max(row.count - 1, 0)) * AltTabLayout.tileSpacing
+        }
+        let rowHeight = AltTabLayout.tileHeight(thumbH)
+        let usableHeight = visible.height * 0.85 - searchTopInset - AltTabLayout.panelPadding * 2
+        let maxRows = max(1, Int((usableHeight + AltTabLayout.rowSpacing) / (rowHeight + AltTabLayout.rowSpacing)))
+        let visibleRows = min(rows.count, maxRows)
+        let width = (rowWidths.max() ?? 0) + AltTabLayout.panelPadding * 2
+        let height = CGFloat(visibleRows) * rowHeight
+            + CGFloat(max(visibleRows - 1, 0)) * AltTabLayout.rowSpacing + AltTabLayout.panelPadding * 2
+        return SwitcherGrid(columns: rows.map(\.count).max() ?? 1, rows: rows.count,
+                            visibleRows: visibleRows,
+                            panelSize: CGSize(width: width, height: height),
+                            rowItems: rows, thumbWidths: widths, thumbHeight: thumbH)
+    }
 
     static func compute(count: Int, on screen: NSScreen, maxColumns userMax: Int? = nil,
                         searchTopInset: CGFloat = 0) -> SwitcherGrid {

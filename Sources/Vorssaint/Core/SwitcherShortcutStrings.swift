@@ -42,6 +42,11 @@ extension FeatureStrings {
         case .ko:
             return .init(allWindows: "모든 윈도우",
                          allWindowsCaption: "별도의 단축키로 모든 레이아웃에서 모든 앱의 윈도우를 차례로 전환합니다. 윈도우 필터는 계속 적용됩니다.")
+        case .vi:
+            return .init(
+                allWindows: "Mọi cửa sổ",
+                allWindowsCaption: "Dùng một phím tắt riêng để lần lượt qua cửa sổ của mọi app ở bất kỳ bố cục nào. Bộ lọc cửa sổ của bạn vẫn áp dụng."
+            )
         case .zhHans:
             return .init(allWindows: "所有窗口",
                          allWindowsCaption: "使用独立快捷键，在任意布局中依次切换所有应用的窗口。窗口筛选条件仍然适用。")

@@ -1,0 +1,4 @@
+module WebPCodec {
+    header "include/WebPCodec.h"
+    export *
+}

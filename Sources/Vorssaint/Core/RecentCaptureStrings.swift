@@ -28,6 +28,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -156,6 +157,17 @@ extension RecentCaptureStrings {
         open: "열기",
         remove: "기록에서 제거",
         clear: "기록 지우기"
+    )
+
+    static let vi = RecentCaptureStrings(
+        title: "Ảnh và bản ghi gần đây",
+        empty: "Chụp ảnh màn hình hoặc lưu một bản ghi để xem tại đây.",
+        screenshot: "Ảnh chụp",
+        recording: "Bản ghi",
+        restore: "Khôi phục",
+        open: "Mở",
+        remove: "Xóa khỏi lịch sử",
+        clear: "Xóa lịch sử"
     )
 
     static let zhHans = RecentCaptureStrings(

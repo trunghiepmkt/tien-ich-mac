@@ -1730,8 +1730,12 @@ final class ScreenshotEditorController: NSObject, NSWindowDelegate {
 
     static func clipboardPayload(from export: ScreenshotRenderer.Export,
                                  png: Data?) -> ClipboardPayload {
-        ClipboardPayload(png: png,
-                         tiff: ScreenshotRenderer.tiffData(from: export.image, scale: export.scale))
+        // Tiện Ích Mac: TIFF không nén của ảnh lớn (chụp màn 4K ~ 37 MB) làm app nhận
+        // bị khựng khi dán. Đã có PNG thì chỉ kèm TIFF cho ảnh nhỏ (≤ 4 triệu điểm ảnh).
+        let pixels = export.image.width * export.image.height
+        let tiff = (png == nil || pixels <= 4_000_000)
+            ? ScreenshotRenderer.tiffData(from: export.image, scale: export.scale) : nil
+        return ClipboardPayload(png: png, tiff: tiff)
     }
 
     @discardableResult
@@ -1760,6 +1764,8 @@ final class ScreenshotEditorController: NSObject, NSWindowDelegate {
         do {
             try file.data.write(to: url, options: .atomic)
             ScreenshotSupport.markAsScreenCapture(url)
+            // Tiện Ích Mac: Lưu xong là dán được luôn (chép ảnh vào clipboard).
+            Self.copyClipboardPayload(Self.clipboardPayload(from: export))
             model.markExported()
             QuickToolHUD.show(icon: "camera.viewfinder",
                               message: String(format: strings.savedHUDFormat,

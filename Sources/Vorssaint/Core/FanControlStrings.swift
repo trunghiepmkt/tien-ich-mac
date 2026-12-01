@@ -63,6 +63,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -80,7 +81,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Fan %d",
         rpmFormat: "%d RPM",
         allowControl: "Allow fan control",
-        approvalCaption: "Allow Vorssaint in Login Items to use the protected fan controller.",
+        approvalCaption: "Allow Tiện Ích Mac in Login Items to use the protected fan controller.",
         openSettings: "Open System Settings",
         noFans: "This Mac has no controllable fan.",
         unsupported: "Fan control is not available on this Mac.",
@@ -114,7 +115,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Average CPU",
         hottestCPU: "Hottest CPU",
         hottestGPU: "Hottest GPU",
-        helperUnavailable: "The protected fan controller is unavailable. Allow Vorssaint in Login Items, then try again.",
+        helperUnavailable: "The protected fan controller is unavailable. Allow Tiện Ích Mac in Login Items, then try again.",
         resumeAfterRestart: "Resume after restart or sleep"
     )
 
@@ -126,7 +127,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Ventoinha %d",
         rpmFormat: "%d RPM",
         allowControl: "Permitir controle",
-        approvalCaption: "Permita o Vorssaint nos Itens de Início para usar o controle protegido das ventoinhas.",
+        approvalCaption: "Permita o Tiện Ích Mac nos Itens de Início para usar o controle protegido das ventoinhas.",
         openSettings: "Abrir Ajustes do Sistema",
         noFans: "Este Mac não tem ventoinha controlável.",
         unsupported: "O controle das ventoinhas não está disponível neste Mac.",
@@ -160,7 +161,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Média da CPU",
         hottestCPU: "CPU mais quente",
         hottestGPU: "GPU mais quente",
-        helperUnavailable: "O controlador protegido das ventoinhas não está disponível. Permita o Vorssaint nos Itens de Início e tente novamente.",
+        helperUnavailable: "O controlador protegido das ventoinhas não está disponível. Permita o Tiện Ích Mac nos Itens de Início e tente novamente.",
         resumeAfterRestart: "Retomar depois de reiniciar ou repousar"
     )
 
@@ -172,7 +173,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Fan %d",
         rpmFormat: "%d RPM",
         allowControl: "Fan denetimine izin ver",
-        approvalCaption: "Korumalı fan denetimini kullanmak için Giriş Öğeleri’nde Vorssaint’e izin verin.",
+        approvalCaption: "Korumalı fan denetimini kullanmak için Giriş Öğeleri’nde Tiện Ích Mac’e izin verin.",
         openSettings: "Sistem Ayarları’nı Aç",
         noFans: "Bu Mac’te denetlenebilir fan yok.",
         unsupported: "Bu Mac’te fan denetimi kullanılamıyor.",
@@ -206,7 +207,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Ortalama CPU",
         hottestCPU: "En sıcak CPU",
         hottestGPU: "En sıcak GPU",
-        helperUnavailable: "Korumalı fan denetleyicisi kullanılamıyor. Giriş Öğeleri’nde Vorssaint’e izin verip yeniden deneyin.",
+        helperUnavailable: "Korumalı fan denetleyicisi kullanılamıyor. Giriş Öğeleri’nde Tiện Ích Mac’e izin verip yeniden deneyin.",
         resumeAfterRestart: "Yeniden başlatma veya uykudan sonra sürdür"
     )
 
@@ -218,7 +219,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Вентилятор %d",
         rpmFormat: "%d об/мин",
         allowControl: "Разрешить управление",
-        approvalCaption: "Разрешите Vorssaint в Объектах входа для защищённого управления вентиляторами.",
+        approvalCaption: "Разрешите Tiện Ích Mac в Объектах входа для защищённого управления вентиляторами.",
         openSettings: "Открыть Системные настройки",
         noFans: "На этом Mac нет управляемого вентилятора.",
         unsupported: "Управление вентиляторами недоступно на этом Mac.",
@@ -252,7 +253,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Средняя CPU",
         hottestCPU: "Самая горячая CPU",
         hottestGPU: "Самая горячая GPU",
-        helperUnavailable: "Защищённый контроллер вентиляторов недоступен. Разрешите Vorssaint в Объектах входа и повторите попытку.",
+        helperUnavailable: "Защищённый контроллер вентиляторов недоступен. Разрешите Tiện Ích Mac в Объектах входа и повторите попытку.",
         resumeAfterRestart: "Возобновлять после перезагрузки или сна"
     )
 
@@ -264,7 +265,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Ventilador %d",
         rpmFormat: "%d RPM",
         allowControl: "Permitir control",
-        approvalCaption: "Permite Vorssaint en Ítems de inicio para usar el control protegido de los ventiladores.",
+        approvalCaption: "Permite Tiện Ích Mac en Ítems de inicio para usar el control protegido de los ventiladores.",
         openSettings: "Abrir Ajustes del Sistema",
         noFans: "Este Mac no tiene ningún ventilador controlable.",
         unsupported: "El control de ventiladores no está disponible en este Mac.",
@@ -298,7 +299,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Promedio de CPU",
         hottestCPU: "CPU más caliente",
         hottestGPU: "GPU más caliente",
-        helperUnavailable: "El controlador protegido de los ventiladores no está disponible. Permite Vorssaint en Ítems de inicio e inténtalo de nuevo.",
+        helperUnavailable: "El controlador protegido de los ventiladores no está disponible. Permite Tiện Ích Mac en Ítems de inicio e inténtalo de nuevo.",
         resumeAfterRestart: "Reanudar tras reiniciar o salir del reposo"
     )
 
@@ -310,7 +311,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Ventilátor %d",
         rpmFormat: "%d ot./min",
         allowControl: "Povoliť ovládanie ventilátorov",
-        approvalCaption: "Povoľte Vorssaint v časti Položky a rozšírenia spúšťané pri prihlásení, aby mohol používať chránené ovládanie ventilátorov.",
+        approvalCaption: "Povoľte Tiện Ích Mac v časti Položky a rozšírenia spúšťané pri prihlásení, aby mohol používať chránené ovládanie ventilátorov.",
         openSettings: "Otvoriť Systémové nastavenia",
         noFans: "Tento Mac nemá ovládateľný ventilátor.",
         unsupported: "Ovládanie ventilátorov nie je na tomto Macu dostupné.",
@@ -344,7 +345,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Priemer CPU",
         hottestCPU: "Najteplejší CPU",
         hottestGPU: "Najteplejší GPU",
-        helperUnavailable: "Chránený ovládač ventilátorov nie je dostupný. Povoľte Vorssaint v časti Položky a rozšírenia spúšťané pri prihlásení a skúste to znova.",
+        helperUnavailable: "Chránený ovládač ventilátorov nie je dostupný. Povoľte Tiện Ích Mac v časti Položky a rozšírenia spúšťané pri prihlásení a skúste to znova.",
         resumeAfterRestart: "Pokračovať po reštarte alebo spánku"
     )
 
@@ -356,7 +357,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Lüfter %d",
         rpmFormat: "%d U/min",
         allowControl: "Lüftersteuerung erlauben",
-        approvalCaption: "Erlaube Vorssaint unter Anmeldeobjekte, um die geschützte Lüftersteuerung zu verwenden.",
+        approvalCaption: "Erlaube Tiện Ích Mac unter Anmeldeobjekte, um die geschützte Lüftersteuerung zu verwenden.",
         openSettings: "Systemeinstellungen öffnen",
         noFans: "Dieser Mac hat keinen steuerbaren Lüfter.",
         unsupported: "Die Lüftersteuerung ist auf diesem Mac nicht verfügbar.",
@@ -390,7 +391,7 @@ extension FanControlFeatureStrings {
         averageCPU: "CPU-Durchschnitt",
         hottestCPU: "Heißeste CPU",
         hottestGPU: "Heißeste GPU",
-        helperUnavailable: "Die geschützte Lüftersteuerung ist nicht verfügbar. Erlaube Vorssaint unter Anmeldeobjekte und versuche es erneut.",
+        helperUnavailable: "Die geschützte Lüftersteuerung ist nicht verfügbar. Erlaube Tiện Ích Mac unter Anmeldeobjekte und versuche es erneut.",
         resumeAfterRestart: "Nach Neustart oder Ruhezustand fortsetzen"
     )
 
@@ -402,7 +403,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Ventilateur %d",
         rpmFormat: "%d tr/min",
         allowControl: "Autoriser le contrôle",
-        approvalCaption: "Autorisez Vorssaint dans Ouverture pour utiliser le contrôle protégé des ventilateurs.",
+        approvalCaption: "Autorisez Tiện Ích Mac dans Ouverture pour utiliser le contrôle protégé des ventilateurs.",
         openSettings: "Ouvrir Réglages Système",
         noFans: "Ce Mac ne possède aucun ventilateur contrôlable.",
         unsupported: "Le contrôle des ventilateurs n’est pas disponible sur ce Mac.",
@@ -436,7 +437,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Moyenne du CPU",
         hottestCPU: "CPU le plus chaud",
         hottestGPU: "GPU le plus chaud",
-        helperUnavailable: "Le contrôleur protégé des ventilateurs est indisponible. Autorisez Vorssaint dans Ouverture, puis réessayez.",
+        helperUnavailable: "Le contrôleur protégé des ventilateurs est indisponible. Autorisez Tiện Ích Mac dans Ouverture, puis réessayez.",
         resumeAfterRestart: "Reprendre après un redémarrage ou la veille"
     )
 
@@ -448,7 +449,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Ventola %d",
         rpmFormat: "%d RPM",
         allowControl: "Consenti controllo",
-        approvalCaption: "Consenti Vorssaint in Elementi login per usare il controllo protetto delle ventole.",
+        approvalCaption: "Consenti Tiện Ích Mac in Elementi login per usare il controllo protetto delle ventole.",
         openSettings: "Apri Impostazioni di Sistema",
         noFans: "Questo Mac non ha ventole controllabili.",
         unsupported: "Il controllo ventole non è disponibile su questo Mac.",
@@ -482,7 +483,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Media CPU",
         hottestCPU: "CPU più calda",
         hottestGPU: "GPU più calda",
-        helperUnavailable: "Il controller protetto delle ventole non è disponibile. Consenti Vorssaint negli elementi di login e riprova.",
+        helperUnavailable: "Il controller protetto delle ventole non è disponibile. Consenti Tiện Ích Mac negli elementi di login e riprova.",
         resumeAfterRestart: "Riprendi dopo il riavvio o lo stop"
     )
 
@@ -494,7 +495,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "ファン%d",
         rpmFormat: "%d RPM",
         allowControl: "ファン制御を許可",
-        approvalCaption: "保護されたファン制御を使うには、ログイン項目でVorssaintを許可してください。",
+        approvalCaption: "保護されたファン制御を使うには、ログイン項目でTiện Ích Macを許可してください。",
         openSettings: "システム設定を開く",
         noFans: "このMacには制御可能なファンがありません。",
         unsupported: "このMacではファン制御を利用できません。",
@@ -528,7 +529,7 @@ extension FanControlFeatureStrings {
         averageCPU: "CPU平均",
         hottestCPU: "最高CPU",
         hottestGPU: "最高GPU",
-        helperUnavailable: "保護されたファンコントローラを利用できません。ログイン項目でVorssaintを許可してから、もう一度お試しください。",
+        helperUnavailable: "保護されたファンコントローラを利用できません。ログイン項目でTiện Ích Macを許可してから、もう一度お試しください。",
         resumeAfterRestart: "再起動やスリープのあとに再開"
     )
 
@@ -540,7 +541,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "팬 %d",
         rpmFormat: "%d RPM",
         allowControl: "팬 제어 허용",
-        approvalCaption: "보호된 팬 제어를 사용하려면 로그인 항목에서 Vorssaint를 허용하세요.",
+        approvalCaption: "보호된 팬 제어를 사용하려면 로그인 항목에서 Tiện Ích Mac를 허용하세요.",
         openSettings: "시스템 설정 열기",
         noFans: "이 Mac에는 제어 가능한 팬이 없습니다.",
         unsupported: "이 Mac에서는 팬 제어를 사용할 수 없습니다.",
@@ -574,8 +575,54 @@ extension FanControlFeatureStrings {
         averageCPU: "평균 CPU",
         hottestCPU: "가장 뜨거운 CPU",
         hottestGPU: "가장 뜨거운 GPU",
-        helperUnavailable: "보호된 팬 컨트롤러를 사용할 수 없습니다. 로그인 항목에서 Vorssaint를 허용한 다음 다시 시도하세요.",
+        helperUnavailable: "보호된 팬 컨트롤러를 사용할 수 없습니다. 로그인 항목에서 Tiện Ích Mac를 허용한 다음 다시 시도하세요.",
         resumeAfterRestart: "재시작 또는 잠자기 후 다시 적용"
+    )
+
+    static let vi = FanControlFeatureStrings(
+        title: "Điều khiển quạt",
+        hubDescription: "Điều khiển quạt thủ công hoặc bằng đường cong nhiệt độ, đồng thời xem tốc độ hiện tại và tốc độ mục tiêu",
+        showInPanel: "Hiển thị Điều khiển quạt trong bảng",
+        settingsCaption: "Thêm tốc độ quạt thủ công và đường cong nhiệt độ vào bảng trên thanh menu.",
+        fanNameFormat: "Quạt %d",
+        rpmFormat: "%d RPM",
+        allowControl: "Cho phép điều khiển quạt",
+        approvalCaption: "Cho phép Tiện Ích Mac trong Mục khởi động để dùng trình điều khiển quạt được bảo vệ.",
+        openSettings: "Mở Cài đặt Hệ thống",
+        noFans: "Mac này không có quạt nào điều khiển được.",
+        unsupported: "Không thể điều khiển quạt trên Mac này.",
+        alreadyControlled: "Một tiến trình khác đang điều khiển quạt. Hãy trả nó về chế độ hệ thống trước.",
+        failed: "Quạt đã trở về chế độ điều khiển của hệ thống vì không thể xác minh yêu cầu điều khiển.",
+        safetyCaption: "Chế độ điều khiển vẫn hoạt động cho đến khi trả về Hệ thống. Nó tự động trả về nếu ứng dụng ngắt kết nối, Mac vào chế độ ngủ, cảm biến đọc lỗi hoặc áp lực nhiệt tăng.",
+        safetyStopped: "Đã trả về chế độ điều khiển của hệ thống vì việc điều khiển quạt bị gián đoạn.",
+        menuBarTitle: "Tốc độ quạt",
+        systemControl: "Hệ thống",
+        manualControl: "Thủ công",
+        customCurve: "Đường cong",
+        mode: "Chế độ điều khiển",
+        coolingIntensity: "Tốc độ quạt",
+        currentRPMFormat: "Hiện tại %d RPM",
+        targetRPMFormat: "Mục tiêu %d RPM",
+        applyManual: "Áp dụng điều khiển thủ công",
+        applyCurve: "Áp dụng đường cong quạt",
+        returnToSystem: "Dùng điều khiển của hệ thống",
+        temperatureUnavailable: "Cảm biến nhiệt độ đã chọn ngừng phản hồi. Điều khiển quạt đã trả về Hệ thống.",
+        curveUnavailable: "Một cảm biến nhiệt độ đã chọn không có sẵn trên Mac này.",
+        sensor: "Cảm biến nhiệt độ",
+        temperature: "Nhiệt độ",
+        fanSpeed: "Tốc độ quạt",
+        addPoint: "Thêm điểm",
+        addSensor: "Thêm cảm biến",
+        removePoint: "Xóa điểm",
+        removeSensor: "Xóa cảm biến",
+        curveGraph: "Đường cong nhiệt độ và tốc độ quạt",
+        averageSoC: "SoC trung bình",
+        hottestSoC: "SoC nóng nhất",
+        averageCPU: "CPU trung bình",
+        hottestCPU: "CPU nóng nhất",
+        hottestGPU: "GPU nóng nhất",
+        helperUnavailable: "Trình điều khiển quạt được bảo vệ hiện không sẵn dùng. Cho phép Tiện Ích Mac trong Mục khởi động rồi thử lại.",
+        resumeAfterRestart: "Tiếp tục sau khi khởi động lại hoặc ngủ"
     )
 
     static let zhHans = FanControlFeatureStrings(
@@ -586,7 +633,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "风扇%d",
         rpmFormat: "%d RPM",
         allowControl: "允许风扇控制",
-        approvalCaption: "请在登录项中允许Vorssaint使用受保护的风扇控制。",
+        approvalCaption: "请在登录项中允许Tiện Ích Mac使用受保护的风扇控制。",
         openSettings: "打开系统设置",
         noFans: "这台Mac没有可控风扇。",
         unsupported: "这台Mac不支持风扇控制。",
@@ -620,7 +667,7 @@ extension FanControlFeatureStrings {
         averageCPU: "CPU平均温度",
         hottestCPU: "CPU最高温度",
         hottestGPU: "GPU最高温度",
-        helperUnavailable: "受保护的风扇控制器不可用。请在登录项中允许 Vorssaint，然后重试。",
+        helperUnavailable: "受保护的风扇控制器不可用。请在登录项中允许 Tiện Ích Mac，然后重试。",
         resumeAfterRestart: "重新启动或睡眠后恢复"
     )
 
@@ -632,7 +679,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "風扇%d",
         rpmFormat: "%d RPM",
         allowControl: "允許風扇控制",
-        approvalCaption: "請在登入項目中允許Vorssaint使用受保護的風扇控制。",
+        approvalCaption: "請在登入項目中允許Tiện Ích Mac使用受保護的風扇控制。",
         openSettings: "打開系統設定",
         noFans: "這台Mac沒有可控制的風扇。",
         unsupported: "這台Mac不支援風扇控制。",
@@ -666,7 +713,7 @@ extension FanControlFeatureStrings {
         averageCPU: "CPU平均溫度",
         hottestCPU: "CPU最高溫度",
         hottestGPU: "GPU最高溫度",
-        helperUnavailable: "受保護的風扇控制器無法使用。請在登入項目中允許 Vorssaint，然後再試一次。",
+        helperUnavailable: "受保護的風扇控制器無法使用。請在登入項目中允許 Tiện Ích Mac，然後再試一次。",
         resumeAfterRestart: "重新開機或睡眠後恢復"
     )
 
@@ -678,7 +725,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "風扇%d",
         rpmFormat: "%d RPM",
         allowControl: "允許風扇控制",
-        approvalCaption: "請在登入項目中允許Vorssaint使用受保護的風扇控制。",
+        approvalCaption: "請在登入項目中允許Tiện Ích Mac使用受保護的風扇控制。",
         openSettings: "開啟系統設定",
         noFans: "這部Mac沒有可控制的風扇。",
         unsupported: "這部Mac不支援風扇控制。",
@@ -712,7 +759,7 @@ extension FanControlFeatureStrings {
         averageCPU: "CPU平均溫度",
         hottestCPU: "CPU最高溫度",
         hottestGPU: "GPU最高溫度",
-        helperUnavailable: "受保護的風扇控制器無法使用。請在登入項目允許 Vorssaint，然後再試一次。",
+        helperUnavailable: "受保護的風扇控制器無法使用。請在登入項目允許 Tiện Ích Mac，然後再試一次。",
         resumeAfterRestart: "重新啟動或睡眠後恢復"
     )
     static let uk = FanControlFeatureStrings(
@@ -723,7 +770,7 @@ extension FanControlFeatureStrings {
         fanNameFormat: "Вентилятор %d",
         rpmFormat: "%d об/хв",
         allowControl: "Дозволити керування вентиляторами",
-        approvalCaption: "Дозвольте Vorssaint у розділі «Автозапуск», щоб використовувати захищений контролер вентиляторів.",
+        approvalCaption: "Дозвольте Tiện Ích Mac у розділі «Автозапуск», щоб використовувати захищений контролер вентиляторів.",
         openSettings: "Відкрити Системні параметри",
         noFans: "На цьому Mac немає вентилятора, яким можна керувати.",
         unsupported: "Керування вентиляторами недоступне на цьому Mac.",
@@ -757,7 +804,7 @@ extension FanControlFeatureStrings {
         averageCPU: "Середній CPU",
         hottestCPU: "Найгарячіший CPU",
         hottestGPU: "Найгарячіший GPU",
-        helperUnavailable: "Захищений контролер вентиляторів недоступний. Дозвольте Vorssaint у розділі «Автозапуск» і спробуйте знову.",
+        helperUnavailable: "Захищений контролер вентиляторів недоступний. Дозвольте Tiện Ích Mac у розділі «Автозапуск» і спробуйте знову.",
         resumeAfterRestart: "Відновлювати після перезавантаження або сну"
     )
 }

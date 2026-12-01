@@ -32,6 +32,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .uk: return .uk
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
@@ -195,6 +196,19 @@ extension SettingsPageStrings {
         switcherLayoutWindowsCaption: "윈도우마다 미리보기 하나, 축소된 윈도우도 포함합니다.",
         switcherLayoutIcons: "큰 아이콘",
         switcherLayoutSimple: "간단한 목록"
+    )
+
+    static let vi = SettingsPageStrings(
+        energyDescription: "Giữ Mac thức, điều khiển màn hình và tiết kiệm pin.",
+        monitorDescription: "Những gì thanh menu và bảng hiện về Mac của bạn, và khi nào cảnh báo.",
+        mouseDescription: "Giao việc mới cho con lăn, nút bên và trackpad.",
+        switcherDescription: "Chuyển giữa app và cửa sổ theo cách của bạn.",
+        dockTitle: "Dock",
+        dockDescription: "Xem cửa sổ của app từ biểu tượng Dock, và chọn bấm vào nó sẽ làm gì.",
+        switcherLayoutWindows: "Xem trước cửa sổ",
+        switcherLayoutWindowsCaption: "Mỗi cửa sổ một bản xem trước, kể cả cửa sổ thu nhỏ.",
+        switcherLayoutIcons: "Biểu tượng lớn",
+        switcherLayoutSimple: "Danh sách đơn giản"
     )
 
     static let zhHans = SettingsPageStrings(

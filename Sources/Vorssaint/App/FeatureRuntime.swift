@@ -255,7 +255,10 @@ final class FeatureRuntime: ObservableObject {
         .scrollHorizontal: { ScrollInverter.shared.syncWithPreferences() },
         .scrollZoom: { ScrollInverter.shared.syncWithPreferences() },
         .focusFollowsMouse: { FocusFollowsMouseService.shared.syncWithPreferences() },
-        .smoothScroll: { SmoothScrollService.shared.syncWithPreferences() },
+        .smoothScroll: {
+            SmoothScrollService.shared.syncWithPreferences()
+            MiddleAutoscrollService.shared.syncWithPreferences()
+        },
         .linearScroll: { ScrollInverter.shared.syncWithPreferences() },
         .scrollSpeed: { ScrollInverter.shared.syncWithPreferences() },
         .mouseAcceleration: { MouseAccelerationService.shared.syncWithPreferences() },

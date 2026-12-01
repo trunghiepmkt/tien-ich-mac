@@ -133,6 +133,7 @@ struct KeepAwakeEndTimePicker: View {
         case .it: return ("Ora (0–23)", "Minuto")
         case .ja: return ("時 (0–23)", "分")
         case .ko: return ("시 (0–23)", "분")
+        case .vi: return ("Giờ (0–23)", "Phút")
         case .uk: return ("Година (0–23)", "Хвилина")
         case .zhHans: return ("小时 (0–23)", "分钟")
         case .zhTW, .zhHK: return ("小時 (0–23)", "分鐘")

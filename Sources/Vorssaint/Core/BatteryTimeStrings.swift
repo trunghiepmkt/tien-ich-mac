@@ -23,6 +23,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -96,6 +97,12 @@ extension BatteryTimeFeatureStrings {
         title: "남은 배터리 시간",
         systemEstimate: "시스템 예상치",
         calculating: "계산 중…"
+    )
+
+    static let vi = BatteryTimeFeatureStrings(
+        title: "Thời gian pin còn lại",
+        systemEstimate: "Ước tính của hệ thống",
+        calculating: "Đang tính…"
     )
 
     static let zhHans = BatteryTimeFeatureStrings(

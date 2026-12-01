@@ -152,6 +152,20 @@ extension FeatureStrings {
             unavailable: "이 알림에서는 더 이상 이 동작을 사용할 수 없습니다.",
             hideSystemBanner: "시스템 알림 숨기기",
             hideSystemBannerHint: "Dynamic Island에 표시되는 동안 원래 알림을 숨깁니다. 앱 알림을 Dynamic Island에서 보려면 macOS 알림 설정에서 해당 앱의 데스크탑 알림을 켜 두세요.")
+        case .vi:
+            return NotchNotificationStrings(
+                title: "Thông báo",
+                description: "Thông báo hệ thống mới trong Dynamic Island.",
+                privacy: "Chỉ hiện các thông báo mới đang hiển thị. Tin nhắn được giữ trong bộ nhớ và bị xóa khi khóa Mac này hoặc tắt tính năng.",
+                empty: "Thông báo mới sẽ xuất hiện ở đây",
+                waiting: "Đang chờ dịch vụ thông báo của hệ thống",
+                open: "Mở",
+                dismiss: "Bỏ qua",
+                clearAll: "Xoá tất cả",
+                unavailable: "Thông báo này không còn hỗ trợ thao tác này.",
+                hideSystemBanner: "Ẩn thông báo hệ thống",
+                hideSystemBannerHint: "Ẩn bản gốc khi Dynamic Island đang hiện nó. Muốn phản chiếu thông báo của một app, hãy giữ bật cảnh báo trên màn hình của app đó trong macOS."
+            )
         case .zhHans: return NotchNotificationStrings(
             title: "通知",
             description: "在Dynamic Island中查看新的系统通知。",

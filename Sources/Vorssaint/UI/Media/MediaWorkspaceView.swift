@@ -90,6 +90,7 @@ struct MediaWorkspaceView: View {
     @AppStorage(DefaultsKey.mediaImageWatermarkScale) private var imageWatermarkScale = 0.18
     @AppStorage(DefaultsKey.mediaImageRenamePattern) private var imageRenamePattern = ""
     @AppStorage(DefaultsKey.mediaImageBackground) private var imageBackgroundRaw = MediaImageBackground.transparent.rawValue
+    @AppStorage(DefaultsKey.mediaImageRemoveBackground) private var imageRemoveBackground = false
     @AppStorage(DefaultsKey.mediaImagePreserveModificationDate) private var imagePreserveModificationDate = false
     @AppStorage(DefaultsKey.mediaImageSaveInSubfolder) private var imageSaveInSubfolder = false
     @AppStorage(DefaultsKey.mediaImageProfiles) private var imageProfilesRaw = "[]"
@@ -437,10 +438,12 @@ struct MediaWorkspaceView: View {
                     Text("JPEG").tag(MediaImageFormat.jpeg.rawValue)
                     Text("PNG").tag(MediaImageFormat.png.rawValue)
                     Text("HEIC").tag(MediaImageFormat.heic.rawValue)
+                    Text("WebP").tag(MediaImageFormat.webp.rawValue)
                     Text("PDF").tag(MediaImageFormat.pdf.rawValue)
                 }
                 .pickerStyle(.segmented)
                 compressionRow(value: $imageQuality)
+                removeBackgroundRow
                 imageResizeSection
                 DisclosureHeaderRow(isExpanded: $imageMoreOptionsExpanded) {
                     Text(imageText.moreOptions)
@@ -728,6 +731,17 @@ struct MediaWorkspaceView: View {
                                                     resizeMode: .maxDimension(2048),
                                                     renamePattern: MediaImageRenamePattern("{name}-social")))
             }
+            // Tiện Ích Mac: ảnh sản phẩm Shopify — tách nền, nền trắng, vuông 2048, JPEG nhẹ.
+            Button(l10n.language == .vi ? "Ảnh SP Shopify" : "Shopify product") {
+                applyImageOptions(MediaImageOptions(quality: 0.85,
+                                                    maxDimension: 2048,
+                                                    format: .jpeg,
+                                                    stripMetadata: true,
+                                                    resizeMode: .exact(width: 2048, height: 2048, mode: .fit),
+                                                    renamePattern: MediaImageRenamePattern("{name}-shopify"),
+                                                    background: .white,
+                                                    removeBackground: true))
+            }
             Button(imageText.presetDocs) {
                 applyImageOptions(MediaImageOptions(quality: 0.7,
                                                     maxDimension: 1600,
@@ -915,6 +929,17 @@ struct MediaWorkspaceView: View {
                 stepperDouble(imageText.scale, value: $imageWatermarkScale, range: 0.05...0.8, step: 0.01, suffix: "%") {
                     "\(Int(($0 * 100).rounded()))"
                 }
+            }
+        }
+    }
+
+    private var removeBackgroundRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(l10n.language == .vi ? "Tách nền (giữ vật chính)" : "Remove background (keep subject)",
+                   isOn: $imageRemoveBackground)
+                .toggleStyle(.checkbox)
+            if imageRemoveBackground {
+                imageBackgroundSection
             }
         }
     }
@@ -1161,7 +1186,8 @@ struct MediaWorkspaceView: View {
                           watermark: currentWatermark,
                           renamePattern: MediaImageRenamePattern(imageRenamePattern),
                           background: MediaImageBackground.sanitized(imageBackgroundRaw),
-                          preserveModificationDate: imagePreserveModificationDate)
+                          preserveModificationDate: imagePreserveModificationDate,
+                          removeBackground: imageRemoveBackground)
     }
 
     private var imageProfiles: [MediaImageProfile] {
@@ -1598,6 +1624,7 @@ struct MediaWorkspaceView: View {
             case .heic: return .heic
             case .png: return .png
             case .pdf: return .pdf
+            case .webp: return .webP
             }
         case .textExtractor: return .plainText
         }
@@ -1712,6 +1739,7 @@ struct MediaWorkspaceView: View {
         imageRenamePattern = options.renamePattern.rawValue
         imageBackgroundRaw = options.background.rawValue
         imagePreserveModificationDate = options.preserveModificationDate
+        imageRemoveBackground = options.removeBackground
     }
 
     private func copy(_ text: String) {

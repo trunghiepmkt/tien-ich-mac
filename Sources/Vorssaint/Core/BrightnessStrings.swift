@@ -72,6 +72,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .zhHans: return .zhHans
         case .zhTW: return .zhTW
         case .zhHK: return .zhHK
@@ -651,6 +652,58 @@ extension BrightnessFeatureStrings {
         speakersMinimumCaption: "음량을 줄이면 여기서 멈춥니다. 음소거는 여전히 모니터를 무음으로 만듭니다.",
         speakersMaximum: "최대 음량",
         speakersMaximumCaption: "음량을 높이면 여기서 멈춥니다."
+    )
+
+    static let vi = BrightnessFeatureStrings(
+        pageTitle: "Màn hình",
+        hubDescription: "Điều khiển độ sáng và nguồn cho mọi màn hình",
+        enable: "Điều khiển màn hình",
+        enableCaption: "Điều khiển độ sáng và bật tắt cho màn hình tích hợp cùng các màn hình ngoài, ở đây và trong bảng điều khiển trên thanh menu.",
+        externalCaption: "Màn hình ngoài được điều chỉnh qua cùng giao thức với các nút bấm riêng của chúng. Khi kết nối không truyền được giao thức này, như với bộ chuyển đổi HDMI, thanh trượt sẽ làm tối hình ảnh thay vào đó, nên việc điều khiển độ sáng vẫn hoạt động trong mọi trường hợp.",
+        noDisplays: "Không tìm thấy màn hình nào.",
+        displayOff: "Tắt",
+        turnOffDisplay: "Tắt màn hình",
+        turnOnDisplay: "Bật màn hình",
+        lastDisplayCaption: "Phải có ít nhất một màn hình luôn bật.",
+        switchUnavailable: "Không thể bật tắt màn hình trên Mac này.",
+        switchFailed: "Không thể thay đổi màn hình này.",
+        openLidToEnable: "Mở nắp máy để bật màn hình tích hợp.",
+        keysToggle: "Phím độ sáng theo con trỏ",
+        keysCaption: "Các phím độ sáng trên bàn phím điều chỉnh màn hình đang có con trỏ.",
+        keyStep: "Bước phím độ sáng",
+        keyStepCaption: "Bước nhỏ hơn cho mỗi lần bấm phím độ sáng và phím tắt độ sáng màn hình.",
+        keyStepStandard: "Tiêu chuẩn",
+        keyStepHalf: "Nửa bước",
+        keyStepQuarter: "Một phần tư bước",
+        osdToggle: "Hiện độ sáng khi điều chỉnh",
+        osdCaption: "Hiện phần trăm độ sáng khi sử dụng phím hoặc thanh trượt độ sáng.",
+        displayBrightnessShortcuts: "Dùng phím tắt điều chỉnh độ sáng màn hình",
+        displayBrightnessShortcutCaption: "Phím tắt điều chỉnh màn hình chính, hoặc màn hình đang có con trỏ khi tính năng theo con trỏ được bật.",
+        displayBrightnessDecrease: "Giảm độ sáng màn hình",
+        displayBrightnessIncrease: "Tăng độ sáng màn hình",
+        keyboardLight: "Đèn bàn phím",
+        keyboardLightCaption: "Bật hoặc tắt đèn nền bàn phím.",
+        volumeToggle: "Loa của màn hình",
+        volumeCaption: "Màn hình có loa riêng sẽ có thanh âm lượng ở đây, qua cùng kênh với nút trên màn hình. Màn hình không có loa thì không hiện.",
+        volumeLabel: "Âm lượng",
+        mute: "Tắt tiếng",
+        unmute: "Bật tiếng",
+        volumeKeysToggle: "Phím âm lượng điều khiển loa màn hình",
+        volumeKeysCaption: "Khi âm thanh phát ra từ màn hình, phím âm lượng sẽ chỉnh màn hình đó thay vì một mức macOS không đổi được.",
+        keyboardBrightnessShortcuts: "Dùng phím tắt điều chỉnh độ sáng bàn phím",
+        keyboardBrightnessDecrease: "Giảm độ sáng bàn phím",
+        keyboardBrightnessIncrease: "Tăng độ sáng bàn phím",
+        softwareDimming: "Làm tối hình ảnh",
+        extendedDimming: "Làm tối thêm",
+        islandPromptTitle: "Hiện độ sáng trong Dynamic Island?",
+        islandPromptMessage: "Dynamic Island chỉ hiện thay đổi độ sáng khi “Điều khiển màn hình” đang bật trong cài đặt Màn hình.",
+        islandPromptKeepOff: "Giữ tắt",
+        speakersStep: "Bước âm lượng",
+        speakersStepStandard: "Tiêu chuẩn (6,25%)",
+        speakersMinimum: "Âm lượng tối thiểu",
+        speakersMinimumCaption: "Giảm âm lượng dừng ở đây. Tắt tiếng vẫn làm màn hình im lặng.",
+        speakersMaximum: "Âm lượng tối đa",
+        speakersMaximumCaption: "Tăng âm lượng dừng ở đây."
     )
 
     static let zhHans = BrightnessFeatureStrings(

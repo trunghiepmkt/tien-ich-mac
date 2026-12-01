@@ -28,6 +28,7 @@ struct GeneralSettings: View {
                 Text(l10n.s.tabGeneral).font(.title2.bold())
                 basicsCard
                 appearanceCard
+                worldClockCard
                 if AppFeature.keepAwake.isAvailable {
                     shortcutCard
                 }
@@ -41,6 +42,23 @@ struct GeneralSettings: View {
         .onReceive(NotificationCenter.default.publisher(
             for: LaunchAtLoginSupport.settingsRefreshRequested)) { _ in
             refreshLaunchAtLogin()
+        }
+    }
+
+    // Tiện Ích Mac: đồng hồ giờ nước ngoài (WorldClockService).
+    @AppStorage(WorldClockService.enabledKey) private var worldClockEnabled = true
+
+    private var worldClockCard: some View {
+        SettingsCard {
+            SettingsRow(symbol: "globe.americas", title: l10n.language == .vi ? "Đồng hồ giờ nước ngoài" : "World clock",
+                        caption: l10n.language == .vi
+                            ? "Hiện giờ Mỹ (hoặc khu vực bạn chọn) trên thanh menu. Bấm vào đồng hồ để chọn khu vực."
+                            : "Shows US time (or regions you pick) in the menu bar. Click it to choose regions.") {
+                Toggle("", isOn: $worldClockEnabled)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .onChange(of: worldClockEnabled) { _, _ in WorldClockService.shared.syncWithPreferences() }
+            }
         }
     }
 

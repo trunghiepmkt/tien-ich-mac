@@ -34,6 +34,7 @@ extension FeatureStrings {
         case .it: return .it
         case .ja: return .ja
         case .ko: return .ko
+        case .vi: return .vi
         case .uk: return .uk
         case .zhHans: return .zhHans
         case .zhHK: return .zhHK
@@ -150,6 +151,16 @@ private extension ConnectedDevicesFeatureStrings {
         menuBarLabel: "USB",
         oneConnected: "기기 1개 연결됨",
         devicesConnectedFormat: "기기 %d개 연결됨"
+    )
+
+    static let vi = ConnectedDevicesFeatureStrings(
+        title: "Thiết bị đã kết nối",
+        hubDescription: "Đếm thiết bị USB ngoài đang kết nối",
+        noDevices: "Không có thiết bị ngoài nào kết nối",
+        unnamedDevice: "Thiết bị USB",
+        menuBarLabel: "USB",
+        oneConnected: "1 thiết bị đã kết nối",
+        devicesConnectedFormat: "%d thiết bị đã kết nối"
     )
     static let uk = ConnectedDevicesFeatureStrings(
         title: "Підключені пристрої",
