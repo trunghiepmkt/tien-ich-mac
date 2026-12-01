@@ -26,7 +26,7 @@ enum UpdateInstallerSupport {
     static func installerScript() -> String {
         """
         #!/bin/sh
-        APP="$1"; DMG="$2"; PID="$3"; RESULT="$4"; ASUSER="$5"; EXPECTED_VERSION="$6"
+        APP="$1"; DMG="$2"; PID="$3"; RESULT="$4"; ASUSER="$5"; EXPECTED_VERSION="$6"; EXPECTED_BUNDLE_ID="$7"
         SCRIPT="$0"
         # Write-ahead markers go to a progress file; only a FINISHED run
         # promotes it to the real marker. The app may relaunch while this
@@ -63,13 +63,26 @@ enum UpdateInstallerSupport {
         }
         while kill -0 "$PID" 2>/dev/null; do sleep 0.3; done
         note fail-dmg-verify
-        DMG_VERIFY_REQ='anchor apple generic and certificate leaf[subject.OU] = "3D485NHW29"'
-        if ! /usr/bin/codesign -v --strict -R="$DMG_VERIFY_REQ" "$DMG" 2>/dev/null; then
-            /bin/rm -f "$DMG"
-            finalize
-            relaunch "$APP"
-            cleanup_script
-            exit 1
+        if [ "$EXPECTED_BUNDLE_ID" = "com.vorssaint.utils" ]; then
+            DMG_VERIFY_REQ='anchor apple generic and certificate leaf[subject.OU] = "3D485NHW29"'
+            if ! /usr/bin/codesign -v --strict -R="$DMG_VERIFY_REQ" "$DMG" 2>/dev/null; then
+                /bin/rm -f "$DMG"
+                finalize
+                relaunch "$APP"
+                cleanup_script
+                exit 1
+            fi
+            APP_VERIFY_REQ='identifier "com.vorssaint.utils" and anchor apple generic and certificate leaf[subject.OU] = "3D485NHW29"'
+        else
+            # Fork builds are signed with the publisher's local signing identity.
+            # Reuse the installed app's designated requirement to pin the exact
+            # signing certificate across updates; the upstream Developer ID is
+            # intentionally not accepted for this separate bundle.
+            APP_VERIFY_REQ="$(/usr/bin/codesign -dr - "$APP" 2>&1 | /usr/bin/sed -n 's/^designated => //p')"
+            case "$APP_VERIFY_REQ" in *"identifier \\\"$EXPECTED_BUNDLE_ID\\\""*) ;; *) APP_VERIFY_REQ="" ;; esac
+            [ -n "$APP_VERIFY_REQ" ] || {
+                /bin/rm -f "$DMG"; finalize; relaunch "$APP"; cleanup_script; exit 1;
+            }
         fi
         note fail-tempdir
         MNT="$(/usr/bin/mktemp -d)" || { /bin/rm -f "$DMG"; finalize; relaunch "$APP"; cleanup_script; exit 1; }
@@ -115,14 +128,18 @@ enum UpdateInstallerSupport {
                     # and rejects even a healthy bundle; the codesign identity check
                     # below stays as the gate in that case.
                     GATEKEEPER_OK=0
-                    if /usr/sbin/spctl --status 2>/dev/null | /usr/bin/grep -q disabled; then
+                    if [ "$EXPECTED_BUNDLE_ID" != "com.vorssaint.utils" ]; then
+                        # Self-signed fork builds are never notarized, so spctl
+                        # always rejects them; the pinned-certificate codesign
+                        # check below is the gate instead.
+                        GATEKEEPER_OK=1
+                    elif /usr/sbin/spctl --status 2>/dev/null | /usr/bin/grep -q disabled; then
                         GATEKEEPER_OK=1
                     elif /usr/sbin/spctl -a -t exec "$STAGE" >/dev/null 2>&1; then
                         GATEKEEPER_OK=1
                     fi
-                    VERIFY_REQ='identifier "com.vorssaint.utils" and anchor apple generic and certificate leaf[subject.OU] = "3D485NHW29"'
                     note fail-verify
-                    if /usr/bin/codesign -v --deep --strict -R="$VERIFY_REQ" "$STAGE" 2>/dev/null \
+                    if /usr/bin/codesign -v --deep --strict -R="$APP_VERIFY_REQ" "$STAGE" 2>/dev/null \
                         && [ "$GATEKEEPER_OK" = 1 ]; then
                         note fail-swap
                         # The backup name is unique per run: after an elevated
@@ -182,9 +199,10 @@ enum UpdateInstallerSupport {
                                        pid: Int32,
                                        resultPath: String,
                                        uid: uid_t,
-                                       expectedVersion: String) -> String {
+                                       expectedVersion: String,
+                                       expectedBundleID: String) -> String {
         let script = shellSingleQuoted(installerScript())
-        let args = [appPath, dmgPath, "\(pid)", resultPath, "\(uid)", expectedVersion]
+        let args = [appPath, dmgPath, "\(pid)", resultPath, "\(uid)", expectedVersion, expectedBundleID]
             .map(shellSingleQuoted)
             .joined(separator: " ")
         return DetachedProcess.detachedShellCommand(

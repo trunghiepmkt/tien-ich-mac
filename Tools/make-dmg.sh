@@ -8,8 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP_NAME="Vorssaint"
-APP="build/stage/$APP_NAME.app"
+APP_NAME="${DMG_APP_NAME:-Vorssaint}"
+APP="${DMG_APP_PATH:-build/stage/$APP_NAME.app}"
 VOLUME="$APP_NAME"
 STAGING=""
 WORK=""
@@ -34,7 +34,7 @@ xattr -cr "$APP"
 codesign --verify --deep --strict "$APP"
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")"
-OUT="dist/Vorssaint-$VERSION.dmg"
+OUT="dist/${DMG_FILE_PREFIX:-Vorssaint}-$VERSION.dmg"
 
 echo "▸ Rendering installer background…"
 swift Tools/MakeDMGBackground.swift build/dmg-background.png

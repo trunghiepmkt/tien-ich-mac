@@ -5,10 +5,18 @@ import Foundation
 
 /// Static identity of the app, shared by UI, notifications and tooling.
 enum AppInfo {
+    #if VORSSAINT_DEVELOPMENT || VORSSAINT_FORK
+    static let name = "Tiện Ích Mac"
+    #else
     static let name = "Vorssaint"
+    #endif
     static let copyright = "Dựa trên Vorssaint (GPL-3.0) · bản tiếng Việt"
     static let websiteURL = URL(string: "https://vorssaint.com")!
+    #if VORSSAINT_FORK
+    static let repositoryURL = URL(string: "https://github.com/trunghiepmkt/tien-ich-mac")!
+    #else
     static let repositoryURL = URL(string: "https://github.com/vorssaint/vorssaint-utils")!
+    #endif
     static let coffeeURL = URL(string: "https://buymeacoffee.com/vorssaint")!
     static let discordURL = URL(string: "https://discord.gg/M6BwWH4BJp")!
     static let socialURL = URL(string: "https://x.com/vorssaint")!

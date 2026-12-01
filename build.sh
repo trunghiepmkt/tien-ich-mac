@@ -29,12 +29,14 @@ trap 'exit 1' INT TERM HUP
 # Flags: --dev builds the local-only "Vorssaint (Developer)" variant (its own
 # bundle id, so it coexists with the official app); --install puts it in /Applications.
 DEV=0
+FORK=0
 INSTALL=0
 TEST=0
 TEST_ARGS=()
 for arg in "$@"; do
     case "$arg" in
         --dev)     DEV=1 ;;
+        --fork)    FORK=1 ;;
         --install) INSTALL=1 ;;
         --test)    TEST=1 ;;
         --test-suite=*) TEST=1; TEST_ARGS+=("--suite=${arg#*=}") ;;
@@ -42,11 +44,21 @@ for arg in "$@"; do
     esac
 done
 
-if (( DEV )); then
+if (( DEV && FORK )); then
+    echo "Use either --dev or --fork, not both." >&2
+    exit 2
+elif (( DEV )); then
     APP_NAME="Tiện Ích Mac"
     EXECUTABLE="TienIchMac"
     APP_BUNDLE_ID="vn.tienichmac.app.dev"
     BUILD_VARIANT_FLAGS=(-D VORSSAINT_DEVELOPMENT)
+    APP_OPTIMIZATION_FLAGS=(-O)
+    BUILD_CONFIGURATION="release"
+elif (( FORK )); then
+    APP_NAME="Tiện Ích Mac"
+    EXECUTABLE="TienIchMac"
+    APP_BUNDLE_ID="vn.tienichmac.app"
+    BUILD_VARIANT_FLAGS=(-D VORSSAINT_FORK)
     APP_OPTIMIZATION_FLAGS=(-O)
     BUILD_CONFIGURATION="release"
 else
@@ -99,7 +111,7 @@ legacy_identity_installed() {
 # up front instead of falling through to ad-hoc — setup-signing.sh is free,
 # offline and idempotent. Gating on the install rather than the variant keeps
 # this off CI, where neither ci.yml nor release.yml passes --install.
-if (( DEV || INSTALL )) && [[ -z "$(developer_id_identity)" ]] \
+if (( DEV || FORK || INSTALL )) && [[ -z "$(developer_id_identity)" ]] \
     && ! legacy_identity_installed; then
     echo "▸ No signing identity installed; creating the stable local one…"
     if ! ./Tools/setup-signing.sh; then
@@ -677,7 +689,7 @@ swift Tools/MakeIcon.swift build/AppIcon.iconset
 xattr -c -r build/AppIcon.iconset build/AppIcon.icns build/MenuBarIcon.png build/MenuBarIcon@2x.png build/BrandMark.png 2>/dev/null || true
 ACTOOL_BIN="$(xcrun --find actool 2>/dev/null || true)"
 # Bản "Tiện Ích Mac": không dùng bộ biểu tượng thích ứng của Vorssaint (thương hiệu của họ).
-if (( DEV )); then ACTOOL_BIN=""; rm -f build/Assets.car; fi
+if (( DEV || FORK )); then ACTOOL_BIN=""; rm -f build/Assets.car; fi
 ICON_TMP="$(mktemp -d)"
 ADAPTIVE_SKIP=""
 if [[ -z "$ACTOOL_BIN" ]]; then
@@ -724,12 +736,17 @@ cp CHANGELOG.md "$STAGE/Contents/Resources/CHANGELOG.md"
 for lproj in Resources/*.lproj(N); do
     cp -R "$lproj" "$STAGE/Contents/Resources/"
 done
-if (( DEV )); then
-    # A distinct identity so the Developer build installs and runs next to the
-    # official app, with its own permissions, preferences and login item.
+if (( DEV || FORK )); then
+    # Each rebranded variant has its own identity, preferences and login item.
     /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $APP_BUNDLE_ID" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleName $APP_NAME" "$STAGE/Contents/Info.plist"
     /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $APP_NAME" "$STAGE/Contents/Info.plist"
+    if (( FORK )); then
+        # Tiện Ích Mac đánh số phiên bản riêng (file FORK_VERSION), độc lập với Vorssaint.
+        FORK_VERSION="$(tr -d ' \n' < FORK_VERSION)"
+        /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $FORK_VERSION" "$STAGE/Contents/Info.plist"
+        echo "  fork version: $FORK_VERSION"
+    fi
     /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$STAGE/Contents/Info.plist" 2>/dev/null || true
     /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable $EXECUTABLE" "$STAGE/Contents/Info.plist"
     FAN_PLIST="$STAGE/Contents/Library/LaunchDaemons/$FAN_HELPER_ID.plist"
@@ -742,8 +759,10 @@ if (( DEV )); then
     # testing, instead of unknowingly running a stale build. Dev-only; never shipped.
     SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
     [[ -n "$(git status --porcelain 2>/dev/null)" ]] && SHA="$SHA-dirty"
-    /usr/libexec/PlistBuddy -c "Add :VorssaintBuildCommit string '$SHA · $(date '+%Y-%m-%d %H:%M')'" "$STAGE/Contents/Info.plist"
-    echo "  stamped dev build: $SHA"
+    if (( DEV )); then
+        /usr/libexec/PlistBuddy -c "Add :VorssaintBuildCommit string '$SHA · $(date '+%Y-%m-%d %H:%M')'" "$STAGE/Contents/Info.plist"
+        echo "  stamped dev build: $SHA"
+    fi
 fi
 FAN_HELPER_VERSION="$(
     export LC_ALL=C
@@ -911,7 +930,7 @@ wait_for_install_metadata() {
 
 # Installed development builds only need the copy in /Applications. Retaining
 # another app in each checkout pollutes application search with stale builds.
-if (( DEV )); then
+if (( DEV || FORK )); then
     for old_bundle in "build/stage/$APP_NAME.app" "build/stage.noindex/$APP_NAME.app"; do
         if [[ -d "$old_bundle" ]]; then
             /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
@@ -942,9 +961,8 @@ fi
 if (( INSTALL )); then
     echo "▸ Installing into /Applications…"
     stop_process "$EXECUTABLE"
-    # Only an official install replaces the pre-rename official apps. The
-    # Developer variant must coexist with them just as it does with Vorssaint.
-    if (( ! DEV )); then
+    # The fork and Developer variants coexist with the upstream app.
+    if (( ! DEV && ! FORK )); then
         for legacy in "Vorss:Vorss" "Vorssaint Utils:VorssaintUtils"; do
             name="${legacy%%:*}"; proc="${legacy##*:}"
             if [[ -d "/Applications/$name.app" ]]; then
