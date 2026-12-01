@@ -18,6 +18,7 @@ struct NotchAgentsView: View {
     @AppStorage(DefaultsKey.notchAgentsCodex) private var codex = true
     @AppStorage(DefaultsKey.notchAgentsOpenCode) private var opencode = true
     @AppStorage(DefaultsKey.notchAgentsCopilot) private var copilot = true
+    @AppStorage(DefaultsKey.notchAgentsAntigravity) private var antigravity = true
 
     private var text: NotchAgentStrings { FeatureStrings.notchAgents(l10n.language) }
     private var chosenPeriod: AgentPeriod { AgentPeriod(rawValue: period) ?? .today }
@@ -32,7 +33,7 @@ struct NotchAgentsView: View {
     /// Only agents that left something on this Mac, or whose accounts were
     /// added, get cards.
     private var providers: [AgentProvider] {
-        [claude ? AgentProvider.claude : nil, codex ? .codex : nil, opencode ? .opencode : nil, copilot ? .copilot : nil].compactMap { $0 }
+        [claude ? AgentProvider.claude : nil, codex ? .codex : nil, opencode ? .opencode : nil, copilot ? .copilot : nil, antigravity ? .antigravity : nil].compactMap { $0 }
             .filter { usage.snapshot.seen.contains($0) || ($0 == .codex && !codexAccounts.isEmpty)
                 || ($0 == .claude && !usage.claudeProfile.isDefault) }
     }
@@ -465,6 +466,27 @@ private struct NotchAgentLimitsCard: View {
                 }
             } else {
                 Text(text.noSession).font(.system(size: 10.5)).foregroundStyle(.secondary)
+                lastUsed
+            }
+        } else if provider == .antigravity {
+            let workingCount = snapshot.working(.antigravity).count
+            let todayRequests = snapshot.usage(.today).byProvider[.antigravity]?.requests ?? 0
+            let vi = L10n.shared.language == .vi
+            VStack(alignment: .leading, spacing: 3) {
+                if workingCount > 0 {
+                    Text(vi ? "Đang chạy \(workingCount) phiên" : "Running \(workingCount) session(s)")
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.9))
+                } else if todayRequests > 0 {
+                    Text(vi ? "Hôm nay: \(todayRequests) bước" : "Today: \(todayRequests) steps")
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text(vi ? "Theo dõi trạng thái chạy (T3 Code / CLI)" : "Live status via T3 Code / CLI")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
                 lastUsed
             }
         } else {

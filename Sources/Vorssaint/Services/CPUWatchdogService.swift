@@ -16,7 +16,6 @@ final class CPUWatchdogService {
     static let enabledKey = "cpuWatchdogEnabled"
     static let relaunchActionIdentifier = "vn.tienichmac.cpu-watchdog.relaunch"
     private static let categoryIdentifier = "vn.tienichmac.cpu-watchdog"
-    private static let pidKey = "pid"
 
     private static let sampleInterval: TimeInterval = 30
     private static let threshold = 80.0
@@ -112,7 +111,7 @@ final class CPUWatchdogService {
         if let last = notifiedAt[pid], Date().timeIntervalSince(last) < Self.cooldown { return }
         notifiedAt[pid] = Date()
         let app = NSRunningApplication(processIdentifier: pid)
-        let name = app?.localizedName ?? Self.processName(pid) ?? "pid \(pid)"
+        let name = app?.localizedName ?? WatchdogSupport.processName(pid) ?? "pid \(pid)"
         let canRelaunch = app?.bundleURL != nil
         let vi = L10n.shared.language == .vi
         let title = vi ? "\(name) đang ngốn CPU" : "\(name) is hogging the CPU"
@@ -122,39 +121,16 @@ final class CPUWatchdogService {
             : "\(name) has used about \(Int(percent))% CPU for 5 minutes."
                 + (canRelaunch ? " Click Relaunch to restart it." : "")
         log.notice("cpu hog \(name, privacy: .public) \(Int(percent))%")
-        post(title: title, body: body, pid: pid, withAction: canRelaunch,
-             actionTitle: vi ? "Mở lại" : "Relaunch")
-    }
-
-    private static func processName(_ pid: pid_t) -> String? {
-        var buffer = [CChar](repeating: 0, count: 256)
-        guard proc_name(pid, &buffer, UInt32(buffer.count)) > 0 else { return nil }
-        return String(cString: buffer)
-    }
-
-    private func post(title: String, body: String, pid: pid_t, withAction: Bool, actionTitle: String) {
-        let center = UNUserNotificationCenter.current()
-        center.getNotificationCategories { existing in
-            // Giữ nguyên các nhóm thông báo app đã đăng ký (vd. Hoàn tác WhatsApp).
-            var categories = existing.filter { $0.identifier != Self.categoryIdentifier }
-            let relaunch = UNNotificationAction(identifier: Self.relaunchActionIdentifier,
-                                                title: actionTitle, options: [])
-            categories.insert(UNNotificationCategory(identifier: Self.categoryIdentifier,
-                                                     actions: [relaunch],
-                                                     intentIdentifiers: [], options: []))
-            center.setNotificationCategories(categories)
-            let content = UNMutableNotificationContent()
-            content.title = title
-            content.body = body
-            content.sound = .default
-            if withAction { content.categoryIdentifier = Self.categoryIdentifier }
-            content.userInfo = [Self.pidKey: Int(pid)]
-            center.add(UNNotificationRequest(identifier: "cpu-\(pid)", content: content, trigger: nil)) {
-                if let error = $0 {
-                    self.log.error("cpu notification failed: \(error.localizedDescription, privacy: .public)")
-                }
-            }
-        }
+        WatchdogSupport.postRelaunchNotification(
+            identifier: "cpu-\(pid)",
+            categoryIdentifier: Self.categoryIdentifier,
+            actionIdentifier: Self.relaunchActionIdentifier,
+            title: title,
+            body: body,
+            pid: pid,
+            withAction: canRelaunch,
+            actionTitle: vi ? "Mở lại" : "Relaunch",
+            log: log)
     }
 
     // MARK: - Mở lại
@@ -162,33 +138,9 @@ final class CPUWatchdogService {
     /// Trả về true nếu thông báo này là của bộ canh CPU (đã xử lý).
     @discardableResult
     func handle(response: UNNotificationResponse) -> Bool {
-        let info = response.notification.request.content.userInfo
-        guard response.notification.request.content.categoryIdentifier == Self.categoryIdentifier
-                || response.actionIdentifier == Self.relaunchActionIdentifier,
-              let raw = info[Self.pidKey] as? Int else { return false }
-        if response.actionIdentifier == Self.relaunchActionIdentifier
-            || response.actionIdentifier == UNNotificationDefaultActionIdentifier {
-            relaunch(pid: pid_t(raw))
-        }
-        return true
-    }
-
-    private func relaunch(pid: pid_t) {
-        guard let app = NSRunningApplication(processIdentifier: pid),
-              let url = app.bundleURL else { return }
-        let isFinder = app.bundleIdentifier == "com.apple.finder"
-        app.terminate()
-        DispatchQueue.global(qos: .userInitiated).async {
-            // Chờ app tự thoát tối đa 5 giây, quá thì buộc thoát.
-            for _ in 0..<50 where !app.isTerminated { usleep(100_000) }
-            if !app.isTerminated { app.forceTerminate() }
-            for _ in 0..<30 where !app.isTerminated { usleep(100_000) }
-            DispatchQueue.main.async {
-                // Finder được macOS tự mở lại; app khác thì mở lại từ đúng chỗ cài.
-                let config = NSWorkspace.OpenConfiguration()
-                config.activates = isFinder
-                NSWorkspace.shared.openApplication(at: url, configuration: config)
-            }
-        }
+        WatchdogSupport.handleRelaunchResponse(
+            response,
+            categoryIdentifier: Self.categoryIdentifier,
+            actionIdentifier: Self.relaunchActionIdentifier)
     }
 }

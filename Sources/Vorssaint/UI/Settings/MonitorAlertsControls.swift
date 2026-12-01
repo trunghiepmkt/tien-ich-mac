@@ -9,9 +9,11 @@ struct MonitorAlertsControls: View {
     let compact: Bool
     @State private var notificationsDenied = false
     @AppStorage(DefaultsKey.monitorAlertCPU) private var alertCPU = false
-    // Tiện Ích Mac: canh app ngốn CPU (CPUWatchdogService)
+    // Tiện Ích Mac: canh app ngốn CPU (CPUWatchdogService) & kẹt Nhập an toàn
     @AppStorage(CPUWatchdogService.enabledKey) private var cpuWatchdog = true
+    @AppStorage(SecureInputWatchdogService.enabledKey) private var secureInputWatchdog = true
     private var cpuWatchdogTitle: String { L10n.shared.language == .vi ? "App ngốn CPU" : "CPU-hogging app" }
+    private var secureInputWatchdogTitle: String { L10n.shared.language == .vi ? "Kẹt Nhập an toàn" : "Secure Input lock" }
     @AppStorage(DefaultsKey.monitorAlertCPUTemperature) private var alertCPUTemperature = false
     @AppStorage(DefaultsKey.monitorAlertBatteryTemperature) private var alertBatteryTemperature = false
     @AppStorage(DefaultsKey.monitorAlertMemory) private var alertMemory = false
@@ -38,6 +40,7 @@ struct MonitorAlertsControls: View {
     }
 
     private func syncCPUWatchdog() { CPUWatchdogService.shared.syncWithPreferences() }
+    private func syncSecureInputWatchdog() { SecureInputWatchdogService.shared.syncWithPreferences() }
 
     var body: some View {
         // The panel keeps its compact checkbox list; Settings draws one label
@@ -66,6 +69,7 @@ struct MonitorAlertsControls: View {
         .onChange(of: alertBatteryPercent) { _, _ in sanitizeAlertValues() }
         .onChange(of: alertCooldown) { _, _ in sanitizeAlertValues() }
         .onChange(of: cpuWatchdog) { _, _ in syncCPUWatchdog() }
+        .onChange(of: secureInputWatchdog) { _, _ in syncSecureInputWatchdog() }
     }
 
     private var tiles: some View {
@@ -79,6 +83,7 @@ struct MonitorAlertsControls: View {
                                limit: .init(label: text.cpuTemperatureThreshold, value: $alertCPUTemperatureThreshold,
                                             range: 70...105, step: 5, formatValue: formattedTemperature))
                     alertToken(cpuWatchdogTitle, symbol: "flame", isOn: $cpuWatchdog, limit: nil)
+                    alertToken(secureInputWatchdogTitle, symbol: "keyboard.badge.ellipsis", isOn: $secureInputWatchdog, limit: nil)
                 }
                 if AppFeature.monitorMemory.isAvailable {
                     alertToken(text.memory, symbol: "memorychip", isOn: $alertMemory, limit: nil)
@@ -158,6 +163,7 @@ struct MonitorAlertsControls: View {
                 .fixedSize(horizontal: false, vertical: true)
             if AppFeature.monitorCPU.isAvailable {
                 Toggle(cpuWatchdogTitle, isOn: $cpuWatchdog)
+                Toggle(secureInputWatchdogTitle, isOn: $secureInputWatchdog)
                 Toggle(text.cpu, isOn: $alertCPU)
                 if alertCPU {
                     Stepper("\(text.cpuThreshold) \(alertCPUThreshold)%",

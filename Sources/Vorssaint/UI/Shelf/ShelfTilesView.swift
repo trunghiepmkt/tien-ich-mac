@@ -591,6 +591,15 @@ final class ShelfTileView: NSView, NSDraggingSource {
             menu.addItem(edit)
         }
 
+        if urls.contains(where: DocumentMarkdownService.isSupported) {
+            let copyMD = NSMenuItem(title: L10n.shared.language == .vi ? "Chép dạng Markdown" : "Copy as Markdown",
+                                    action: #selector(copyAsMarkdown),
+                                    keyEquivalent: "")
+            copyMD.target = self
+            copyMD.image = NSImage(systemSymbolName: "doc.text", accessibilityDescription: nil)
+            menu.addItem(copyMD)
+        }
+
         menu.addItem(sharePresenter.shareMenuItem(for: urls, title: strings.shelfActionShare))
         menu.addItem(.separator())
 
@@ -662,6 +671,11 @@ final class ShelfTileView: NSView, NSDraggingSource {
         guard let url = ShelfInteractionSupport.editableImage(
             in: ShelfService.shared.fileURLsForActions(startingAt: item)) else { return }
         ScreenshotService.shared.editImage(at: url)
+    }
+
+    @objc private func copyAsMarkdown() {
+        let urls = ShelfService.shared.fileURLsForActions(startingAt: item)
+        DocumentMarkdownService.copyAsMarkdown(urls: urls)
     }
 
     @objc private func revealFiles() {

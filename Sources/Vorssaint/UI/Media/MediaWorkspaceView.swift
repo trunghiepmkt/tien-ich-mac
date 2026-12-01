@@ -123,6 +123,8 @@ struct MediaWorkspaceView: View {
     @State private var profileName = ""
     @State private var imageMoreOptionsExpanded = false
     @State private var isImportingVideo = false
+    @State private var isRunningVideoQuickAction = false
+    @State private var videoQuickMessage: String?
     /// Read once per chosen file. Loading it in the body meant decoding the
     /// logo from disk on every redraw, so dragging the opacity slider was
     /// re-reading a file for each frame.
@@ -404,6 +406,13 @@ struct MediaWorkspaceView: View {
         switch selectedTool {
         case .videoCompressor:
             VStack(alignment: .leading, spacing: 10) {
+                videoQuickActionsRow
+                if let videoQuickMessage {
+                    Text(videoQuickMessage)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 timeRangeRow(start: $videoStart, end: $videoEnd)
                 sizingPicker(selection: $videoSizingRaw)
                 if videoSizing == .resolution {
@@ -710,6 +719,34 @@ struct MediaWorkspaceView: View {
                 }
                 .controlSize(.small)
             }
+        }
+    }
+
+    private var videoQuickActionsRow: some View {
+        let vi = l10n.language == .vi
+        return HStack(spacing: 6) {
+            Button(vi ? "Cắt im lặng + -14 LUFS" : "Trim silence + -14 LUFS") {
+                runVideoQuickAction(.trimSilenceAndNormalize)
+            }
+            Button(vi ? "Cân tiếng -14 LUFS" : "Normalize -14 LUFS") {
+                runVideoQuickAction(.normalizeAudio)
+            }
+            if isRunningVideoQuickAction {
+                ProgressView()
+                    .controlSize(.small)
+            }
+            Spacer(minLength: 0)
+        }
+        .controlSize(.small)
+        .disabled(inputURLs.isEmpty || isRunning || isRunningVideoQuickAction)
+    }
+
+    private func runVideoQuickAction(_ mode: MediaVideoQuickProcessor.Mode) {
+        isRunningVideoQuickAction = true
+        videoQuickMessage = l10n.language == .vi ? "Đang xử lý video bằng ffmpeg…" : "Processing video with ffmpeg…"
+        MediaVideoQuickProcessor.process(urls: inputURLs, mode: mode) { message, _ in
+            isRunningVideoQuickAction = false
+            videoQuickMessage = message
         }
     }
 

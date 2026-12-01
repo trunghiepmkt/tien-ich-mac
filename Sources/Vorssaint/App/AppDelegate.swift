@@ -83,6 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         beginStartupWatch()
         Self.boundAccessibilityWaits()
         CPUWatchdogService.shared.syncWithPreferences()
+        SecureInputWatchdogService.shared.syncWithPreferences()
         ImageQuickActionsService.shared.register()
         WorldClockService.shared.syncWithPreferences()
         ClipboardImageCleanerService.shared.syncWithPreferences()
@@ -2860,6 +2861,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
                                 didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         CPUWatchdogService.shared.handle(response: response)
+        SecureInputWatchdogService.shared.handle(response: response)
         if let transactionID = Notifier.whatsAppOrganizerTransactionID(from: response) {
             DispatchQueue.main.async {
                 WhatsAppDownloadOrganizer.shared.undoLastRun(transactionID: transactionID)

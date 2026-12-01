@@ -59,6 +59,27 @@ final class ImageQuickActionsService: NSObject {
                                          background: .transparent))
     }
 
+    @objc func copyAsMarkdown(_ pboard: NSPasteboard, userData: String?,
+                              error: AutoreleasingUnsafeMutablePointer<NSString?>) {
+        let urls = pboard.readObjects(forClasses: [NSURL.self],
+                                      options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        DocumentMarkdownService.copyAsMarkdown(urls: urls)
+    }
+
+    @objc func trimSilenceAndNormalizeVideo(_ pboard: NSPasteboard, userData: String?,
+                                            error: AutoreleasingUnsafeMutablePointer<NSString?>) {
+        let urls = pboard.readObjects(forClasses: [NSURL.self],
+                                      options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        MediaVideoQuickProcessor.process(urls: urls, mode: .trimSilenceAndNormalize)
+    }
+
+    @objc func normalizeVideoAudio(_ pboard: NSPasteboard, userData: String?,
+                                   error: AutoreleasingUnsafeMutablePointer<NSString?>) {
+        let urls = pboard.readObjects(forClasses: [NSURL.self],
+                                      options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        MediaVideoQuickProcessor.process(urls: urls, mode: .normalizeAudio)
+    }
+
     // MARK: - Chạy
 
     private var vi: Bool { L10n.shared.language == .vi }

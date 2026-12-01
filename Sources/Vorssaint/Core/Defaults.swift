@@ -925,6 +925,7 @@ enum DefaultsKey {
     static let notchAgentsCodexProfiles = "notchAgentsCodexProfiles"
     static let notchAgentsOpenCode = "notchAgentsOpenCode"
     static let notchAgentsCopilot = "notchAgentsCopilot"
+    static let notchAgentsAntigravity = "notchAgentsAntigravity"
     static let notchAgentsCardOrder = "notchAgentsCardOrder"
     static let notchAgentsHiddenCards = "notchAgentsHiddenCards"
     static let notchAgentsPeriod = "notchAgentsPeriod"
@@ -1280,6 +1281,7 @@ enum Defaults {
         DefaultsKey.smoothScrollEnabled: true,
         MiddleAutoscrollService.enabledKey: true,
         CPUWatchdogService.enabledKey: true,
+        SecureInputWatchdogService.enabledKey: true,
         WorldClockService.enabledKey: true,
         ClipboardImageCleanerService.enabledKey: true,
         WorldClockService.zonesKey: WorldClockService.defaultZones,
@@ -1539,6 +1541,7 @@ enum Defaults {
         DefaultsKey.notchAgentsCodexProfiles: "",
         DefaultsKey.notchAgentsOpenCode: true,
         DefaultsKey.notchAgentsCopilot: true,
+        DefaultsKey.notchAgentsAntigravity: true,
         DefaultsKey.notchAgentsCardOrder: "",
         DefaultsKey.notchAgentsHiddenCards: "",
         DefaultsKey.notchAgentsPeriod: AgentPeriod.today.rawValue,

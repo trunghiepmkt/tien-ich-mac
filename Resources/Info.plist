@@ -137,6 +137,69 @@
 				<string>public.folder</string>
 			</array>
 		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Tiện Ích Mac: Chép dạng Markdown</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>copyAsMarkdown</string>
+			<key>NSPortName</key>
+			<string>Tiện Ích Mac</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>com.adobe.pdf</string>
+				<string>org.openxmlformats.wordprocessingml.document</string>
+				<string>org.openxmlformats.spreadsheetml.sheet</string>
+				<string>org.openxmlformats.presentationml.presentation</string>
+				<string>com.microsoft.word.doc</string>
+				<string>com.microsoft.excel.xls</string>
+				<string>com.microsoft.powerpoint.ppt</string>
+				<string>public.html</string>
+				<string>public.comma-separated-values-text</string>
+				<string>public.rtf</string>
+				<string>public.plain-text</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Tiện Ích Mac: Cắt im lặng &amp; cân tiếng (-14 LUFS)</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>trimSilenceAndNormalizeVideo</string>
+			<key>NSPortName</key>
+			<string>Tiện Ích Mac</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.movie</string>
+				<string>public.folder</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Tiện Ích Mac: Cân âm lượng video (-14 LUFS)</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>normalizeVideoAudio</string>
+			<key>NSPortName</key>
+			<string>Tiện Ích Mac</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.movie</string>
+				<string>public.folder</string>
+			</array>
+		</dict>
 	</array>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
